@@ -1,0 +1,21 @@
+electron/node_modules/
+electron/dist/
+# the pages, copied in by the build
+/electron/site/
+# sm00Z Rescue's files, copied in by the build
+/electron/rescue/
+/rescue/site/
+/rescue/dist/
+/rescue/icon.png
+/rescue/package-lock.json
+__pycache__/
+*.pyc
+.DS_Store
+
+# sm00Z: Playwright for sm00z/qa (npm install --no-save playwright)
+/node_modules/
+# sm00Z: the browser checks' screenshots and saved codeplugs (sm00z/qa/out/; older checks left them in the root)
+/sm00z/qa/out/
+/[a-z]-*.png
+/t*.png
+/rt-*.bin

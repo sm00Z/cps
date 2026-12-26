@@ -1,0 +1,1139 @@
+{
+  "about": "What's new, newest first. The site shows the first entry once to each visitor (static/js/whatsnew.js); the What's new button shows it again. Add an entry with each firmware or CPS release, in all languages.",
+  "releases": [
+    {
+      "id": "sm00Z-3.6.9",
+      "date": "2026-12-26",
+      "firmware": "sm00Z v3.6.9",
+      "cps": "3.6.9",
+      "en": {
+        "title": "Welcome to sm00Z v3.6.9",
+        "lead": "This is the first public version, so here is what it can do. After an update, this window shows only what changed.",
+        "groups": [
+          {
+            "title": "It only listens",
+            "items": [
+              "The radio receives only. After the install it can't transmit, not even in an emergency.",
+              "You can go back to Baofeng's firmware with the full backup you make first.",
+              "Free and open source. No account, and nothing about you is sent."
+            ]
+          },
+          {
+            "title": "What it can hear",
+            "items": [
+              "P25 Phase I, conventional and trunked, and DMR.",
+              "NXDN, M17 and D-STAR.",
+              "FM with tones, the AM air band and FM broadcast radio.",
+              "APRS positions and messages, with a map on the radio.",
+              "DMR Tier III and Connect Plus trunking, tested much less.",
+              "Encrypted calls stay silent."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Follows the talk groups you choose and moves to the strongest site.",
+              "The zone can follow the site you hear, so your channels change with you.",
+              "Three priority levels: a more important call can interrupt a less important one.",
+              "Lock out talk groups you never want to hear.",
+              "Patched calls and emergency calls are shown as such.",
+              "Add systems, control channels and priorities on the radio itself."
+            ]
+          },
+          {
+            "title": "Recordings and call log",
+            "items": [
+              "Records the P25 and DMR calls you hear: about 3½ hours of P25, or 5 of DMR.",
+              "Record every call, only priorities, or only the talk groups you pick.",
+              "Replay the last call with one key, and lock calls you want to keep.",
+              "The log remembers about 10,000 calls.",
+              "On the computer, play calls and save them as WAV files."
+            ]
+          },
+          {
+            "title": "Searching",
+            "items": [
+              "Scan channels and zones, with priority channels, or watch two channels at once.",
+              "VFO auto-detect finds out whether a signal is FM, DMR, P25, NXDN, M17 or D-STAR.",
+              "Fire tone pages and MDC-1200 IDs are decoded.",
+              "Experimental: Monitor Scan looks for signals in a band, and Morse reads code."
+            ]
+          },
+          {
+            "title": "Screen, light and sound",
+            "items": [
+              "Home shows the talk group, the caller, the site, the signal and the priority.",
+              "Names for callers, from your contacts and the DMR ID database.",
+              "The light on top is green for a call, red for Priority 1, and flashes red for an emergency.",
+              "Speaker EQ for digital voice, with six settings.",
+              "The clock sets itself by GPS.",
+              "Buttons you can assign, and an optional startup PIN.",
+              "Menus in English, Spanish, French and Italian."
+            ]
+          },
+          {
+            "title": "Codeplug editor",
+            "items": [
+              "Read, edit and write everything on the radio: up to 4,000 channels, 500 zones and 10,000 contacts.",
+              "A guided start for your first channels.",
+              "Import a trunked system from its RadioReference page.",
+              "Nearly every radio setting, on pages of its own.",
+              "Check finds problems and takes you to them.",
+              "If the cable comes loose while writing, the old codeplug stays in use."
+            ]
+          },
+          {
+            "title": "Flasher and Recovery",
+            "items": [
+              "Install and update sm00Z in a few steps. The factory calibration stays.",
+              "A first install needs a checked backup, and stops at a radio it doesn't know.",
+              "Step-by-step help for a radio that won't start.",
+              "Recovery copies the whole radio and puts it back, in this program or in sm00Z Rescue. Neither is in the web version."
+            ]
+          },
+          {
+            "title": "On your phone, in your language",
+            "items": [
+              "The Android app edits codeplugs, updates the radio, makes full backups and plays recordings, with a USB adapter.",
+              "The CPS, sm00Z Rescue and the app are in 12 languages. No native speaker has checked them yet."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Le damos la bienvenida a sm00Z v3.6.9",
+        "lead": "Esta es la primera versión pública, así que aquí está lo que puede hacer. Después de una actualización, esta ventana muestra solo lo que cambió.",
+        "groups": [
+          {
+            "title": "Solo escucha",
+            "items": [
+              "La radio solo recibe. Después de la instalación no puede transmitir, ni siquiera en una emergencia.",
+              "Puede volver al firmware de Baofeng con la copia completa que hace al principio.",
+              "Gratis y de código abierto. Sin cuenta, y no se envía nada sobre usted."
+            ]
+          },
+          {
+            "title": "Lo que puede oír",
+            "items": [
+              "P25 Fase I, convencional y troncalizado, y DMR.",
+              "NXDN, M17 y D-STAR.",
+              "FM con tonos, la banda aérea en AM y la radio FM comercial.",
+              "Posiciones y mensajes APRS, con un mapa en la radio.",
+              "Troncalizado DMR Tier III y Connect Plus, mucho menos probado.",
+              "Las llamadas cifradas quedan en silencio."
+            ]
+          },
+          {
+            "title": "Troncalizado P25",
+            "items": [
+              "Sigue los talkgroups que usted elija y pasa al sitio con mejor señal.",
+              "La zona puede seguir al sitio que oye, así los canales cambian con usted.",
+              "Tres niveles de prioridad: una llamada más importante puede interrumpir a otra menos importante.",
+              "Bloquee los talkgroups que nunca quiera oír.",
+              "Las llamadas enlazadas y las de emergencia se muestran como tales.",
+              "Añada sistemas, canales de control y prioridades en la propia radio."
+            ]
+          },
+          {
+            "title": "Grabaciones y registro de llamadas",
+            "items": [
+              "Graba las llamadas P25 y DMR que oye: unas 3½ horas de P25, o 5 de DMR.",
+              "Grabe todas las llamadas, solo las prioritarias o solo los talkgroups que elija.",
+              "Repita la última llamada con una tecla y bloquee las que quiera conservar.",
+              "El registro recuerda unas 10 000 llamadas.",
+              "En el ordenador, reproduzca las llamadas y guárdelas como archivos WAV."
+            ]
+          },
+          {
+            "title": "Búsqueda",
+            "items": [
+              "Escanee canales y zonas, con canales prioritarios, o vigile dos canales a la vez.",
+              "La detección automática del VFO averigua si una señal es FM, DMR, P25, NXDN, M17 o D-STAR.",
+              "Se decodifican los avisos por tonos de bomberos y los ID MDC-1200.",
+              "Experimental: Monitor Scan busca señales en una banda y Morse lee código morse."
+            ]
+          },
+          {
+            "title": "Pantalla, luz y sonido",
+            "items": [
+              "La pantalla de inicio muestra el talkgroup, quién llama, el sitio, la señal y la prioridad.",
+              "Nombres para quienes llaman, de sus contactos y de la base de datos de ID DMR.",
+              "La luz de arriba es verde con una llamada, roja con Prioridad 1 y parpadea en rojo en una emergencia.",
+              "Ecualizador del altavoz para la voz digital, con seis ajustes.",
+              "El reloj se ajusta solo por GPS.",
+              "Botones configurables y un PIN de inicio opcional.",
+              "Menús en inglés, español, francés e italiano."
+            ]
+          },
+          {
+            "title": "Editor de codeplugs",
+            "items": [
+              "Lea, edite y escriba todo lo que hay en la radio: hasta 4000 canales, 500 zonas y 10 000 contactos.",
+              "Un inicio guiado para sus primeros canales.",
+              "Importe un sistema troncalizado desde su página de RadioReference.",
+              "Casi todos los ajustes de la radio, en sus propias páginas.",
+              "La comprobación encuentra problemas y le lleva hasta ellos.",
+              "Si el cable se suelta mientras se escribe, el codeplug anterior sigue en uso."
+            ]
+          },
+          {
+            "title": "Instalador y recuperación",
+            "items": [
+              "Instale y actualice sm00Z en pocos pasos. La calibración de fábrica se conserva.",
+              "La primera instalación exige una copia comprobada y se detiene ante una radio que no conoce.",
+              "Ayuda paso a paso para una radio que no arranca.",
+              "La recuperación copia toda la radio y la restaura, en este programa o en sm00Z Rescue. En la versión web no está ninguno de los dos."
+            ]
+          },
+          {
+            "title": "En su teléfono y en su idioma",
+            "items": [
+              "La aplicación para Android edita codeplugs, actualiza la radio, hace copias completas y reproduce grabaciones, con un adaptador USB.",
+              "El CPS, sm00Z Rescue y la aplicación están en 12 idiomas. Ningún hablante nativo los ha revisado todavía."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Willkommen bei sm00Z v3.6.9",
+        "lead": "Das ist die erste öffentliche Version, deshalb steht hier, was sie kann. Nach einem Update zeigt dieses Fenster nur, was sich geändert hat.",
+        "groups": [
+          {
+            "title": "Es hört nur zu",
+            "items": [
+              "Das Funkgerät empfängt nur. Nach der Installation kann es nicht senden, auch nicht im Notfall.",
+              "Mit der vollständigen Sicherung vom Anfang können Sie zur Firmware von Baofeng zurück.",
+              "Kostenlos und quelloffen. Kein Konto, und nichts über Sie wird gesendet."
+            ]
+          },
+          {
+            "title": "Was es hören kann",
+            "items": [
+              "P25 Phase I, konventionell und gebündelt, und DMR.",
+              "NXDN, M17 und D-STAR.",
+              "FM mit Tönen, das AM-Flugfunkband und UKW-Rundfunk.",
+              "APRS-Positionen und -Nachrichten, mit einer Karte auf dem Funkgerät.",
+              "Bündelfunk nach DMR Tier III und Connect Plus, viel weniger getestet.",
+              "Verschlüsselte Rufe bleiben stumm."
+            ]
+          },
+          {
+            "title": "P25-Bündelfunk",
+            "items": [
+              "Folgt den Sprechgruppen, die Sie wählen, und wechselt zum stärksten Standort.",
+              "Die Zone kann dem Standort folgen, den Sie hören: Ihre Kanäle wechseln mit Ihnen.",
+              "Drei Prioritätsstufen: Ein wichtigerer Ruf kann einen weniger wichtigen unterbrechen.",
+              "Sperren Sie Sprechgruppen, die Sie nie hören wollen.",
+              "Zusammengeschaltete Rufe und Notrufe werden als solche angezeigt.",
+              "Fügen Sie Systeme, Steuerkanäle und Prioritäten direkt am Funkgerät hinzu."
+            ]
+          },
+          {
+            "title": "Aufnahmen und Rufprotokoll",
+            "items": [
+              "Nimmt die P25- und DMR-Rufe auf, die Sie hören: etwa 3½ Stunden P25 oder 5 Stunden DMR.",
+              "Nehmen Sie alle Rufe auf, nur die mit Priorität oder nur die gewählten Sprechgruppen.",
+              "Wiederholen Sie den letzten Ruf mit einer Taste, und schützen Sie Rufe, die Sie behalten wollen.",
+              "Das Protokoll merkt sich etwa 10.000 Rufe.",
+              "Am Computer können Sie Rufe abspielen und als WAV-Dateien speichern."
+            ]
+          },
+          {
+            "title": "Suchen",
+            "items": [
+              "Scannen Sie Kanäle und Zonen, mit Prioritätskanälen, oder überwachen Sie zwei Kanäle zugleich.",
+              "Die automatische VFO-Erkennung findet heraus, ob ein Signal FM, DMR, P25, NXDN, M17 oder D-STAR ist.",
+              "Feuerwehr-Tonrufe und MDC-1200-IDs werden dekodiert.",
+              "Experimentell: Monitor Scan sucht Signale in einem Band, und Morse liest Morsezeichen."
+            ]
+          },
+          {
+            "title": "Anzeige, Licht und Ton",
+            "items": [
+              "Der Startbildschirm zeigt Sprechgruppe, Rufer, Standort, Signal und Priorität.",
+              "Namen für Rufer, aus Ihren Kontakten und der DMR-ID-Datenbank.",
+              "Das Licht oben ist bei einem Ruf grün, bei Priorität 1 rot und blinkt bei einem Notruf rot.",
+              "Lautsprecher-Klangregelung für digitale Sprache, mit sechs Einstellungen.",
+              "Die Uhr stellt sich selbst per GPS.",
+              "Frei belegbare Tasten und eine Start-PIN auf Wunsch.",
+              "Menüs auf Englisch, Spanisch, Französisch und Italienisch."
+            ]
+          },
+          {
+            "title": "Codeplug-Editor",
+            "items": [
+              "Lesen, bearbeiten und schreiben Sie alles auf dem Funkgerät: bis zu 4.000 Kanäle, 500 Zonen und 10.000 Kontakte.",
+              "Ein geführter Einstieg für Ihre ersten Kanäle.",
+              "Importieren Sie ein Bündelfunksystem von seiner RadioReference-Seite.",
+              "Fast alle Einstellungen des Funkgeräts, auf eigenen Seiten.",
+              "Die Prüfung findet Probleme und bringt Sie direkt dorthin.",
+              "Löst sich das Kabel beim Schreiben, bleibt der alte Codeplug in Gebrauch."
+            ]
+          },
+          {
+            "title": "Flasher und Wiederherstellung",
+            "items": [
+              "Installieren und aktualisieren Sie sm00Z in wenigen Schritten. Die Werkskalibrierung bleibt.",
+              "Eine erste Installation verlangt eine geprüfte Sicherung und hält bei einem unbekannten Funkgerät an.",
+              "Hilfe Schritt für Schritt, wenn ein Funkgerät nicht startet.",
+              "Die Wiederherstellung kopiert das ganze Funkgerät und spielt es zurück, in diesem Programm oder in sm00Z Rescue. In der Webversion ist beides nicht enthalten."
+            ]
+          },
+          {
+            "title": "Auf Ihrem Telefon, in Ihrer Sprache",
+            "items": [
+              "Die Android-App bearbeitet Codeplugs, aktualisiert das Funkgerät, macht vollständige Sicherungen und spielt Aufnahmen ab, mit einem USB-Adapter.",
+              "Die CPS, sm00Z Rescue und die App gibt es in 12 Sprachen. Kein Muttersprachler hat sie bisher geprüft."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Καλώς ήρθατε στο sm00Z v3.6.9",
+        "lead": "Αυτή είναι η πρώτη δημόσια έκδοση, οπότε εδώ θα δείτε τι μπορεί να κάνει. Μετά από μια ενημέρωση, αυτό το παράθυρο δείχνει μόνο ό,τι άλλαξε.",
+        "groups": [
+          {
+            "title": "Μόνο ακούει",
+            "items": [
+              "Ο ασύρματος μόνο λαμβάνει. Μετά την εγκατάσταση δεν μπορεί να εκπέμψει, ούτε σε έκτακτη ανάγκη.",
+              "Μπορείτε να επιστρέψετε στο firmware της Baofeng με το πλήρες αντίγραφο που παίρνετε στην αρχή.",
+              "Δωρεάν και ανοιχτού κώδικα. Χωρίς λογαριασμό, και δεν στέλνεται τίποτα για εσάς."
+            ]
+          },
+          {
+            "title": "Τι μπορεί να ακούσει",
+            "items": [
+              "P25 Phase I, συμβατικό και trunking, και DMR.",
+              "NXDN, M17 και D-STAR.",
+              "FM με τόνους, την αεροπορική μπάντα AM και ραδιοφωνία FM.",
+              "Θέσεις και μηνύματα APRS, με χάρτη στον ασύρματο.",
+              "Trunking DMR Tier III και Connect Plus, πολύ λιγότερο δοκιμασμένα.",
+              "Οι κρυπτογραφημένες κλήσεις μένουν σιωπηλές."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Ακολουθεί τις ομάδες συνομιλίας που επιλέγετε και πηγαίνει στο ισχυρότερο site.",
+              "Η ζώνη μπορεί να ακολουθεί το site που ακούτε, ώστε τα κανάλια να αλλάζουν μαζί σας.",
+              "Τρία επίπεδα προτεραιότητας: μια πιο σημαντική κλήση μπορεί να διακόψει μια λιγότερο σημαντική.",
+              "Αποκλείστε ομάδες συνομιλίας που δεν θέλετε να ακούτε ποτέ.",
+              "Οι συνδεδεμένες κλήσεις και οι κλήσεις έκτακτης ανάγκης εμφανίζονται ως τέτοιες.",
+              "Προσθέστε συστήματα, κανάλια ελέγχου και προτεραιότητες στον ίδιο τον ασύρματο."
+            ]
+          },
+          {
+            "title": "Ηχογραφήσεις και αρχείο κλήσεων",
+            "items": [
+              "Ηχογραφεί τις κλήσεις P25 και DMR που ακούτε: περίπου 3½ ώρες P25 ή 5 ώρες DMR.",
+              "Ηχογραφήστε κάθε κλήση, μόνο τις κλήσεις με προτεραιότητα ή μόνο τις ομάδες που επιλέγετε.",
+              "Ακούστε ξανά την τελευταία κλήση με ένα πλήκτρο και κλειδώστε όσες θέλετε να κρατήσετε.",
+              "Το αρχείο θυμάται περίπου 10.000 κλήσεις.",
+              "Στον υπολογιστή, ακούστε τις κλήσεις και αποθηκεύστε τις ως αρχεία WAV."
+            ]
+          },
+          {
+            "title": "Αναζήτηση",
+            "items": [
+              "Σάρωση καναλιών και ζωνών, με κανάλια προτεραιότητας, ή παρακολούθηση δύο καναλιών μαζί.",
+              "Η αυτόματη ανίχνευση VFO βρίσκει αν ένα σήμα είναι FM, DMR, P25, NXDN, M17 ή D-STAR.",
+              "Αποκωδικοποιούνται οι τονικές κλήσεις της πυροσβεστικής και τα ID MDC-1200.",
+              "Πειραματικά: το Monitor Scan ψάχνει σήματα σε μια μπάντα και το Morse διαβάζει κώδικα Μορς."
+            ]
+          },
+          {
+            "title": "Οθόνη, λαμπάκι και ήχος",
+            "items": [
+              "Η αρχική οθόνη δείχνει την ομάδα συνομιλίας, ποιος καλεί, το site, το σήμα και την προτεραιότητα.",
+              "Ονόματα για όσους καλούν, από τις επαφές σας και τη βάση DMR ID.",
+              "Το λαμπάκι επάνω είναι πράσινο σε κλήση, κόκκινο σε Προτεραιότητα 1 και αναβοσβήνει κόκκινο σε έκτακτη ανάγκη.",
+              "Ισοσταθμιστής ηχείου για την ψηφιακή φωνή, με έξι ρυθμίσεις.",
+              "Το ρολόι ρυθμίζεται μόνο του από το GPS.",
+              "Πλήκτρα που ορίζετε εσείς και προαιρετικό PIN εκκίνησης.",
+              "Μενού στα αγγλικά, ισπανικά, γαλλικά και ιταλικά."
+            ]
+          },
+          {
+            "title": "Επεξεργασία codeplug",
+            "items": [
+              "Διαβάστε, επεξεργαστείτε και γράψτε ό,τι υπάρχει στον ασύρματο: έως 4.000 κανάλια, 500 ζώνες και 10.000 επαφές.",
+              "Καθοδηγούμενη αρχή για τα πρώτα σας κανάλια.",
+              "Εισαγάγετε ένα σύστημα trunking από τη σελίδα του στο RadioReference.",
+              "Σχεδόν κάθε ρύθμιση του ασυρμάτου, σε δικές της σελίδες.",
+              "Ο έλεγχος βρίσκει προβλήματα και σας πηγαίνει σε αυτά.",
+              "Αν βγει το καλώδιο στη διάρκεια της εγγραφής, το παλιό codeplug μένει σε χρήση."
+            ]
+          },
+          {
+            "title": "Εγγραφή firmware και ανάκτηση",
+            "items": [
+              "Εγκαταστήστε και ενημερώστε το sm00Z σε λίγα βήματα. Η εργοστασιακή βαθμονόμηση μένει.",
+              "Η πρώτη εγκατάσταση απαιτεί ελεγμένο αντίγραφο και σταματά σε ασύρματο που δεν γνωρίζει.",
+              "Βοήθεια βήμα προς βήμα για ασύρματο που δεν ξεκινά.",
+              "Η ανάκτηση αντιγράφει ολόκληρο τον ασύρματο και τον επαναφέρει, σε αυτό το πρόγραμμα ή στο sm00Z Rescue. Η έκδοση ιστού δεν έχει κανένα από τα δύο."
+            ]
+          },
+          {
+            "title": "Στο τηλέφωνό σας, στη γλώσσα σας",
+            "items": [
+              "Η εφαρμογή Android επεξεργάζεται codeplug, ενημερώνει τον ασύρματο, παίρνει πλήρη αντίγραφα και παίζει ηχογραφήσεις, με προσαρμογέα USB.",
+              "Το CPS, το sm00Z Rescue και η εφαρμογή είναι σε 12 γλώσσες. Κανένας φυσικός ομιλητής δεν τις έχει ελέγξει ακόμη."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Maligayang pagdating sa sm00Z v3.6.9",
+        "lead": "Ito ang unang pampublikong bersyon, kaya narito ang mga kaya nitong gawin. Pagkatapos ng update, ang nabago lang ang ipapakita sa window na ito.",
+        "groups": [
+          {
+            "title": "Nakikinig lang ito",
+            "items": [
+              "Tumatanggap lang ang radyo. Pagkatapos ng pag-install, hindi na ito makakapag-transmit, kahit sa emergency.",
+              "Makakabalik kayo sa firmware ng Baofeng gamit ang buong backup na ginawa ninyo sa simula.",
+              "Libre at open source. Walang account, at walang ipinapadalang anuman tungkol sa inyo."
+            ]
+          },
+          {
+            "title": "Ang mga maririnig nito",
+            "items": [
+              "P25 Phase I, conventional at trunked, at DMR.",
+              "NXDN, M17 at D-STAR.",
+              "FM na may mga tone, ang AM air band at FM broadcast radio.",
+              "Mga posisyon at mensahe ng APRS, na may mapa sa radyo.",
+              "DMR Tier III at Connect Plus trunking, na mas kaunti ang naging pagsubok.",
+              "Tahimik lang ang mga naka-encrypt na tawag."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Sinusundan ang mga talk group na pipiliin ninyo at lumilipat sa pinakamalakas na site.",
+              "Puwedeng sumunod ang zone sa site na naririnig ninyo, kaya nagbabago ang mga channel kasabay ninyo.",
+              "Tatlong antas ng priority: puwedeng putulin ng mas mahalagang tawag ang hindi gaanong mahalaga.",
+              "I-lock out ang mga talk group na ayaw ninyong marinig kailanman.",
+              "May tanda ang mga naka-patch na tawag at mga emergency na tawag.",
+              "Magdagdag ng mga system, control channel at priority sa radyo mismo."
+            ]
+          },
+          {
+            "title": "Mga recording at call log",
+            "items": [
+              "Nire-record ang mga tawag na P25 at DMR na naririnig ninyo: mga 3½ oras ng P25, o 5 ng DMR.",
+              "I-record ang bawat tawag, ang mga may priority lang, o ang mga talk group lang na pipiliin ninyo.",
+              "I-replay ang huling tawag sa isang pindot, at i-lock ang mga gusto ninyong itago.",
+              "Mga 10,000 tawag ang natatandaan ng log.",
+              "Sa computer, i-play ang mga tawag at i-save bilang mga WAV file."
+            ]
+          },
+          {
+            "title": "Paghahanap",
+            "items": [
+              "I-scan ang mga channel at zone, na may mga priority channel, o bantayan ang dalawang channel nang sabay.",
+              "Inaalam ng VFO auto-detect kung ang signal ay FM, DMR, P25, NXDN, M17 o D-STAR.",
+              "Dine-decode ang mga fire tone page at MDC-1200 ID.",
+              "Eksperimental: naghahanap ang Monitor Scan ng mga signal sa isang band, at nagbabasa ang Morse ng Morse code."
+            ]
+          },
+          {
+            "title": "Screen, ilaw at tunog",
+            "items": [
+              "Ipinapakita sa Home ang talk group, ang tumatawag, ang site, ang signal at ang priority.",
+              "Mga pangalan ng tumatawag, mula sa mga contact ninyo at sa DMR ID database.",
+              "Berde ang ilaw sa itaas kapag may tawag, pula sa Priority 1, at kumukutitap na pula sa emergency.",
+              "Speaker EQ para sa digital na boses, na may anim na setting.",
+              "Kusang itinatama ng GPS ang orasan.",
+              "Mga button na kayo ang magtatakda, at opsyonal na PIN sa pagbukas.",
+              "Mga menu sa Ingles, Espanyol, Pranses at Italyano."
+            ]
+          },
+          {
+            "title": "Codeplug editor",
+            "items": [
+              "Basahin, i-edit at isulat ang lahat ng nasa radyo: hanggang 4,000 channel, 500 zone at 10,000 contact.",
+              "May gabay na simula para sa mga unang channel ninyo.",
+              "Mag-import ng trunked system mula sa page nito sa RadioReference.",
+              "Halos lahat ng setting ng radyo, sa sarili nilang mga page.",
+              "Hinahanap ng pagsusuri ang mga problema at dinadala kayo sa mga iyon.",
+              "Kung matanggal ang cable habang nagsusulat, mananatiling gamit ang lumang codeplug."
+            ]
+          },
+          {
+            "title": "Flasher at pag-recover",
+            "items": [
+              "I-install at i-update ang sm00Z sa ilang hakbang. Hindi nagagalaw ang factory calibration.",
+              "Kailangan ng unang pag-install ang nasuring backup, at humihinto ito sa radyong hindi nito kilala.",
+              "Tulong na hakbang-hakbang para sa radyong ayaw magsimula.",
+              "Kinokopya ng pag-recover ang buong radyo at ibinabalik ito, sa program na ito o sa sm00Z Rescue. Wala ang mga ito sa web version."
+            ]
+          },
+          {
+            "title": "Sa telepono ninyo, sa wika ninyo",
+            "items": [
+              "Nag-e-edit ng codeplug, nag-a-update ng radyo, gumagawa ng buong backup at nagpe-play ng recording ang Android app, gamit ang USB adapter.",
+              "Nasa 12 wika ang CPS, ang sm00Z Rescue at ang app. Wala pang native speaker na nakapagsuri ng mga ito."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Bienvenue dans sm00Z v3.6.9",
+        "lead": "C'est la première version publique : voici donc ce qu'elle sait faire. Après une mise à jour, cette fenêtre ne montre que ce qui a changé.",
+        "groups": [
+          {
+            "title": "Elle ne fait qu'écouter",
+            "items": [
+              "La radio ne fait que recevoir. Après l'installation, elle ne peut plus émettre, même en cas d'urgence.",
+              "Vous pouvez revenir au firmware de Baofeng avec la sauvegarde complète faite au début.",
+              "Gratuit et open source. Pas de compte, et rien n'est envoyé sur vous."
+            ]
+          },
+          {
+            "title": "Ce qu'elle peut entendre",
+            "items": [
+              "P25 Phase I, conventionnel et à ressources partagées (trunking), et DMR.",
+              "NXDN, M17 et D-STAR.",
+              "La FM avec tonalités, la bande aviation en AM et la radio FM.",
+              "Les positions et messages APRS, avec une carte sur la radio.",
+              "Le trunking DMR Tier III et Connect Plus, beaucoup moins testé.",
+              "Les appels chiffrés restent muets."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Suit les groupes de discussion que vous choisissez et passe au site le plus fort.",
+              "La zone peut suivre le site que vous entendez : vos canaux changent avec vous.",
+              "Trois niveaux de priorité : un appel plus important peut en interrompre un moins important.",
+              "Verrouillez les groupes que vous ne voulez jamais entendre.",
+              "Les appels regroupés et les appels d'urgence sont signalés comme tels.",
+              "Ajoutez des systèmes, des canaux de contrôle et des priorités sur la radio elle-même."
+            ]
+          },
+          {
+            "title": "Enregistrements et journal des appels",
+            "items": [
+              "Enregistre les appels P25 et DMR que vous entendez : environ 3½ heures de P25, ou 5 de DMR.",
+              "Enregistrez tous les appels, seulement les prioritaires, ou seulement les groupes que vous choisissez.",
+              "Réécoutez le dernier appel avec une touche et verrouillez ceux que vous voulez garder.",
+              "Le journal retient environ 10 000 appels.",
+              "Sur l'ordinateur, écoutez les appels et enregistrez-les en fichiers WAV."
+            ]
+          },
+          {
+            "title": "Recherche",
+            "items": [
+              "Balayez les canaux et les zones, avec des canaux prioritaires, ou surveillez deux canaux à la fois.",
+              "La détection automatique du VFO reconnaît si un signal est en FM, DMR, P25, NXDN, M17 ou D-STAR.",
+              "Les alertes à deux tonalités des pompiers et les ID MDC-1200 sont décodés.",
+              "Expérimental : Monitor Scan cherche des signaux dans une bande, et Morse lit le code morse."
+            ]
+          },
+          {
+            "title": "Écran, voyant et son",
+            "items": [
+              "L'accueil montre le groupe de discussion, l'appelant, le site, le signal et la priorité.",
+              "Des noms pour les appelants, venus de vos contacts et de la base d'ID DMR.",
+              "Le voyant du dessus est vert pour un appel, rouge pour la Priorité 1, et clignote en rouge pour une urgence.",
+              "Un égaliseur du haut-parleur pour la voix numérique, avec six réglages.",
+              "L'horloge se règle seule par GPS.",
+              "Des touches à configurer et un code PIN de démarrage facultatif.",
+              "Des menus en anglais, espagnol, français et italien."
+            ]
+          },
+          {
+            "title": "Éditeur de codeplug",
+            "items": [
+              "Lisez, modifiez et écrivez tout ce qui est dans la radio : jusqu'à 4 000 canaux, 500 zones et 10 000 contacts.",
+              "Un démarrage guidé pour vos premiers canaux.",
+              "Importez un système à ressources partagées depuis sa page RadioReference.",
+              "Presque tous les réglages de la radio, sur leurs propres pages.",
+              "La vérification trouve les problèmes et vous y conduit.",
+              "Si le câble se débranche pendant l'écriture, l'ancien codeplug reste en service."
+            ]
+          },
+          {
+            "title": "Installation et récupération",
+            "items": [
+              "Installez et mettez à jour sm00Z en quelques étapes. L'étalonnage d'usine est conservé.",
+              "Une première installation exige une sauvegarde vérifiée et s'arrête devant une radio qu'elle ne connaît pas.",
+              "Une aide pas à pas pour une radio qui ne démarre plus.",
+              "La récupération copie toute la radio et la restaure, dans ce programme ou dans sm00Z Rescue. Aucun des deux n'est dans la version web."
+            ]
+          },
+          {
+            "title": "Sur votre téléphone, dans votre langue",
+            "items": [
+              "L'application Android modifie les codeplugs, met la radio à jour, fait des sauvegardes complètes et lit les enregistrements, avec un adaptateur USB.",
+              "Le CPS, sm00Z Rescue et l'application sont en 12 langues. Aucun locuteur natif ne les a encore vérifiées."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Ti diamo il benvenuto in sm00Z v3.6.9",
+        "lead": "Questa è la prima versione pubblica, quindi ecco che cosa sa fare. Dopo un aggiornamento, questa finestra mostra solo che cosa è cambiato.",
+        "groups": [
+          {
+            "title": "Ascolta soltanto",
+            "items": [
+              "La radio riceve soltanto. Dopo l'installazione non può trasmettere, nemmeno in caso di emergenza.",
+              "Puoi tornare al firmware di Baofeng con il backup completo che fai all'inizio.",
+              "Gratuito e open source. Nessun account, e non viene inviato nulla su di te."
+            ]
+          },
+          {
+            "title": "Che cosa può ascoltare",
+            "items": [
+              "P25 Fase I, convenzionale e trunking, e DMR.",
+              "NXDN, M17 e D-STAR.",
+              "FM con toni, la banda aerea in AM e la radio FM.",
+              "Posizioni e messaggi APRS, con una mappa sulla radio.",
+              "Trunking DMR Tier III e Connect Plus, provato molto meno.",
+              "Le chiamate cifrate restano mute."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Segue i gruppi di conversazione che scegli e passa al sito più forte.",
+              "La zona può seguire il sito che senti, così i canali cambiano con te.",
+              "Tre livelli di priorità: una chiamata più importante può interromperne una meno importante.",
+              "Blocca i gruppi di conversazione che non vuoi mai sentire.",
+              "Le chiamate collegate e quelle di emergenza sono indicate come tali.",
+              "Aggiungi sistemi, canali di controllo e priorità direttamente sulla radio."
+            ]
+          },
+          {
+            "title": "Registrazioni e registro chiamate",
+            "items": [
+              "Registra le chiamate P25 e DMR che senti: circa 3½ ore di P25, o 5 di DMR.",
+              "Registra tutte le chiamate, solo quelle prioritarie o solo i gruppi che scegli.",
+              "Riascolta l'ultima chiamata con un tasto e blocca quelle che vuoi tenere.",
+              "Il registro ricorda circa 10.000 chiamate.",
+              "Sul computer, ascolta le chiamate e salvale come file WAV."
+            ]
+          },
+          {
+            "title": "Ricerca",
+            "items": [
+              "Scansiona canali e zone, con canali prioritari, o tieni d'occhio due canali insieme.",
+              "Il rilevamento automatico del VFO capisce se un segnale è FM, DMR, P25, NXDN, M17 o D-STAR.",
+              "Le chiamate a toni dei vigili del fuoco e gli ID MDC-1200 vengono decodificati.",
+              "Sperimentale: Monitor Scan cerca segnali in una banda e Morse legge il codice Morse."
+            ]
+          },
+          {
+            "title": "Schermo, luce e suono",
+            "items": [
+              "La schermata iniziale mostra il gruppo di conversazione, chi chiama, il sito, il segnale e la priorità.",
+              "Nomi per chi chiama, dai tuoi contatti e dal database degli ID DMR.",
+              "La luce in alto è verde per una chiamata, rossa per la Priorità 1 e lampeggia in rosso per un'emergenza.",
+              "Equalizzatore dell'altoparlante per la voce digitale, con sei impostazioni.",
+              "L'orologio si regola da solo con il GPS.",
+              "Tasti da assegnare e un PIN all'avvio facoltativo.",
+              "Menu in inglese, spagnolo, francese e italiano."
+            ]
+          },
+          {
+            "title": "Editor del codeplug",
+            "items": [
+              "Leggi, modifica e scrivi tutto ciò che è sulla radio: fino a 4.000 canali, 500 zone e 10.000 contatti.",
+              "Un avvio guidato per i tuoi primi canali.",
+              "Importa un sistema trunking dalla sua pagina di RadioReference.",
+              "Quasi tutte le impostazioni della radio, su pagine dedicate.",
+              "Il controllo trova i problemi e ti ci porta.",
+              "Se il cavo si stacca durante la scrittura, il vecchio codeplug resta in uso."
+            ]
+          },
+          {
+            "title": "Flasher e ripristino",
+            "items": [
+              "Installa e aggiorna sm00Z in pochi passaggi. La calibrazione di fabbrica resta.",
+              "La prima installazione richiede un backup verificato e si ferma davanti a una radio che non conosce.",
+              "Aiuto passo dopo passo per una radio che non si avvia.",
+              "Il ripristino copia tutta la radio e la riporta com'era, in questo programma o in sm00Z Rescue. Nella versione web non c'è nessuno dei due."
+            ]
+          },
+          {
+            "title": "Sul tuo telefono, nella tua lingua",
+            "items": [
+              "L'app Android modifica i codeplug, aggiorna la radio, fa backup completi e riproduce le registrazioni, con un adattatore USB.",
+              "Il CPS, sm00Z Rescue e l'app sono in 12 lingue. Nessun madrelingua le ha ancora controllate."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Selamat datang ke sm00Z v3.6.9",
+        "lead": "Ini versi awam pertama, jadi inilah perkara yang boleh dilakukannya. Selepas kemas kini, tetingkap ini hanya menunjukkan apa yang berubah.",
+        "groups": [
+          {
+            "title": "Hanya mendengar",
+            "items": [
+              "Radio hanya menerima. Selepas pemasangan, radio tidak boleh memancar, walaupun dalam kecemasan.",
+              "Anda boleh kembali kepada firmware Baofeng dengan sandaran penuh yang dibuat pada permulaan.",
+              "Percuma dan sumber terbuka. Tiada akaun, dan tiada apa-apa tentang anda dihantar."
+            ]
+          },
+          {
+            "title": "Apa yang boleh didengar",
+            "items": [
+              "P25 Phase I, konvensional dan trunking, serta DMR.",
+              "NXDN, M17 dan D-STAR.",
+              "FM dengan ton, jalur udara AM dan siaran radio FM.",
+              "Kedudukan dan mesej APRS, dengan peta pada radio.",
+              "Trunking DMR Tier III dan Connect Plus, jauh lebih sedikit diuji.",
+              "Panggilan yang disulitkan kekal senyap."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Mengikuti kumpulan bual yang anda pilih dan berpindah ke tapak yang paling kuat.",
+              "Zon boleh mengikuti tapak yang anda dengar, jadi saluran berubah bersama anda.",
+              "Tiga tahap keutamaan: panggilan yang lebih penting boleh mengganggu panggilan yang kurang penting.",
+              "Sekat kumpulan bual yang anda tidak mahu dengar.",
+              "Panggilan yang digabungkan dan panggilan kecemasan ditunjukkan sedemikian.",
+              "Tambah sistem, saluran kawalan dan keutamaan pada radio itu sendiri."
+            ]
+          },
+          {
+            "title": "Rakaman dan log panggilan",
+            "items": [
+              "Merakam panggilan P25 dan DMR yang anda dengar: kira-kira 3½ jam P25, atau 5 jam DMR.",
+              "Rakam semua panggilan, hanya yang berkeutamaan, atau hanya kumpulan bual yang anda pilih.",
+              "Main semula panggilan terakhir dengan satu kekunci, dan kunci panggilan yang mahu disimpan.",
+              "Log mengingati kira-kira 10,000 panggilan.",
+              "Pada komputer, mainkan panggilan dan simpan sebagai fail WAV."
+            ]
+          },
+          {
+            "title": "Mencari",
+            "items": [
+              "Imbas saluran dan zon, dengan saluran keutamaan, atau pantau dua saluran serentak.",
+              "Pengesanan automatik VFO mengenal pasti sama ada isyarat ialah FM, DMR, P25, NXDN, M17 atau D-STAR.",
+              "Panggilan ton bomba dan ID MDC-1200 dinyahkod.",
+              "Percubaan: Monitor Scan mencari isyarat dalam satu jalur, dan Morse membaca kod Morse."
+            ]
+          },
+          {
+            "title": "Skrin, lampu dan bunyi",
+            "items": [
+              "Skrin utama menunjukkan kumpulan bual, pemanggil, tapak, isyarat dan keutamaan.",
+              "Nama pemanggil daripada kenalan anda dan pangkalan data ID DMR.",
+              "Lampu di atas hijau untuk panggilan, merah untuk Keutamaan 1, dan berkelip merah untuk kecemasan.",
+              "Penyama pembesar suara untuk suara digital, dengan enam tetapan.",
+              "Jam ditetapkan sendiri melalui GPS.",
+              "Butang yang boleh ditetapkan, dan PIN permulaan pilihan.",
+              "Menu dalam bahasa Inggeris, Sepanyol, Perancis dan Itali."
+            ]
+          },
+          {
+            "title": "Penyunting codeplug",
+            "items": [
+              "Baca, sunting dan tulis semua yang ada pada radio: sehingga 4,000 saluran, 500 zon dan 10,000 kenalan.",
+              "Permulaan berpandu untuk saluran pertama anda.",
+              "Import sistem trunking daripada halaman RadioReference sistem itu.",
+              "Hampir setiap tetapan radio, pada halamannya sendiri.",
+              "Semakan menemui masalah dan membawa anda kepadanya.",
+              "Jika kabel tercabut semasa menulis, codeplug lama kekal digunakan."
+            ]
+          },
+          {
+            "title": "Pemasang dan pemulihan",
+            "items": [
+              "Pasang dan kemas kini sm00Z dalam beberapa langkah. Kalibrasi kilang kekal.",
+              "Pemasangan pertama memerlukan sandaran yang disemak, dan berhenti pada radio yang tidak dikenali.",
+              "Bantuan langkah demi langkah untuk radio yang tidak mahu bermula.",
+              "Pemulihan menyalin seluruh radio dan mengembalikannya, dalam program ini atau dalam sm00Z Rescue. Versi web tidak mempunyai kedua-duanya."
+            ]
+          },
+          {
+            "title": "Pada telefon anda, dalam bahasa anda",
+            "items": [
+              "Aplikasi Android menyunting codeplug, mengemas kini radio, membuat sandaran penuh dan memainkan rakaman, dengan penyesuai USB.",
+              "CPS, sm00Z Rescue dan aplikasi tersedia dalam 12 bahasa. Belum ada penutur asli yang menyemaknya."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Witaj w sm00Z v3.6.9",
+        "lead": "To pierwsza publiczna wersja, więc oto, co potrafi. Po aktualizacji to okno pokazuje tylko to, co się zmieniło.",
+        "groups": [
+          {
+            "title": "Tylko słucha",
+            "items": [
+              "Radio tylko odbiera. Po instalacji nie może nadawać, nawet w nagłym wypadku.",
+              "Do oprogramowania Baofeng możesz wrócić dzięki pełnej kopii wykonanej na początku.",
+              "Darmowe i otwarte. Bez konta, i nic o Tobie nie jest wysyłane."
+            ]
+          },
+          {
+            "title": "Co może usłyszeć",
+            "items": [
+              "P25 Phase I, konwencjonalne i trankingowe, oraz DMR.",
+              "NXDN, M17 i D-STAR.",
+              "FM z tonami, pasmo lotnicze AM i radio FM.",
+              "Pozycje i wiadomości APRS, z mapą na radiu.",
+              "Tranking DMR Tier III i Connect Plus, znacznie słabiej sprawdzony.",
+              "Połączenia szyfrowane pozostają nieme."
+            ]
+          },
+          {
+            "title": "Tranking P25",
+            "items": [
+              "Śledzi grupy rozmówców, które wybierzesz, i przechodzi na najsilniejszą stację.",
+              "Strefa może podążać za stacją, którą słyszysz, więc kanały zmieniają się razem z Tobą.",
+              "Trzy poziomy priorytetu: ważniejsze połączenie może przerwać mniej ważne.",
+              "Zablokuj grupy rozmówców, których nigdy nie chcesz słyszeć.",
+              "Połączenia łączone i alarmowe są odpowiednio oznaczone.",
+              "Dodawaj systemy, kanały sterujące i priorytety na samym radiu."
+            ]
+          },
+          {
+            "title": "Nagrania i dziennik połączeń",
+            "items": [
+              "Nagrywa połączenia P25 i DMR, które słyszysz: około 3½ godziny P25 lub 5 godzin DMR.",
+              "Nagrywaj wszystkie połączenia, tylko te z priorytetem albo tylko wybrane grupy.",
+              "Odtwórz ostatnie połączenie jednym klawiszem i chroń te, które chcesz zachować.",
+              "Dziennik pamięta około 10 000 połączeń.",
+              "Na komputerze odtwarzaj połączenia i zapisuj je jako pliki WAV."
+            ]
+          },
+          {
+            "title": "Wyszukiwanie",
+            "items": [
+              "Skanuj kanały i strefy, z kanałami priorytetowymi, albo śledź dwa kanały naraz.",
+              "Automatyczne wykrywanie w VFO rozpoznaje, czy sygnał to FM, DMR, P25, NXDN, M17 czy D-STAR.",
+              "Dekodowane są wywołania tonowe straży pożarnej i identyfikatory MDC-1200.",
+              "Eksperymentalne: Monitor Scan szuka sygnałów w paśmie, a Morse czyta alfabet Morse'a."
+            ]
+          },
+          {
+            "title": "Ekran, lampka i dźwięk",
+            "items": [
+              "Ekran główny pokazuje grupę rozmówców, rozmówcę, stację, sygnał i priorytet.",
+              "Nazwy rozmówców z Twoich kontaktów i z bazy ID DMR.",
+              "Lampka na górze świeci na zielono przy połączeniu, na czerwono przy Priorytecie 1 i miga na czerwono w alarmie.",
+              "Korektor głośnika dla głosu cyfrowego, z sześcioma ustawieniami.",
+              "Zegar ustawia się sam z GPS.",
+              "Przyciski do przypisania i opcjonalny PIN przy włączaniu.",
+              "Menu po angielsku, hiszpańsku, francusku i włosku."
+            ]
+          },
+          {
+            "title": "Edytor codeplugów",
+            "items": [
+              "Odczytuj, edytuj i zapisuj wszystko, co jest w radiu: do 4000 kanałów, 500 stref i 10 000 kontaktów.",
+              "Start z przewodnikiem dla pierwszych kanałów.",
+              "Importuj system trankingowy z jego strony w RadioReference.",
+              "Prawie każde ustawienie radia, na osobnych stronach.",
+              "Sprawdzanie znajduje problemy i prowadzi do nich.",
+              "Jeśli kabel wypadnie podczas zapisu, w użyciu zostaje stary codeplug."
+            ]
+          },
+          {
+            "title": "Instalator i odzyskiwanie",
+            "items": [
+              "Zainstaluj i aktualizuj sm00Z w kilku krokach. Kalibracja fabryczna zostaje.",
+              "Pierwsza instalacja wymaga sprawdzonej kopii i zatrzymuje się przy nieznanym radiu.",
+              "Pomoc krok po kroku, gdy radio się nie uruchamia.",
+              "Odzyskiwanie kopiuje całe radio i przywraca je, w tym programie albo w sm00Z Rescue. Wersja internetowa nie ma żadnego z nich."
+            ]
+          },
+          {
+            "title": "W Twoim telefonie, w Twoim języku",
+            "items": [
+              "Aplikacja na Androida edytuje codeplugi, aktualizuje radio, robi pełne kopie i odtwarza nagrania, z adapterem USB.",
+              "CPS, sm00Z Rescue i aplikacja są w 12 językach. Nie sprawdził ich jeszcze żaden rodzimy użytkownik."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Boas-vindas ao sm00Z v3.6.9",
+        "lead": "Esta é a primeira versão pública, então aqui está o que ela faz. Depois de uma atualização, esta janela mostra só o que mudou.",
+        "groups": [
+          {
+            "title": "Ele só escuta",
+            "items": [
+              "O rádio só recebe. Depois da instalação ele não pode transmitir, nem mesmo em uma emergência.",
+              "Você pode voltar ao firmware da Baofeng com o backup completo que faz no início.",
+              "Gratuito e de código aberto. Sem conta, e nada sobre você é enviado."
+            ]
+          },
+          {
+            "title": "O que ele ouve",
+            "items": [
+              "P25 Fase I, convencional e troncalizado, e DMR.",
+              "NXDN, M17 e D-STAR.",
+              "FM com tons, a banda aérea em AM e rádio FM comercial.",
+              "Posições e mensagens APRS, com um mapa no rádio.",
+              "Troncalizado DMR Tier III e Connect Plus, muito menos testado.",
+              "Chamadas criptografadas ficam em silêncio."
+            ]
+          },
+          {
+            "title": "Troncalizado P25",
+            "items": [
+              "Segue os grupos de conversação que você escolher e passa para o site com melhor sinal.",
+              "A zona pode seguir o site que você ouve, e assim os canais mudam com você.",
+              "Três níveis de prioridade: uma chamada mais importante pode interromper uma menos importante.",
+              "Bloqueie os grupos de conversação que você nunca quer ouvir.",
+              "Chamadas interligadas e de emergência são mostradas como tais.",
+              "Adicione sistemas, canais de controle e prioridades no próprio rádio."
+            ]
+          },
+          {
+            "title": "Gravações e registro de chamadas",
+            "items": [
+              "Grava as chamadas P25 e DMR que você ouve: cerca de 3½ horas de P25, ou 5 de DMR.",
+              "Grave todas as chamadas, só as prioritárias ou só os grupos de conversação que você escolher.",
+              "Repita a última chamada com uma tecla e proteja as que quiser guardar.",
+              "O registro lembra cerca de 10.000 chamadas.",
+              "No computador, ouça as chamadas e salve-as como arquivos WAV."
+            ]
+          },
+          {
+            "title": "Busca",
+            "items": [
+              "Varra canais e zonas, com canais prioritários, ou acompanhe dois canais ao mesmo tempo.",
+              "A detecção automática do VFO descobre se um sinal é FM, DMR, P25, NXDN, M17 ou D-STAR.",
+              "Avisos por tons dos bombeiros e IDs MDC-1200 são decodificados.",
+              "Experimental: o Monitor Scan procura sinais em uma banda, e o Morse lê código Morse."
+            ]
+          },
+          {
+            "title": "Tela, luz e som",
+            "items": [
+              "A tela inicial mostra o grupo de conversação, quem chama, o site, o sinal e a prioridade.",
+              "Nomes para quem chama, dos seus contatos e do banco de IDs DMR.",
+              "A luz no topo fica verde em uma chamada, vermelha na Prioridade 1 e pisca em vermelho em uma emergência.",
+              "Equalizador do alto-falante para voz digital, com seis ajustes.",
+              "O relógio se acerta sozinho pelo GPS.",
+              "Botões configuráveis e um PIN opcional ao ligar.",
+              "Menus em inglês, espanhol, francês e italiano."
+            ]
+          },
+          {
+            "title": "Editor de codeplug",
+            "items": [
+              "Leia, edite e grave tudo o que há no rádio: até 4.000 canais, 500 zonas e 10.000 contatos.",
+              "Um início guiado para os seus primeiros canais.",
+              "Importe um sistema troncalizado da página dele no RadioReference.",
+              "Quase todos os ajustes do rádio, em páginas próprias.",
+              "A verificação encontra problemas e leva você até eles.",
+              "Se o cabo se soltar durante a gravação, o codeplug anterior continua em uso."
+            ]
+          },
+          {
+            "title": "Instalador e recuperação",
+            "items": [
+              "Instale e atualize o sm00Z em poucos passos. A calibração de fábrica é mantida.",
+              "A primeira instalação exige um backup verificado e para diante de um rádio que não conhece.",
+              "Ajuda passo a passo para um rádio que não liga.",
+              "A recuperação copia o rádio inteiro e o restaura, neste programa ou no sm00Z Rescue. Nenhum dos dois está na versão web."
+            ]
+          },
+          {
+            "title": "No seu celular e no seu idioma",
+            "items": [
+              "O aplicativo para Android edita codeplugs, atualiza o rádio, faz backups completos e toca gravações, com um adaptador USB.",
+              "O CPS, o sm00Z Rescue e o aplicativo estão em 12 idiomas. Nenhum falante nativo os revisou ainda."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Добро пожаловать в sm00Z v3.6.9",
+        "lead": "Это первая публичная версия, поэтому здесь показано, что она умеет. После обновления в этом окне будет только то, что изменилось.",
+        "groups": [
+          {
+            "title": "Только слушает",
+            "items": [
+              "Рация только принимает. После установки она не может передавать, даже в чрезвычайной ситуации.",
+              "К прошивке Baofeng можно вернуться с помощью полной копии, сделанной в начале.",
+              "Бесплатно, с открытым исходным кодом. Без учётной записи, и о вас ничего не отправляется."
+            ]
+          },
+          {
+            "title": "Что она слышит",
+            "items": [
+              "P25 Phase I, обычную и транкинговую связь, и DMR.",
+              "NXDN, M17 и D-STAR.",
+              "FM с тонами, авиационный диапазон AM и FM-радиовещание.",
+              "Координаты и сообщения APRS, с картой на рации.",
+              "Транкинг DMR Tier III и Connect Plus, проверенный гораздо меньше.",
+              "Зашифрованные вызовы остаются без звука."
+            ]
+          },
+          {
+            "title": "Транкинг P25",
+            "items": [
+              "Следит за выбранными разговорными группами и переходит на самый сильный сайт (базовую станцию).",
+              "Зона может следовать за сайтом, который вы слышите: каналы меняются вместе с вами.",
+              "Три уровня приоритета: более важный вызов может прервать менее важный.",
+              "Заблокируйте группы, которые никогда не хотите слышать.",
+              "Объединённые и экстренные вызовы отмечаются на экране.",
+              "Добавляйте системы, каналы управления и приоритеты прямо на рации."
+            ]
+          },
+          {
+            "title": "Записи и журнал вызовов",
+            "items": [
+              "Записывает вызовы P25 и DMR, которые вы слышите: около 3½ часов P25 или 5 часов DMR.",
+              "Записывайте все вызовы, только приоритетные или только выбранные группы.",
+              "Повторяйте последний вызов одной кнопкой и защищайте те, которые хотите сохранить.",
+              "Журнал помнит около 10 000 вызовов.",
+              "На компьютере слушайте вызовы и сохраняйте их в файлы WAV."
+            ]
+          },
+          {
+            "title": "Поиск",
+            "items": [
+              "Сканируйте каналы и зоны с приоритетными каналами или следите за двумя каналами сразу.",
+              "Автоопределение в VFO выясняет, что это за сигнал: FM, DMR, P25, NXDN, M17 или D-STAR.",
+              "Декодируются тональные вызовы пожарных служб и ID MDC-1200.",
+              "Экспериментально: Monitor Scan ищет сигналы в диапазоне, а Morse читает азбуку Морзе."
+            ]
+          },
+          {
+            "title": "Экран, индикатор и звук",
+            "items": [
+              "Главный экран показывает группу, вызывающего, сайт, сигнал и приоритет.",
+              "Имена вызывающих из ваших контактов и базы DMR ID.",
+              "Индикатор сверху горит зелёным при вызове, красным при Приоритете 1 и мигает красным при экстренном вызове.",
+              "Эквалайзер динамика для цифровой речи, шесть настроек.",
+              "Часы сами устанавливаются по GPS.",
+              "Настраиваемые кнопки и PIN при включении по желанию.",
+              "Меню на английском, испанском, французском и итальянском."
+            ]
+          },
+          {
+            "title": "Редактор кодплагов",
+            "items": [
+              "Читайте, изменяйте и записывайте всё, что есть в рации: до 4000 каналов, 500 зон и 10 000 контактов.",
+              "Пошаговое начало для первых каналов.",
+              "Импортируйте транкинговую систему с её страницы на RadioReference.",
+              "Почти все настройки рации, на отдельных страницах.",
+              "Проверка находит ошибки и ведёт к ним.",
+              "Если кабель отсоединится во время записи, продолжит работать прежний кодплаг."
+            ]
+          },
+          {
+            "title": "Прошивальщик и восстановление",
+            "items": [
+              "Устанавливайте и обновляйте sm00Z за несколько шагов. Заводская калибровка сохраняется.",
+              "Первая установка требует проверенной копии и останавливается, если рация незнакома.",
+              "Пошаговая помощь для рации, которая не запускается.",
+              "Восстановление копирует всю рацию и возвращает всё обратно, в этой программе или в sm00Z Rescue. В веб-версии нет ни того, ни другого."
+            ]
+          },
+          {
+            "title": "На телефоне и на вашем языке",
+            "items": [
+              "Приложение для Android редактирует кодплаги, обновляет рацию, делает полные копии и воспроизводит записи, с USB-адаптером.",
+              "CPS, sm00Z Rescue и приложение есть на 12 языках. Носители языка их ещё не проверяли."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Dobro došli u sm00Z v3.6.9",
+        "lead": "Ovo je prva javna verzija, pa ovde piše šta sve može. Posle ažuriranja ovaj prozor prikazuje samo ono što se promenilo.",
+        "groups": [
+          {
+            "title": "Samo sluša",
+            "items": [
+              "Radio samo prima. Posle instalacije ne može da emituje, čak ni u hitnom slučaju.",
+              "Na firmver kompanije Baofeng možete da se vratite pomoću potpune kopije napravljene na početku.",
+              "Besplatno i otvorenog koda. Bez naloga, i ništa o Vama se ne šalje."
+            ]
+          },
+          {
+            "title": "Šta može da čuje",
+            "items": [
+              "P25 Phase I, konvencionalni i trunking, i DMR.",
+              "NXDN, M17 i D-STAR.",
+              "FM sa tonovima, vazduhoplovni AM opseg i FM radio-stanice.",
+              "APRS položaje i poruke, sa mapom na radiju.",
+              "Trunking DMR Tier III i Connect Plus, mnogo manje isprobano.",
+              "Šifrovani pozivi ostaju nemi."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Prati grupe za razgovor koje izaberete i prelazi na najjaču lokaciju.",
+              "Zona može da prati lokaciju koju čujete, pa se kanali menjaju sa Vama.",
+              "Tri nivoa prioriteta: važniji poziv može da prekine manje važan.",
+              "Zaključajte grupe koje nikada ne želite da čujete.",
+              "Povezani i hitni pozivi su označeni kao takvi.",
+              "Dodajte sisteme, kontrolne kanale i prioritete na samom radiju."
+            ]
+          },
+          {
+            "title": "Snimci i dnevnik poziva",
+            "items": [
+              "Snima P25 i DMR pozive koje čujete: oko 3½ sata za P25 ili 5 za DMR.",
+              "Snimajte sve pozive, samo prioritetne ili samo grupe koje izaberete.",
+              "Ponovite poslednji poziv jednim tasterom i zaključajte one koje želite da sačuvate.",
+              "Dnevnik pamti oko 10.000 poziva.",
+              "Na računaru slušajte pozive i sačuvajte ih kao WAV datoteke."
+            ]
+          },
+          {
+            "title": "Pretraga",
+            "items": [
+              "Skenirajte kanale i zone, sa prioritetnim kanalima, ili pratite dva kanala odjednom.",
+              "Automatsko prepoznavanje u VFO režimu otkriva da li je signal FM, DMR, P25, NXDN, M17 ili D-STAR.",
+              "Dekodiraju se vatrogasni tonski pozivi i MDC-1200 ID-ovi.",
+              "Eksperimentalno: Monitor Scan traži signale u opsegu, a Morse čita Morzeovu azbuku."
+            ]
+          },
+          {
+            "title": "Ekran, lampica i zvuk",
+            "items": [
+              "Početni ekran prikazuje grupu za razgovor, pozivaoca, lokaciju, signal i prioritet.",
+              "Imena pozivalaca iz Vaših kontakata i iz baze DMR ID.",
+              "Lampica na vrhu je zelena za poziv, crvena za Prioritet 1, a trepće crveno za hitan slučaj.",
+              "Ekvilajzer zvučnika za digitalni govor, sa šest podešavanja.",
+              "Sat se sam podešava preko GPS-a.",
+              "Tasteri koje sami dodeljujete i opcioni PIN pri uključivanju.",
+              "Meniji na engleskom, španskom, francuskom i italijanskom."
+            ]
+          },
+          {
+            "title": "Uređivač codeplug-a",
+            "items": [
+              "Očitajte, uredite i upišite sve što je u radiju: do 4.000 kanala, 500 zona i 10.000 kontakata.",
+              "Vođeni početak za prve kanale.",
+              "Uvezite trunking sistem sa njegove stranice na RadioReference.",
+              "Skoro svako podešavanje radija, na posebnim stranicama.",
+              "Provera pronalazi probleme i vodi Vas do njih.",
+              "Ako se kabl izvuče tokom upisa, u upotrebi ostaje stari codeplug."
+            ]
+          },
+          {
+            "title": "Alat za flešovanje i oporavak",
+            "items": [
+              "Instalirajte i ažurirajte sm00Z u nekoliko koraka. Fabrička kalibracija ostaje.",
+              "Prva instalacija traži proverenu kopiju i staje kod radija koji ne poznaje.",
+              "Pomoć korak po korak za radio koji neće da se pokrene.",
+              "Oporavak kopira ceo radio i vraća ga, u ovom programu ili u programu sm00Z Rescue. Veb-verzija nema nijedno od ta dva."
+            ]
+          },
+          {
+            "title": "Na Vašem telefonu, na Vašem jeziku",
+            "items": [
+              "Android aplikacija uređuje codeplug, ažurira radio, pravi potpune kopije i pušta snimke, uz USB adapter.",
+              "CPS, sm00Z Rescue i aplikacija su na 12 jezika. Još ih nije proverio nijedan izvorni govornik."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

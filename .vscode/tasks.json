@@ -1,0 +1,16 @@
+{
+  // sm00Z editor tasks: Terminal > Run Task
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "sm00Z CPS: static checks", "type": "shell", "group": "test",
+      "command": "node tools/check_scanner.mjs && python3 tools/stamp.py && python3 tools/offline_zip.py", "problemMatcher": [] },
+    { "label": "sm00Z CPS: browser checks", "type": "shell", "group": "test",
+      "command": "(node sm00z/qa/server.cjs . &) ; sleep 1; for t in t3 t8 t9 t18 t20 t21; do echo \"== $t\"; node sm00z/qa/$t.mjs \"${input:codeplug}\" | grep -E 'ROUNDTRIP|ISSUES|issues'; done; pkill -f sm00z/qa/server.cjs",
+      "problemMatcher": [] },
+    { "label": "sm00Z CPS: build Windows program", "type": "shell", "group": { "kind": "build", "isDefault": true },
+      "command": "python3 tools/stamp.py && python3 tools/offline_zip.py && cd electron && sh build-windows.sh", "problemMatcher": [] }
+  ],
+  "inputs": [
+    { "id": "codeplug", "type": "promptString", "description": "The codeplug file (.bin) to check with" }
+  ]
+}

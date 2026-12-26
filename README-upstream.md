@@ -1,0 +1,137 @@
+# N2UGS CPS — free Baofeng DM-32UV firmware and programming software (CPS)
+
+**Open it in your browser: <https://www.flashmydm32.com/>**
+
+A free, open-source **web flasher and codeplug editor for the Baofeng DM-32UV** (also sold as the **DM-32**), and
+the **N2UGS firmware** it installs: P25 and DMR trunking, NXDN, D-STAR, M17, YSF, AM airband and an APRS street map
+on the radio. Everything runs in Chrome or Edge on Windows, macOS, Linux or ChromeOS, over the radio's USB programming
+cable, with nothing to install. Your radio's data, backups and files never leave your computer.
+
+**Latest firmware: N2UGS Firmware 2026.12.12-cp28-n2ugs** — APRS Map, WaveX-style menus and trunked talkgroup
+picking. The site shows what changed in a *What's new* window after each release.
+
+![The N2UGS CPS home page](.github/screenshots/home-page.png)
+
+## What's in it
+
+**The flasher** backs up the radio, installs or updates the N2UGS firmware, and restores the original Baofeng
+firmware from your backup whenever you want.
+
+**The codeplug editor** reads, edits and writes the radio, or works on files:
+
+- Channels in FM, AM, DMR, P25, NXDN, D-STAR, M17 and YSF, each mode tagged in its own color
+- Zones, scan lists, personalities, talkgroups with folders, contacts, RX group lists, DTMF contacts and APRS
+- Trunked systems: P25 trunking and DMR Tier III / Connect Plus
+- MDC-1200 ANI decode per channel, and MDC unit names (shared and per-zone lists, unit IDs in hex), kept in the DMR ID database
+- Fire tones: Quick Call II paging departments by dispatch, and the FM channels that listen for them
+- **APRS Map**: search for a place, choose a radius, build a street map from OpenStreetMap, preview it, and write it to
+  the radio (only the blocks that changed). Maps save and open as `.n2map` files
+- An importer for RadioReference talkgroups and the RadioID.net DMR ID database
+- The radio's keys, display styles (Standard, Tactical, Modern), night mode, audio, boot text and startup image
+- Open and save `.bin` codeplugs, CSV and qdmr YAML. There is a problems checker before you write.
+- Dark and light themes, in 12 languages with a flag menu in the header: English (default), Spanish, Brazilian
+  Portuguese, French, Italian, German, Polish, Russian, Serbian (Latin), Greek, Filipino and Malay (`/es/`, `/pt/`,
+  `/fr/`, `/it/`, `/de/`, `/pl/`, `/ru/`, `/sr/`, `/el/`, `/fil/`, `/ms/`). The guides, comparison and changelog are in English.
+  Every language but English and Spanish is built from the English pages by `tools/langs.py` from
+  `i18n/<code>.json`; run it after `tools/set_firmware.py`, `tools/seo.py` and `tools/guides.py`, then
+  `tools/stamp.py` and `tools/make_pwa.py`.
+
+**The N2UGS firmware** builds on Open25-DM32 and lyra XE1POC's P25 and NXDN work, with:
+
+- Connect Plus trunking (follows the control channel, no scanning)
+- MDC-1200 decode with caller ID and Last ID on the Home screen
+- Fire/EMS tone paging (Quick Call II two-tone and long tone) on chosen FM channels: one alert beep and a banner
+- The RadioWorks (W2WFP) features: scan lists, personalities, display styles, programmable keys, PTT delay, night
+  mode, NXDN alias and audio settings
+- A **SITE** marker in the status bar on trunked channels. It stays on when the radio is locked to the control
+  channel and blinks while it is hunting.
+- The N2UGS start screen
+- **New in cp28:**
+  - **APRS Map**: a street map of your area with the stations you hear, drawn with their APRS symbols and calls.
+    Tracking tunes the APRS frequency and gives your channel back; with no map loaded you get radar rings.
+    Tools > APRS Map, or a key
+  - **WaveX-style menus**: a grid of app tiles on the menu and lists on rounded cards
+  - **Talkgroups list** on listen-only trunked channels: press Up or Down and pick one talkgroup to listen to alone
+  - **The talkgroup on the Home screen**: the status card shows the talkgroup monitored, or the one a call lands on
+
+![N2UGS Firmware cp28 on the DM-32UV: the APRS Map, Tracking, the bright map, the WaveX menu and a trunked talkgroup](.github/screenshots/radio-cp28.png)
+
+| | |
+|---|---|
+| ![Channel dialog](.github/screenshots/channel-dialog.png) | ![Light theme](.github/screenshots/editor-light.png) |
+| ![Start screen](.github/screenshots/boot-screen.png) | ![MDC in the display styles](.github/screenshots/mdc-styles.png) |
+| ![The APRS Map tab in the codeplug editor](.github/screenshots/aprs-map-tab.png) | |
+
+## Getting started
+
+1. Use **Chrome or Edge** on Windows, macOS, Linux or ChromeOS. Firefox and Safari have no Web Serial.
+2. Plug in the DM-32UV's USB programming cable.
+
+**Already on N2UGS Firmware (update):** switch the radio on, select an analog FM channel and stop scanning and dual
+watch. Open the **[Flasher](https://www.flashmydm32.com/flash/)**, choose **Update**, then **Connect**,
+and **Install**. An update keeps your channels, settings, calibration and codec. Check the version on the radio in
+**Settings > My radio > About**.
+
+**First install (Baofeng firmware):** open the Flasher and choose **Install**. Keep the backup it makes: it is your
+way back to the stock firmware. If asked, put the radio in update mode (switch it off, hold **PTT** and **SK1**, switch
+it on; a green LED means it's ready).
+
+**Then:** open the **[Codeplug editor](https://www.flashmydm32.com/codeplug/)** and choose **Read from
+Radio**. For the APRS Map, build a map of your area in the editor's **APRS Map** tab and write it to the radio.
+
+The site also installs as an app (the install icon in Chrome's address bar) and then works offline. A single-file
+offline editor is in [`downloads/`](downloads/).
+
+The AMBE voice codec is **never** in this repository. The flasher takes it from your own radio, or from an official
+Baofeng firmware file, and merges it in your browser.
+
+## Running it yourself
+
+Web Serial needs a secure origin, and `localhost` counts. Clone the repository and run `start-loader.bat`
+(Windows) or `./start-loader.sh` (Linux and macOS). Either one serves this folder on <http://localhost:8320> and opens it.
+
+## Firmware source
+
+The firmware image in [`firmware/dm32/`](firmware/dm32/) is built from the
+**[`firmware-source`](https://github.com/einsteine77/n2ugs-cps/tree/firmware-source)** branch of this repository
+(GPL-3.0-or-later). That branch has the full history and credits every author. To build it:
+
+```sh
+make BOARD=dm32 CONFIG_M17=y CONFIG_MDC1200=y
+```
+
+You need the C-SKY toolchain; the branch's README covers setup. `tools/set_firmware.py` points this site at a new
+build.
+
+## Help and discussion
+
+Questions, flashing help, codeplug tips and feature ideas: join the
+[N2UGS Discord server](https://discord.gg/dTmbPCrXvA). Bugs can also go to
+[GitHub issues](https://github.com/einsteine77/n2ugs-cps/issues), with the report the flasher offers.
+
+## A word of caution
+
+This is experimental, community-made firmware. Keep the backup the flasher makes. Transmit only on frequencies
+and in modes you are licensed for, and only with equipment approved for them. CB, 6 m and channels marked receive
+only stay receive-only for a reason.
+
+## Credits
+
+Built on the work of:
+
+- [RadioFoundry](https://github.com/radiofoundry/radiofoundry): the original web flasher and codeplug editor (MIT)
+- [Open25-DM32](https://github.com/tylerwatt12/Open25-DM32): the firmware base (GPL-3.0)
+- [DM32-nxdn-p25](https://github.com/donttellmeimcute/DM32-nxdn-p25) by lyra XE1POC: P25, NXDN and the site this
+  one grew from
+- [RadioWorks](https://github.com/w2wfp/radioworks) by W2WFP: scan lists, personalities, display styles, audio
+  and the RadioReference importer (MIT)
+
+The N2UGS additions are Connect Plus, MDC-1200, the APRS Map, the start screen, the SITE marker and this CPS's design. Fonts:
+Geist and Barlow Condensed (SIL OFL 1.1).
+
+## License
+
+The site (this branch) is under the [MIT License](LICENSE). The firmware is GPL-3.0-or-later; see
+[`NOTICE`](NOTICE) and [`firmware/LICENSES/`](firmware/LICENSES/).
+
+73 de N2UGS · Buffalo, NY
