@@ -6,7 +6,7 @@ import { inApp, appInfo, pickFile, giveFile } from "../flasher/phoneapp.js?v=c8d
 import { lastBackup, firmware } from "./jobs.js?v=d1a7224ad3";
 import { updateLine } from "./updates.js?v=834139ea0d";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
-import { newest, isNew } from "./news.js?v=97d320686a";
+import { newest, isNew } from "./news.js?v=98138ef44e";
 import { shell, inLanguage } from "./shell.js?v=710f9ebe9c";
 
 shell("home", "app.nav.home");

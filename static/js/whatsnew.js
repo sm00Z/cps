@@ -2,9 +2,9 @@
 // Copyright (c) 2026 N2UGS
 // What's new: once per release, a window with what changed in the firmware and the CPS (data/changes.json, newest
 // first), and again from any [data-whatsnew] button or link, the menu's among them. A page without this script reaches it as
-// index.html#whats-new. An entry has "groups" (everything there is, for a first version) or "firmware" and "cps" (what
+// index.html#whats-new. A first visit opens it on everything sm00Z can do, a button leads to the other list. An entry has "groups" (everything there is, for a first version) or "firmware" and "cps" (what
 // changed). Remembers the release seen in this browser only.
-import { el, words as T, entry, sections } from "./news.js?v=ab61202091";
+import { el, words as T, view, sections } from "./news.js?v=9e9f4c8833";
 import { mark } from "./mark.js?v=69a9f06cdc";
 
 const KEY = "sm00z-whatsnew";
@@ -19,9 +19,9 @@ try {
 	// no storage: the window shows on each visit until closed, which is acceptable
 }
 
-function show(rel) {
+function show(releases, welcome) {
 	if (document.querySelector("dialog.whatsnew")) return;
-	const txt = entry(rel);
+	const rel = releases[0], txt = view(releases, welcome);
 	const dlg = el("dialog", { class: "whatsnew", "aria-labelledby": "wn-title" });
 	const done = () => {
 		try {
@@ -41,6 +41,8 @@ function show(rel) {
 	};
 	const x = el("button", { type: "button", class: "wn-x", "aria-label": T.dismiss }, "×");
 	x.addEventListener("click", done);
+	const swap = txt.swap && el("button", { type: "button", class: "btn wn-swap" }, txt.swap);
+	swap?.addEventListener("click", () => { done(); dlg.remove(); show(releases, !welcome); });
 	dlg.append(...[
 		el("header", { class: "wn-head" },
 			mark("wn-mark"),
@@ -52,6 +54,7 @@ function show(rel) {
 			el("span", { class: "wn-chip" }, `${T.fw} `, el("code", {}, rel.firmware)),
 			el("span", { class: "wn-chip" }, `${T.cps} `, el("code", {}, rel.cps))),
 		txt.lead ? el("p", { class: "wn-lead" }, txt.lead) : null,
+		swap,
 		el("div", { class: "wn-cols" }, ...sections(txt)),
 		txt.note ? el("p", { class: "notice wn-note" }, txt.note) : null,
 		el("footer", { class: "wn-foot" },
@@ -73,11 +76,11 @@ if (!window.AndroidApp) fetch(`${root}data/changes.json`, { cache: "no-cache" })
 		if (!rel) return;
 		for (const b of document.querySelectorAll("[data-whatsnew]")) {
 			b.hidden = false;
-			b.addEventListener("click", (e) => { e.preventDefault(); show(rel); });	// in place: an open codeplug stays open
+			b.addEventListener("click", (e) => { e.preventDefault(); show(d.releases, false); });	// in place: an open codeplug stays open
 		}
 		const asked = location.hash === "#whats-new";
 		if (asked) history.replaceState(null, "", location.pathname + location.search);
 		// never by itself in the flasher: it has a notice of its own to read first
-		if (asked || seen !== rel.id && !/\/flash\/(index\.html)?$/.test(location.pathname)) show(rel);
+		if (asked || seen !== rel.id && !/\/flash\/(index\.html)?$/.test(location.pathname)) show(d.releases, !asked && !seen);
 	})
 	.catch(() => {});	// offline with no cached copy: nothing to show

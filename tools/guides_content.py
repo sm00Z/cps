@@ -426,7 +426,7 @@ def src(url, text="Source"):
 
 
 ROWS = (
-	("us", "sm00Z v3.6.9", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, D-STAR, M17, FM, AM airband, broadcast FM, APRS",
+	("us", "sm00Z v3.6.10", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, D-STAR, M17, FM, AM airband, broadcast FM, APRS",
 		"P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus", "P25 and DMR calls, about 3½ hours of P25, with a call log",
 		"sm00Z CPS: Windows program, Chrome or Edge, Android app", "GPL-3.0-or-later", '<a href="{root}guides/sm00z-features/">Features</a>'),
 	("", "N2UGS Firmware cp35", "Both", "P25, DMR, NXDN, D-STAR, M17 with text messages, YSF with WIRES-X (experimental), FM, AM airband, APRS",
@@ -486,6 +486,19 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 
 # ------------------------------------------------------------------ changelog
 RELEASES = (
+	("v3.6.10", "2026-12-27", "December 27, 2026", "Better reception. The fixes come from RadioFoundry, the project sm00Z is built on.", (
+		"FM: on a channel with a tone, long transmissions no longer pull the receiver off frequency.",
+		"DMR: strong signals no longer overload the receiver.",
+		"P25 and NXDN: the start of a weak or disturbed call is found more often.",
+		"P25 trunking: a dropout of up to 3 seconds no longer makes the radio search for the control channel. It was 1 second.",
+		"DMR: a call that follows one cut off in the middle is no longer missed.",
+		"DMR: a channel saved with the wide 25 kHz filter now works, and a disturbed call no longer raises a false emergency alert.",
+		"P25 and NXDN: a channel that did not open at once is tried again every second.",
+		"DMR Tier III: the radio remembers 16 neighbor sites. It was 4.",
+		"RX past bands: the radio refuses what it cannot receive, 628 to 761 MHz and above 880 MHz. From 761 MHz up it hears better.",
+		"Radios with the newer receiver chip: better P25 and NXDN reception. This was not tested on such a radio.",
+		"A setting changed while the radio is very busy is no longer lost.",
+		"sm00Z CPS and the app: What's new shows everything sm00Z can do on a first visit, and what changed after an update.")),
 	("v3.6.9", "2026-12-26", "December 26, 2026", "The first public version: firmware, sm00Z CPS, sm00Z Rescue and the Android app. Earlier versions were private.", (
 		"One version number for everything.",
 		"sm00Z for Android: the CPS, the flasher, Recovery and the recordings on a phone or tablet.",

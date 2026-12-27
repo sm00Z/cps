@@ -25,7 +25,7 @@ sm00Z CPS edits the codeplug of a Baofeng DM-32UV with the sm00Z firmware and in
   finds what is missing.
 - **After a change** to a page, script, style or text:
   `python3 sm00z/flasher_i18n.py && python3 tools/seo.py && python3 tools/guides.py && python3 tools/stamp.py && python3 tools/make_pwa.py && python3 tools/offline_zip.py && python3 tools/stamp.py`
-- **Version:** `python3 sm00z/set_build.py 3.6.9` for a release, with a number behind it for a test build. The CPS, Rescue, the pages and the app all read it.
+- **Version:** `python3 sm00z/set_build.py 3.6.10` for a release, with a number behind it for a test build. The CPS, Rescue, the pages and the app all read it.
 - **New firmware:** `python3 sm00z/set_sm00z_firmware.py <release .json>`, with the `.bin` beside it.
 - **Program IDs never change:** `org.sm00z.scanner` and `org.sm00z.rescue`. Another kind of sm00Z gets its own.
 - **The uninstaller** removes only the files on the list `electron/uninstall-list.mjs` makes: the folder may hold the user's own.

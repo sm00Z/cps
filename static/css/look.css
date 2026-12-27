@@ -89,6 +89,7 @@ dialog.whatsnew::backdrop { background: rgb(14 20 26 / 70%); backdrop-filter: bl
 .wn-chip { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; color: var(--muted); }
 .wn-chip code { color: var(--text); background: none; padding: 0; }
 .wn-lead { margin: 14px 22px 0; }
+.wn-swap { margin: 12px 22px 0; }
 .wn-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; padding: 12px 22px 0; }
 .wn-cols h3 { margin: 6px 0 6px; font-size: .95rem; color: var(--link); }
 .wn-cols ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 7px; font-size: .92rem; }

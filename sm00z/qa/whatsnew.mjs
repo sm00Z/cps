@@ -7,6 +7,8 @@ import { appSide } from "./appside.mjs";
 const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ["--no-sandbox"] });
 let fails = 0;
 const check = (what, ok) => { console.log(ok ? "ok  " : "FAIL", what); if (!ok) fails++; };
+const { releases } = JSON.parse((await import("node:fs")).readFileSync(new URL("../../data/changes.json", import.meta.url)));
+const newest = releases[0].en.groups.length, tour = releases.find((r) => r.tour).en.groups.length;
 const at = "http://127.0.0.1:47325/";
 for (const start of ["index.html", "codeplug/index.html", "es/index.html"]) {
 	for (const [name, sel, goes] of [["Update the Radio", ".wn-foot a.btn", "flash/"], ["How to update", ".wn-foot a:not(.btn)", "index.html"],
@@ -23,6 +25,23 @@ for (const start of ["index.html", "codeplug/index.html", "es/index.html"]) {
 		check(`${start}, ${name}: stays closed`, await open() === 0);
 		await ctx.close();
 	}
+}
+// A first visit shows everything it can do, a visit after an update what changed; each has a button to the other
+for (const [start, old, parts] of [["index.html", null, tour], ["index.html", "sm00Z-3.6.9", newest], ["de/index.html", null, tour], ["codeplug/index.html", "sm00Z-3.6.9", newest]]) {
+	const page = await (await browser.newContext()).newPage(), n = () => page.locator("dialog.whatsnew[open] .wn-cols section").count(), title = () => page.locator("#wn-title").innerText();
+	if (old) await page.addInitScript((v) => { if (!localStorage.getItem("sm00z-whatsnew")) localStorage.setItem("sm00z-whatsnew", v); }, old);
+	const name = `${start}, ${old ? "after an update" : "first visit"}`;
+	await page.goto(at + start, { waitUntil: "networkidle" });
+	check(`${name}: the right list, under the newest version's name`, await n() === parts && (await title()).includes(releases[0].firmware));
+	await page.click(".wn-swap");
+	check(`${name}: the button shows the other list`, await n() === (parts === tour ? newest : tour) && await page.locator("dialog.whatsnew").count() === 1);
+	await page.click(".wn-swap");
+	check(`${name}: and back`, await n() === parts);
+	await page.click(".wn-foot button"); await page.reload({ waitUntil: "networkidle" });
+	check(`${name}: closed for good`, await page.locator("dialog.whatsnew").count() === 0);
+	await page.click(".site-nav .nav-new"); await page.waitForSelector("dialog.whatsnew[open]");
+	check(`${name}: the menu opens the changes`, await n() === newest);
+	await page.context().close();
 }
 for (const start of ["flash/index.html", "es/flash/index.html"]) {
 	const page = await (await browser.newContext()).newPage();
@@ -48,7 +67,9 @@ await Promise.all(["", "es/", "pt/", "fr/", "it/", "de/", "pl/", "ru/", "sr/", "
 	await page.addInitScript(() => sessionStorage.setItem("qaNews", "1")); await page.addInitScript(appSide);
 	const name = `app ${l || "en/"}`;
 	await page.goto(`${at}${l}phone/index.html`); await page.waitForURL(/new\.html#first$/); await page.locator("#news h3").first().waitFor();
-	check(`${name}: opens on the first start, whole, none too wide`, await page.locator("#news section").count() === 9 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+	check(`${name}: opens on the first start, whole, none too wide`, await page.locator("#news section").count() === tour && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+	await page.click("#swap");
+	check(`${name}: its button shows the changes, none too wide`, await page.locator("#news section").count() === newest && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	await page.click("#ok"); await page.waitForURL(/phone\/index\.html$/); await page.waitForTimeout(500);
 	check(`${name}: Got It leads home, and it stays there`, /phone\/index\.html$/.test(page.url()));
 	await page.goto(`${at}${l}phone/more.html`); await page.click('a[href="new.html"]'); await page.locator("#news h3").first().waitFor();

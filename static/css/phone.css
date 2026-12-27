@@ -358,5 +358,6 @@
 
 /* What's new */
 .app-whatsnew h3 { font: 600 1.1rem/1.3 var(--font-display); color: var(--link); margin: 1.25rem 0 .4rem; }
+.app-whatsnew #swap { width: 100%; min-height: 3rem; white-space: normal; }
 .app-whatsnew ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem; }
 .app-whatsnew #ok { display: flex; justify-content: center; align-items: center; min-height: 3rem; margin-top: 1.5rem; }

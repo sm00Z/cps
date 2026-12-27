@@ -2,7 +2,338 @@
   "about": "What's new, newest first. The site shows the first entry once to each visitor (static/js/whatsnew.js); the What's new button shows it again. Add an entry with each firmware or CPS release, in all languages.",
   "releases": [
     {
+      "id": "sm00Z-3.6.10",
+      "date": "2026-12-27",
+      "firmware": "sm00Z v3.6.10",
+      "cps": "3.6.10",
+      "en": {
+        "title": "What's new in sm00Z v3.6.10",
+        "lead": "Better reception. The fixes come from RadioFoundry, the project sm00Z is built on.",
+        "groups": [
+          {
+            "title": "Reception",
+            "items": [
+              "FM: on a channel with a tone, long transmissions no longer pull the receiver off frequency.",
+              "DMR: strong signals no longer overload the receiver.",
+              "P25 and NXDN: the start of a weak or disturbed call is found more often.",
+              "P25 trunking: a dropout of up to 3 seconds no longer makes the radio search for the control channel. It was 1 second.",
+              "DMR: a call that follows one cut off in the middle is no longer missed.",
+              "DMR: a channel saved with the wide 25 kHz filter now works, and a disturbed call no longer raises a false emergency alert.",
+              "P25 and NXDN: a channel that did not open at once is tried again every second.",
+              "DMR Tier III: the radio remembers 16 neighbor sites. It was 4.",
+              "RX past bands: the radio refuses what it cannot receive, 628 to 761 MHz and above 880 MHz. From 761 MHz up it hears better.",
+              "Radios with the newer receiver chip: better P25 and NXDN reception. This was not tested on such a radio."
+            ]
+          },
+          {
+            "title": "Settings",
+            "items": [
+              "A setting changed while the radio is very busy is no longer lost."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.6.10",
+        "lead": "Mejor recepción. Las correcciones vienen de RadioFoundry, el proyecto en el que se basa sm00Z.",
+        "groups": [
+          {
+            "title": "Recepción",
+            "items": [
+              "FM: en un canal con tono, las transmisiones largas ya no desvían el receptor de su frecuencia.",
+              "DMR: las señales fuertes ya no saturan el receptor.",
+              "P25 y NXDN: el comienzo de una llamada débil o con interferencias se detecta más a menudo.",
+              "Trunking P25: un corte de hasta 3 segundos ya no hace que la radio busque el canal de control. Antes era 1 segundo.",
+              "DMR: ya no se pierde la llamada que sigue a otra cortada a la mitad.",
+              "DMR: un canal guardado con el filtro ancho de 25 kHz ahora funciona, y una llamada con interferencias ya no provoca una falsa alerta de emergencia.",
+              "P25 y NXDN: un canal que no se abrió al instante se vuelve a intentar cada segundo.",
+              "DMR Tier III: la radio recuerda 16 sitios vecinos. Antes eran 4.",
+              "RX past bands: la radio rechaza lo que no puede recibir, de 628 a 761 MHz y por encima de 880 MHz. A partir de 761 MHz recibe mejor.",
+              "Radios con el chip receptor más nuevo: mejor recepción de P25 y NXDN. Esto no se probó en una radio de ese tipo."
+            ]
+          },
+          {
+            "title": "Ajustes",
+            "items": [
+              "Un ajuste cambiado mientras la radio está muy ocupada ya no se pierde."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.6.10",
+        "lead": "Besserer Empfang. Die Korrekturen stammen von RadioFoundry, dem Projekt, auf dem sm00Z aufbaut.",
+        "groups": [
+          {
+            "title": "Empfang",
+            "items": [
+              "FM: Auf einem Kanal mit Ton ziehen lange Durchgänge den Empfänger nicht mehr von der Frequenz weg.",
+              "DMR: Starke Signale übersteuern den Empfänger nicht mehr.",
+              "P25 und NXDN: Der Anfang eines schwachen oder gestörten Rufs wird öfter erkannt.",
+              "P25-Bündelfunk: Nach einem Aussetzer von bis zu 3 Sekunden sucht das Funkgerät den Kontrollkanal nicht mehr neu. Bisher war es 1 Sekunde.",
+              "DMR: Ein Ruf nach einem mittendrin abgebrochenen Ruf wird nicht mehr verpasst.",
+              "DMR: Ein mit dem breiten 25-kHz-Filter gespeicherter Kanal funktioniert jetzt, und ein gestörter Ruf löst keinen falschen Notrufalarm mehr aus.",
+              "P25 und NXDN: Ein Kanal, der sich nicht sofort öffnete, wird jede Sekunde erneut versucht.",
+              "DMR Tier III: Das Funkgerät merkt sich 16 Nachbarstandorte. Bisher waren es 4.",
+              "RX past bands: Das Funkgerät lehnt ab, was es nicht empfangen kann: 628 bis 761 MHz und über 880 MHz. Ab 761 MHz empfängt es besser.",
+              "Funkgeräte mit dem neueren Empfängerchip: besserer Empfang von P25 und NXDN. Das wurde nicht auf einem solchen Gerät getestet."
+            ]
+          },
+          {
+            "title": "Einstellungen",
+            "items": [
+              "Eine Einstellung, die Sie ändern, während das Funkgerät stark beschäftigt ist, geht nicht mehr verloren."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.6.10",
+        "lead": "Καλύτερη λήψη. Οι διορθώσεις προέρχονται από το RadioFoundry, το έργο στο οποίο βασίζεται το sm00Z.",
+        "groups": [
+          {
+            "title": "Λήψη",
+            "items": [
+              "FM: σε κανάλι με τόνο, οι μεγάλες εκπομπές δεν βγάζουν πια τον δέκτη από τη συχνότητα.",
+              "DMR: τα ισχυρά σήματα δεν υπερφορτώνουν πια τον δέκτη.",
+              "P25 και NXDN: η αρχή μιας αδύναμης ή διαταραγμένης κλήσης εντοπίζεται πιο συχνά.",
+              "P25 trunking: μια διακοπή έως 3 δευτερόλεπτα δεν κάνει πια τον ασύρματο να ψάχνει το κανάλι ελέγχου. Πριν ήταν 1 δευτερόλεπτο.",
+              "DMR: μια κλήση που ακολουθεί μια άλλη που κόπηκε στη μέση δεν χάνεται πια.",
+              "DMR: ένα κανάλι αποθηκευμένο με το πλατύ φίλτρο 25 kHz λειτουργεί τώρα, και μια διαταραγμένη κλήση δεν προκαλεί πια ψευδή συναγερμό έκτακτης ανάγκης.",
+              "P25 και NXDN: ένα κανάλι που δεν άνοιξε αμέσως δοκιμάζεται ξανά κάθε δευτερόλεπτο.",
+              "DMR Tier III: ο ασύρματος θυμάται 16 γειτονικούς σταθμούς. Πριν ήταν 4.",
+              "RX past bands: ο ασύρματος απορρίπτει ό,τι δεν μπορεί να λάβει, από 628 έως 761 MHz και πάνω από 880 MHz. Από 761 MHz και πάνω ακούει καλύτερα.",
+              "Ασύρματοι με το νεότερο τσιπ δέκτη: καλύτερη λήψη P25 και NXDN. Αυτό δεν δοκιμάστηκε σε τέτοιον ασύρματο."
+            ]
+          },
+          {
+            "title": "Ρυθμίσεις",
+            "items": [
+              "Μια ρύθμιση που αλλάζει όταν ο ασύρματος είναι πολύ απασχολημένος δεν χάνεται πια."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.6.10",
+        "lead": "Mas mahusay na pagtanggap. Galing ang mga pag-aayos sa RadioFoundry, ang proyektong pinagbatayan ng sm00Z.",
+        "groups": [
+          {
+            "title": "Pagtanggap",
+            "items": [
+              "FM: sa channel na may tono, hindi na inaalis ng mahahabang transmisyon ang receiver sa frequency nito.",
+              "DMR: hindi na nag-o-overload ang receiver dahil sa malalakas na signal.",
+              "P25 at NXDN: mas madalas nang nahahanap ang simula ng mahina o may sagabal na tawag.",
+              "P25 trunking: hindi na hinahanap ng radyo ang control channel kapag nawala ang signal nang hanggang 3 segundo. Dati ay 1 segundo.",
+              "DMR: hindi na nakakaligtaan ang tawag na kasunod ng naputol sa gitna.",
+              "DMR: gumagana na ang channel na na-save na may malapad na 25 kHz na filter, at hindi na nagdudulot ng maling emergency alert ang tawag na may sagabal.",
+              "P25 at NXDN: sinusubukan muli bawat segundo ang channel na hindi agad nagbukas.",
+              "DMR Tier III: natatandaan ng radyo ang 16 na kalapit na site. Dati ay 4.",
+              "RX past bands: tinatanggihan ng radyo ang hindi nito kayang tanggapin, 628 hanggang 761 MHz at higit sa 880 MHz. Mula 761 MHz pataas, mas malinaw ang pagtanggap nito.",
+              "Mga radyong may mas bagong receiver chip: mas mahusay na pagtanggap ng P25 at NXDN. Hindi ito nasubukan sa ganoong radyo."
+            ]
+          },
+          {
+            "title": "Mga setting",
+            "items": [
+              "Hindi na nawawala ang setting na binago habang abalang-abala ang radyo."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Nouveautés de sm00Z v3.6.10",
+        "lead": "Meilleure réception. Les corrections viennent de RadioFoundry, le projet sur lequel repose sm00Z.",
+        "groups": [
+          {
+            "title": "Réception",
+            "items": [
+              "FM : sur un canal avec tonalité, les longues transmissions ne décalent plus le récepteur de sa fréquence.",
+              "DMR : les signaux forts ne saturent plus le récepteur.",
+              "P25 et NXDN : le début d'un appel faible ou perturbé est détecté plus souvent.",
+              "Trunking P25 : une coupure de 3 secondes au plus ne fait plus chercher le canal de contrôle à la radio. C'était 1 seconde.",
+              "DMR : un appel qui suit un appel coupé au milieu n'est plus manqué.",
+              "DMR : un canal enregistré avec le filtre large de 25 kHz fonctionne maintenant, et un appel perturbé ne déclenche plus de fausse alerte d'urgence.",
+              "P25 et NXDN : un canal qui ne s'est pas ouvert tout de suite est réessayé chaque seconde.",
+              "DMR Tier III : la radio retient 16 sites voisins. C'était 4.",
+              "RX past bands : la radio refuse ce qu'elle ne peut pas recevoir, de 628 à 761 MHz et au-dessus de 880 MHz. À partir de 761 MHz, elle reçoit mieux.",
+              "Radios avec la puce de réception plus récente : meilleure réception P25 et NXDN. Cela n'a pas été testé sur une telle radio."
+            ]
+          },
+          {
+            "title": "Réglages",
+            "items": [
+              "Un réglage changé pendant que la radio est très occupée n'est plus perdu."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.6.10",
+        "lead": "Ricezione migliore. Le correzioni vengono da RadioFoundry, il progetto su cui si basa sm00Z.",
+        "groups": [
+          {
+            "title": "Ricezione",
+            "items": [
+              "FM: su un canale con tono, le trasmissioni lunghe non spostano più il ricevitore dalla frequenza.",
+              "DMR: i segnali forti non saturano più il ricevitore.",
+              "P25 e NXDN: l'inizio di una chiamata debole o disturbata viene trovato più spesso.",
+              "Trunking P25: un'interruzione fino a 3 secondi non fa più cercare alla radio il canale di controllo. Prima era 1 secondo.",
+              "DMR: una chiamata che segue un'altra interrotta a metà non va più persa.",
+              "DMR: un canale salvato con il filtro largo da 25 kHz ora funziona, e una chiamata disturbata non provoca più un falso allarme di emergenza.",
+              "P25 e NXDN: un canale che non si è aperto subito viene ritentato ogni secondo.",
+              "DMR Tier III: la radio ricorda 16 siti vicini. Prima erano 4.",
+              "RX past bands: la radio rifiuta ciò che non può ricevere, da 628 a 761 MHz e oltre 880 MHz. Da 761 MHz in su riceve meglio.",
+              "Radio con il chip ricevitore più recente: ricezione P25 e NXDN migliore. Non è stato provato su una radio di questo tipo."
+            ]
+          },
+          {
+            "title": "Impostazioni",
+            "items": [
+              "Un'impostazione cambiata mentre la radio è molto occupata non va più persa."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.6.10",
+        "lead": "Penerimaan lebih baik. Pembaikan ini datang daripada RadioFoundry, projek yang menjadi asas sm00Z.",
+        "groups": [
+          {
+            "title": "Penerimaan",
+            "items": [
+              "FM: pada saluran bernada, penghantaran panjang tidak lagi menarik penerima keluar daripada frekuensinya.",
+              "DMR: isyarat kuat tidak lagi membebankan penerima.",
+              "P25 dan NXDN: permulaan panggilan yang lemah atau terganggu lebih kerap dikesan.",
+              "Trunking P25: gangguan sehingga 3 saat tidak lagi membuat radio mencari saluran kawalan. Dahulu 1 saat.",
+              "DMR: panggilan selepas panggilan yang terputus di tengah jalan tidak lagi terlepas.",
+              "DMR: saluran yang disimpan dengan penapis lebar 25 kHz kini berfungsi, dan panggilan yang terganggu tidak lagi mencetuskan amaran kecemasan palsu.",
+              "P25 dan NXDN: saluran yang tidak terus terbuka dicuba semula setiap saat.",
+              "DMR Tier III: radio mengingati 16 tapak jiran. Dahulu 4.",
+              "RX past bands: radio menolak apa yang tidak dapat diterimanya, 628 hingga 761 MHz dan melebihi 880 MHz. Dari 761 MHz ke atas, penerimaannya lebih baik.",
+              "Radio dengan cip penerima yang lebih baharu: penerimaan P25 dan NXDN lebih baik. Ini tidak diuji pada radio sedemikian."
+            ]
+          },
+          {
+            "title": "Tetapan",
+            "items": [
+              "Tetapan yang diubah semasa radio sangat sibuk tidak lagi hilang."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.6.10",
+        "lead": "Lepszy odbiór. Poprawki pochodzą z RadioFoundry, projektu, na którym opiera się sm00Z.",
+        "groups": [
+          {
+            "title": "Odbiór",
+            "items": [
+              "FM: na kanale z tonem długie transmisje nie odciągają już odbiornika od częstotliwości.",
+              "DMR: silne sygnały nie przesterowują już odbiornika.",
+              "P25 i NXDN: początek słabego lub zakłóconego połączenia jest częściej wykrywany.",
+              "Trunking P25: zanik do 3 sekund nie powoduje już szukania kanału sterującego. Wcześniej była to 1 sekunda.",
+              "DMR: połączenie następujące po przerwanym w połowie nie jest już gubione.",
+              "DMR: kanał zapisany z szerokim filtrem 25 kHz teraz działa, a zakłócone połączenie nie wywołuje już fałszywego alarmu.",
+              "P25 i NXDN: kanał, który nie otworzył się od razu, jest ponawiany co sekundę.",
+              "DMR Tier III: radio pamięta 16 sąsiednich stacji. Wcześniej były 4.",
+              "RX past bands: radio odrzuca to, czego nie może odebrać: od 628 do 761 MHz i powyżej 880 MHz. Od 761 MHz w górę odbiera lepiej.",
+              "Radia z nowszym układem odbiornika: lepszy odbiór P25 i NXDN. Nie sprawdzono tego na takim radiu."
+            ]
+          },
+          {
+            "title": "Ustawienia",
+            "items": [
+              "Ustawienie zmienione, gdy radio jest bardzo zajęte, już nie ginie."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.6.10",
+        "lead": "Melhor recepção. As correções vêm do RadioFoundry, o projeto em que o sm00Z se baseia.",
+        "groups": [
+          {
+            "title": "Recepção",
+            "items": [
+              "FM: em um canal com tom, transmissões longas não tiram mais o receptor da frequência.",
+              "DMR: sinais fortes não sobrecarregam mais o receptor.",
+              "P25 e NXDN: o início de uma chamada fraca ou com interferência é encontrado com mais frequência.",
+              "Trunking P25: uma falha de até 3 segundos não faz mais o rádio procurar o canal de controle. Antes era 1 segundo.",
+              "DMR: uma chamada que vem depois de outra cortada no meio não se perde mais.",
+              "DMR: um canal salvo com o filtro largo de 25 kHz agora funciona, e uma chamada com interferência não gera mais um falso alerta de emergência.",
+              "P25 e NXDN: um canal que não abriu na hora é tentado de novo a cada segundo.",
+              "DMR Tier III: o rádio lembra 16 sites vizinhos. Antes eram 4.",
+              "RX past bands: o rádio recusa o que não consegue receber, de 628 a 761 MHz e acima de 880 MHz. A partir de 761 MHz, ele recebe melhor.",
+              "Rádios com o chip receptor mais novo: melhor recepção de P25 e NXDN. Isso não foi testado em um rádio desse tipo."
+            ]
+          },
+          {
+            "title": "Configurações",
+            "items": [
+              "Uma configuração alterada enquanto o rádio está muito ocupado não se perde mais."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.6.10",
+        "lead": "Приём стал лучше. Исправления взяты из RadioFoundry, проекта, на котором основан sm00Z.",
+        "groups": [
+          {
+            "title": "Приём",
+            "items": [
+              "FM: на канале с тоном длинные передачи больше не уводят приёмник с частоты.",
+              "DMR: сильные сигналы больше не перегружают приёмник.",
+              "P25 и NXDN: начало слабого вызова или вызова с помехами находится чаще.",
+              "Транкинг P25: после пропадания сигнала до 3 секунд рация больше не ищет канал управления. Раньше была 1 секунда.",
+              "DMR: вызов, следующий за оборвавшимся на середине, больше не пропускается.",
+              "DMR: канал, сохранённый с широким фильтром 25 кГц, теперь работает, а вызов с помехами больше не вызывает ложную тревогу.",
+              "P25 и NXDN: канал, который не открылся сразу, проверяется снова каждую секунду.",
+              "DMR Tier III: рация помнит 16 соседних станций. Раньше было 4.",
+              "RX past bands: рация отклоняет то, что не может принять: от 628 до 761 МГц и выше 880 МГц. От 761 МГц и выше она принимает лучше.",
+              "Рации с более новой микросхемой приёмника: лучше приём P25 и NXDN. На такой рации это не проверялось."
+            ]
+          },
+          {
+            "title": "Настройки",
+            "items": [
+              "Настройка, изменённая, когда рация сильно занята, больше не теряется."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.6.10",
+        "lead": "Bolji prijem. Ispravke potiču iz projekta RadioFoundry, na kom je sm00Z zasnovan.",
+        "groups": [
+          {
+            "title": "Prijem",
+            "items": [
+              "FM: na kanalu sa tonom duga emitovanja više ne pomeraju prijemnik sa frekvencije.",
+              "DMR: jaki signali više ne preopterećuju prijemnik.",
+              "P25 i NXDN: početak slabog ili ometanog poziva češće se pronalazi.",
+              "P25 trunking: prekid do 3 sekunde više ne tera radio da traži kontrolni kanal. Ranije je to bila 1 sekunda.",
+              "DMR: poziv koji sledi posle poziva prekinutog na sredini više se ne propušta.",
+              "DMR: kanal sačuvan sa širokim filterom od 25 kHz sada radi, a ometan poziv više ne izaziva lažno upozorenje za hitan slučaj.",
+              "P25 i NXDN: kanal koji se nije odmah otvorio pokušava se ponovo svake sekunde.",
+              "DMR Tier III: radio pamti 16 susednih lokacija. Ranije su bile 4.",
+              "RX past bands: radio odbija ono što ne može da primi, od 628 do 761 MHz i iznad 880 MHz. Od 761 MHz naviše prima bolje.",
+              "Radiji sa novijim čipom prijemnika: bolji prijem za P25 i NXDN. To nije isprobano na takvom radiju."
+            ]
+          },
+          {
+            "title": "Podešavanja",
+            "items": [
+              "Podešavanje promenjeno dok je radio veoma zauzet više se ne gubi."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "sm00Z-3.6.9",
+      "tour": true,
       "date": "2026-12-26",
       "firmware": "sm00Z v3.6.9",
       "cps": "3.6.9",
