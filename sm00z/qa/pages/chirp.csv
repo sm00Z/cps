@@ -1,0 +1,7 @@
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment
+0,Cedar Rpt,147.060000,+,0.600000,TSQL,88.5,100.0,023,NN,023,Tone->Tone,FM,5.00,,5.0W,
+1,Mesa Fire,154.130000,,0.600000,DTCS,88.5,88.5,047,NR,023,Tone->Tone,NFM,5.00,S,,
+2,Pine Tower,123.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,,
+3,Harbor DV,146.940000,,0.600000,,88.5,88.5,023,NN,023,Tone->Tone,DV,5.00,,,
+4,A very long channel name,155.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,
+5,Cedar SSB,144.200000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,

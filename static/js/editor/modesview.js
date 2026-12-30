@@ -6,12 +6,12 @@
 // channels, plan rows) in a table per class, and its secret behind a button. What a type holds comes from its mode
 // module (codeplug/mode_*.js); no mode is named here.
 
-import { formDialog, fallbackOptions } from "./views.js?v=dd7a48ccfc";
+import { formDialog, fallbackOptions } from "./views.js?v=bbd43f65c0";
 import { specField, parseSpec, formatSpec, label } from "./modefields.js?v=de323eb434";
-import { SYSTEM_TYPES, typeRow, typeName, offeredTypes, offeredKinds } from "../codeplug/modes.js?v=d15cce2821";
-import { newSystem, syncModes, SHARE, MODE_LIMITS, KEY_ALGS, KEY_MAX, keyAlg, keyBytes, validKeyHex, newKey, scramblerSeed, scramblerKeyHex } from "../codeplug/channelmodes.js?v=24452bacc0";
-import { DMR_PRIV } from "../codeplug/records.js?v=01092c7532";
-import { remove, assignNumbers } from "../codeplug/model.js?v=3c89ba8560";
+import { SYSTEM_TYPES, typeRow, typeName, offeredTypes, offeredKinds } from "../codeplug/modes.js?v=e6021df9a1";
+import { newSystem, numberSystems, syncModes, SHARE, MODE_LIMITS, KEY_ALGS, KEY_MAX, keyAlg, keyBytes, validKeyHex, newKey, scramblerSeed, scramblerKeyHex } from "../codeplug/channelmodes.js?v=4ded2715ff";
+import { DMR_PRIV } from "../codeplug/records.js?v=bd56aeb626";
+import { remove } from "../codeplug/model.js?v=3f12303f08";
 
 
 // --- The tab ---
@@ -41,7 +41,7 @@ export function systemsTab(api, features) {
 			const actions = mod ? [
 				button(t("editor.modes.edit"), () => systemDialog(api, s, false), { quiet: true }),
 			] : [];
-			return h("tr", {},
+			return h("tr", { "data-system": String(s.number) },
 				h("td", {}, String(s.number)), h("td", {}, s.name), h("td", {}, row ? t(`editor.mode_name.${row.token}`) : typeName(s.type)),
 				h("td", {}, mod ? mod.identity(s.fields) : t("editor.modes.type_unknown")),
 				h("td", {}, String(s.entries.filter((e) => e.control).length + huntHz(s.entries).length)),
@@ -85,7 +85,7 @@ export function systemDialog(api, s, isNew) {
 	const { model: m, t } = api;
 	const row = typeRow(s.type), mod = row.module;
 	const holder = { get: (r) => r.fields, put: (r, key, v) => (r.fields = { ...r.fields, [key]: v }) };
-	const specs = mod.fields().filter((x) => !TX_ONLY.has(x.key));
+	const specs = mod.fields().filter((x) => !TX_ONLY.has(x.key) && (!x.feature || s.fields?.[x.key] || api.features == null || String(api.features).split(",").includes(x.feature)));
 	// The editor's own fields, by section; the type's fields follow them in each
 	const own = {
 		identity: [
@@ -119,7 +119,7 @@ export function systemDialog(api, s, isNew) {
 	formDialog(t(isNew ? "editor.modes.add_title" : "editor.modes.edit_title", { name: s.name, type: t(`editor.mode_name.${row.token}`) }), fields, s, t, (work) => api.change(t("editor.undo.edit"), () => {
 		if (isNew) {
 			m.systems.push(s);
-			assignNumbers(m.systems, MODE_LIMITS.systems);
+			numberSystems(m.systems);
 		}
 		const v = work.secret;
 		Object.assign(s, work, { number: s.number });

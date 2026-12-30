@@ -1,0 +1,15 @@
+Database
+Trunked Systems
+Pine Mine
+System Name:	Pine Mine
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Tier 3 Standard
+System Voice:	DMR
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Site 1
+Site 001 · 1
+9 freqs
+856.3375857.2875857.3375858.2875858.3375859.2875859.3375860.2875860.3375
+No talkgroups available for this system.

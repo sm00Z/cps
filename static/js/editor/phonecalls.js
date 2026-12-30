@@ -6,8 +6,8 @@ import { appSave, appShare, appToast } from "../flasher/phoneapp.js?v=c8dfc01679
 import { t } from "../flasher/dom.js?v=6342bea025";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
-import { DMR, fileName, length, localTime, when } from "../codeplug/calls.js?v=cb9444e742";
-import { setBar, sheet, chip, searchBox } from "./phoneui.js?v=5489c75cb5";
+import { fileName, kind, length, localTime, when } from "../codeplug/calls.js?v=e342b20626";
+import { setBar, sheet, chip, searchBox } from "./phoneui.js?v=5b27f39624";
 import { icon } from "../phone/shell.js?v=710f9ebe9c";
 
 const PLAY = "M8 5l11 7-11 7z", PAUSE = "M8 5v14M16 5v14", LOCK = "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3";
@@ -33,9 +33,9 @@ function player(url, title, id) {
 }
 export function stopPlaying() { V.audio?.pause(); }
 
-export function phoneCalls(api, S, { names, chosen, load, getLog, soundOf, run, save, lock, remove, logCsv, clearLog, storage }) {
+export function phoneCalls(api, S, { names, chosen, load, getLog, soundOf, run, save, lock, remove, logCsv, clearLog, trace, storage }) {
 	const { h, button } = api, redraw = () => api.refresh();
-	const info = (c) => [time(c), c.rfss != null && c.site != null ? `${c.rfss}-${c.site}` : "", c.src ? (names.from(c) === String(c.src) ? `ID ${c.src}` : names.from(c)) : "", c.codec === DMR ? "DMR" : ""].filter(Boolean).join(" \u00b7 ");
+	const info = (c) => [time(c), c.rfss != null && c.site != null ? `${c.rfss}-${c.site}` : "", c.src ? (names.from(c) === String(c.src) ? `ID ${c.src}` : names.from(c)) : "", kind(c)].filter(Boolean).join(" \u00b7 ");
 	const play = (c) => {
 		if (V.at?.id === c.id && V.audio.src) return void (V.audio.paused ? V.audio.play().catch(() => {}) : V.audio.pause());
 		return run(t("editor.calls.getting", { name: names.to(c) }), async (calls, bar, signal) => {
@@ -84,6 +84,7 @@ export function phoneCalls(api, S, { names, chosen, load, getLog, soundOf, run, 
 			{ label: t(S.calls ? "editor.calls.list_again" : "editor.calls.list_get"), fn: () => load() },
 			{ label: t("editor.phone.several"), note: t("editor.phone.several_calls"), disabled: !S.calls?.length, fn: () => { V.picking = true; redraw(); } },
 			{ label: t("editor.tab.record"), note: t("editor.phone.in_codeplug"), fn: () => api.show("record") },
+			...(trace ? [{ label: t("editor.trace.save"), fn: trace.save }, { label: t("editor.trace.clear"), danger: true, fn: trace.clear }] : []),
 		])]] });
 
 	const rows = [];

@@ -1,7 +1,7 @@
 # sm00Z CPS — codeplug editor for the sm00Z scanner (Baofeng DM-32UV)
 
 sm00Z CPS is the Windows program that **flashes the sm00Z firmware** and **edits the codeplug** of a Baofeng DM-32UV
-running it. sm00Z is a general **listen-only scanner**, at its best on **P25 Phase I trunked systems on VHF and UHF**,
+running it. sm00Z is a general **listen-only scanner**, at its best on **P25 trunked systems on VHF and UHF, Phase 1 and Phase 2**,
 so the editor has no transmit settings anywhere.
 
 - **Download:** the Windows installer and the portable version are on the Releases page of the repository sm00z/firmware
@@ -9,9 +9,9 @@ so the editor has no transmit settings anywhere.
 
 ## What's in it
 
-- **Radio:** Sound, Display, Buttons & keys, Listening (VFO auto-detect), Scanning, Power, Location & clock, Start
+- **Radio:** Sound, Display, Alerts, Buttons & keys, Listening (VFO auto-detect), Scanning, Power, Location & clock, Start
   screen & name.
-- **Memory:** channels (FM, AM air band, DMR, P25, NXDN, M17, D-STAR), zones, scan lists with Priority 1 and 2.
+- **Memory:** channels (FM, AM air band, DMR, P25, NXDN, M17, D-STAR, System Fusion), zones, scan lists with Priority 1 and 2.
 - **Talk groups:** listed under their network, grouped by their folder or name.
 - **Trunking:** systems with their control channels and long hunt lists, the talk groups each channel follows,
   and the priority/lockout table with its timing.
@@ -19,6 +19,8 @@ so the editor has no transmit settings anywhere.
 - **Calls:** the radio's recordings and call log, and which talk groups are recorded.
 - **Flasher:** installs the sm00Z firmware inside it (**Update** or **Install**), keeps the radio's calibration, and moves a v1.2
   codeplug to its new place with one button.
+- **Build your own firmware:** choose the features, and the Windows program builds the image.
+- **Search** (Ctrl+K), edits in the tables themselves, imports from RadioReference and CHIRP.
 - **Recovery**, also a program of its own, **sm00Z Rescue** (`rescue/`): full backup and restore of both memory chips.
 - Reads, edits and writes the radio, or works on files; a codeplug read and written back is byte-identical.
 

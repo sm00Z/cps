@@ -8,8 +8,8 @@
 import { register } from "./extensions.js?v=f1b127df20";
 import * as diag from "../diag.js?v=6bc65dfa33";
 import { h, button, progressBar, num as fmtNum } from "../flasher/dom.js?v=6342bea025";
-import * as radioid from "../codeplug/sources/radioid.js?v=24e3fb98b3";
-import { writeIddb, eraseIddb, convertIddb, addContacts, iddbEnd, iddbSize, iddbRecords } from "../codeplug/sources/output.js?v=26d9023aae";
+import * as radioid from "../codeplug/sources/radioid.js?v=b911a8102c";
+import { writeIddb, eraseIddb, convertIddb, addContacts, iddbEnd, iddbSize, iddbRecords } from "../codeplug/sources/output.js?v=a4128980b5";
 import { TEXT_LENGTHS } from "../codeplug/iddb.js?v=05d11c802c";
 
 const PREFS = "rfoundry-editor-radioid";
@@ -342,13 +342,9 @@ function addRegion() {
 	const country = P.country.value;
 	if (!country) return;
 	const states = [...P.states.querySelectorAll("input:checked")].map((x) => x.value);
-	const add = states.length ? states.map((state) => ({ country, state })) : [{ country }];
-	const k = (r) => `${r.country}\n${r.state || ""}`.toLowerCase();
-	const have = new Set(B.prefs.regions.map(k));
-	// a whole country replaces its states; a state under a chosen whole country adds nothing
-	if (!states.length) B.prefs.regions = B.prefs.regions.filter((r) => r.country !== country);
-	else if (have.has(k({ country }))) return;
-	for (const r of add) if (!have.has(k(r))) B.prefs.regions.push(r);
+	const regions = radioid.addRegion(B.prefs.regions, country, states);
+	if (regions === B.prefs.regions) return;
+	B.prefs.regions = regions;
 	for (const x of P.states.querySelectorAll("input:checked")) x.checked = false;
 	save();
 	update();

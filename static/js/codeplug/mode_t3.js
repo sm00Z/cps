@@ -5,7 +5,7 @@
 // as data (modes.js says how) and drawn by the editor's generic views.
 
 import { u8, u16, u32, s8, put16, put32, grow, hex, unhex } from "./modebytes.js?v=8577fd6eb5";
-import { ID_MAX } from "./kv.js?v=b27ad48704";
+import { ID_MAX } from "./kv.js?v=c63016a2a8";
 
 export const T3_BLOCK = 39, T3_SITES = 8, T3_LCN = 4094, T3_CTRL = 4;
 
@@ -20,6 +20,7 @@ export const OPTS = {
 	registerTalkgroups: 0x0040, acceptAls: 0x0080, acceptKill: 0x0100, noRoaming: 0x0200, acceptStun: 0x0400,
 	ipGateway: 0x1000,
 	connectPlus: 0x4000,	// a Motorola Connect Plus site, followed listen only (GPL fork feature)
+	capacityPlus: 0x8000,	// sm00Z: a Motorola Capacity Plus site, followed listen only
 };
 const OPT_MASK = Object.values(OPTS).reduce((a, b) => a | b, 0);
 
@@ -85,11 +86,13 @@ const range = (lo, hi) => ({ type: "int", min: lo, max: hi });
 // Each option's section in the system form, and its help (editor.t3.opt.<key>_help) where it has one
 const OPT_SECTION = { learnSystem: "identity", allCalls: "calls", emergencyAny: "calls", followAll: "calls", privateCalls: "calls",
 	registerTalkgroups: "radio", ipGateway: "radio", acceptAls: "commands", acceptKill: "commands", acceptStun: "commands",
-	noRoaming: "roaming", connectPlus: "identity" };
-const OPT_HELP = new Set(["connectPlus", "learnSystem", "allCalls", "followAll", "registerTalkgroups", "ipGateway", "acceptAls", "acceptKill",
+	noRoaming: "roaming", connectPlus: "identity", capacityPlus: "identity" };
+// Options only some firmware has: hidden with a radio that lacks them, unless the system has one on
+const OPT_FEATURE = { capacityPlus: "DMR_CAPPLUS" };
+const OPT_HELP = new Set(["connectPlus", "capacityPlus", "learnSystem", "allCalls", "followAll", "registerTalkgroups", "ipGateway", "acceptAls", "acceptKill",
 	"acceptStun", "noRoaming"]);
 const optionFields = (section) => Object.keys(OPTS).filter((k) => OPT_SECTION[k] === section).map((k) =>
-	({ key: k, label: `editor.t3.opt.${k}`, type: "bool", section, help: OPT_HELP.has(k) ? `editor.t3.opt.${k}_help` : undefined }));
+	({ key: k, label: `editor.t3.opt.${k}`, type: "bool", section, feature: OPT_FEATURE[k], help: OPT_HELP.has(k) ? `editor.t3.opt.${k}_help` : undefined }));
 
 export const t3System = {
 	id: 1,
@@ -145,7 +148,7 @@ export const t3System = {
 			},
 			fields: [
 				{ key: "control", label: "editor.modes.control", type: "bool" },
-				{ key: "chan", label: "editor.t3.lcn", type: "int", min: 1, max: T3_LCN },
+				{ key: "chan", label: "editor.t3.lcn", type: "int", min: 0, max: T3_LCN }	/* sm00Z: 0 = not known, learned from the control channel */,
 				{ key: "rxHz", label: "editor.col.rx", type: "freq" },
 				{ key: "txHz", label: "editor.col.tx", type: "freq" },
 				{ key: "cc", label: "editor.col.cc", type: "select", options: () => [[null, "editor.t3.cc_system"], ...[...Array(16).keys()].map((n) => [n, String(n)])] },
@@ -169,6 +172,8 @@ export const t3System = {
 		if (!(Number.isInteger(f.net) && f.net >= 0 && f.net <= netMax(f.model))) problem.err("net", "t3_net_range", { max: netMax(f.model) });
 		if (f.sites.length > T3_SITES) problem.err("sites", "too_many", { max: T3_SITES, count: f.sites.length });
 		if (f.sites.some((x) => !Number.isInteger(x) || x < 0 || x > siteMax(f.model))) problem.err("sites", "range", { min: 0, max: siteMax(f.model) });
+		if (f.capacityPlus && f.connectPlus) problem.err("capacityPlus", "t3_two_systems");
+		if (f.capacityPlus && chans.some((c) => !(c.chan >= 1 && c.chan <= 8))) problem.err("entries", "t3_capplus_chan");
 		const ctrl = chans.filter((c) => c.control).length;
 		if (ctrl > T3_CTRL) problem.warn("entries", "t3_ctrl_extra", { max: T3_CTRL });
 		if (s.ownId > ID_MAX) problem.err("ownId", "range", { min: 0, max: ID_MAX });

@@ -9,9 +9,13 @@ import { EE, FL, WIDE_AT, isWide } from "./image.js?v=366cf1638f";
 import {
 	getFreq, putFreq, getBcdId, putBcdId, getTone, putTone, getName, putName, getCoord, coordBytes, u16, put16,
 } from "./fields.js?v=33f6aa5be1";
-import { decodeArea, getKey, getValue, getRecord, KEYS, RECORD_KEYS } from "./kv.js?v=b27ad48704";
-import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=b2089592ac";
-import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=bb1c95b74a";	// scanner fork
+import { decodeArea, getKey, getValue, getRecord, KEYS, RECORD_KEYS } from "./kv.js?v=c63016a2a8";
+import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
+import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=e22e6ecbf8";	// scanner fork
+import { ALERT_SOUNDS_KEY, decodeAlertSounds } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
+import { WEATHER_PLACES_KEY, decodeWeatherPlaces } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
+import { LOCAL_CODES_KEY, TEN_CODES_KEY, decodeLocalCodes, decodeTenCodes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z
+import { PAGERS_KEY, decodePagers } from "./pagers.js?v=8aedf120e1";	// sm00Z
 
 // sm00Z: the most a codeplug holds, in a radio with a codeplug store (cpstore.js), and what the open-firmware layout has
 // room for (OLD_LIMITS), all that a radio without one can keep
@@ -60,13 +64,16 @@ const KEYS_MARKER = 0x4B02, KEYS_MARKER_V1 = 0x4B01;
 // keyfn_t (keyassign.h), in its order: append only
 export const KEY_FNS = ["default", "none", "monitor", "talkTarget", "power", "zoneUp", "zoneDown", "scan", "emergency",
 	"hearAll", "monitorLatch", "keyLock", "callBack", "homeZone", "copyVfo", "dualWatch", "ab", "vfoToggle", "toneBurst", "talkLabel",
-	"dmrReplay", "nightMode", "scanMode", "brightDark", "aprsMap", "wiresx", "zoneFollow"];	// this fork's order: lyra's DMR replay is 20, W2WFP's after it; N2UGS: the APRS Map 24, 25 was WIRES-X; sm00Z: resume zone following 26
+	"dmrReplay", "nightMode", "scanMode", "brightDark", "aprsMap", "wiresx", "zoneFollow", "holdTg", "scanSkip", "monitorToggle"];	// this fork's order: lyra's DMR replay is 20, W2WFP's after it; N2UGS: the APRS Map 24, 25 was WIRES-X; sm00Z: resume zone following 26
 export const KEY_FN_RETIRED = [9, 10];		// read as Default
 export const KEY_FN_PRESS_ONLY = [2, 18];	// Monitor, Tone burst: no long press (and never on a home key)
 export const KEY_FN_HOLD_ONLY = [8];		// Emergency: hold only
 // sm00Z: what the listen-only firmware doesn't do: Power level, Emergency, Call back, Tone burst (they transmit) and
 // 25 (WIRES-X, removed). A key that holds one does its default job. tools/check_radio_settings.mjs checks the list
 export const KEY_FN_NOT_HERE = [4, 8, 12, 18, 25];
+// sm00Z: a function that came with a later firmware: the feature it needs
+export const KEY_FN_FEATURE = { 15: "DUAL_WATCH", 16: "DUAL_WATCH", 19: "DMR", 20: "DMR_REPLAY|CALL_RECORD", 23: "W2_STYLES", 24: "APRS_MAP",
+	26: "P25_ZONE_FOLLOW", 27: "P25_TRUNK|DMR_TRUNK", 28: "LATCH_KEYS", 29: "LATCH_KEYS" };
 
 export function decodeKeys(b) {
 	const u = (i) => b[QUICK_KEYS + 2 * i] | (b[QUICK_KEYS + 2 * i + 1] << 8);
@@ -114,6 +121,9 @@ const WIDE_LIST = 16 + 2 * LIMITS.rxListContacts;
 // Power byte: 0 = the radio's master power, n = level n - 1. qdmr's names for the levels it writes
 export const POWER_NAMES = { 0: "Default", 1: "Min", 3: "Low", 6: "Mid", 9: "High", 10: "Max" };
 
+// sm00Z: a channel whose calls can be recorded one by one (Record its calls): FM, and AM (kind 5, channelmodes.js)
+export const recordable = (c) => (c.mode === "fm" && !c.kind) || c.kind === 5;
+
 export function blankChannel() {
 	const r = new Uint8Array(CH_SIZE);
 	r.fill(0xFF, 0, 16);
@@ -144,6 +154,8 @@ export function decodeChannel(r, memory = false) {
 		vox: (f4 & 0x40) !== 0,
 		squelch: r[0x37] <= FM_SQUELCH_OPEN ? r[0x37] : 10,
 		colorCode: r[0x2C] & 0x0F,
+		hearAll: r[0x18] === 1 && r[0x2C] >> 4 === 1,	// sm00Z: every talkgroup, timeslot and color code
+		record: r[0x2C] >> 4 === 2,	// sm00Z: an FM or AM channel whose calls are recorded
 		timeslot: r[0x31] & 0x40 ? 2 : 1,
 		contact: u16(r, 0x2E),
 		rxList: r[0x2B],
@@ -191,7 +203,9 @@ export function encodeChannel(c, r, memory = false) {
 	r[0x33] = (r[0x33] & ~0x76) | (c.bw === 25 ? 0x02 : 0) | (c.rxOnly || aes128 ? 0x04 : 0) | (c.allSkip ? 0x10 : 0) |
 		(c.zoneSkip ? 0x20 : 0) | (c.vox ? 0x40 : 0);
 	r[0x37] = clamp(c.squelch, 0, FM_SQUELCH_OPEN);
-	r[0x2C] = (r[0x2C] & 0xF0) | (c.colorCode & 0x0F);
+	const hears = c.hearAll && c.mode === "dmr" && !c.kind;
+	const recorded = c.record && recordable(c);
+	r[0x2C] = (hears ? 0x10 : recorded ? 0x20 : [1, 2].includes(r[0x2C] >> 4) ? 0 : r[0x2C] & 0xF0) | (c.colorCode & 0x0F);
 	r[0x31] = (r[0x31] & ~0x40) | (c.timeslot === 2 ? 0x40 : 0);
 	put16(r, 0x2E, c.contact || 0);
 	r[0x2B] = clamp(c.rxList || 0, 0, 255);
@@ -452,6 +466,11 @@ export function decodeGeneral(b) {
 		...Object.fromEntries(RECORD_KEYS.map((row) => [row.name, getRecord(kv, row)])),
 		radioSettings: decodeRadioSettings(getValue(kv, RADIO_SETTINGS_KEY)),	// scanner fork: the radio's own settings
 		prioTiming: decodePrioTiming(getValue(kv, PRIO_TIMING_KEY)),	// scanner fork: the priority timings
+		tenCodes: decodeTenCodes(getValue(kv, TEN_CODES_KEY)),	// sm00Z
+		localCodes: decodeLocalCodes(getValue(kv, LOCAL_CODES_KEY)),	// sm00Z
+		pagers: decodePagers(getValue(kv, PAGERS_KEY)),	// sm00Z
+		weatherPlaces: decodeWeatherPlaces(getValue(kv, WEATHER_PLACES_KEY)),	// sm00Z
+		alertSounds: decodeAlertSounds(getValue(kv, ALERT_SOUNDS_KEY)),	// sm00Z: the owner's own alert sounds
 		p25Sites: decodeP25Sites(getValue(kv, P25_SITES_KEY)),	// sm00Z: site memory and zone following
 	};
 }

@@ -3,12 +3,14 @@
 // The calls a radio recorded and its call log (the firmware's core/cps/cps_calls.c, docs/spec/call-recording.md 9): listed, read,
 // locked and deleted over the fast codeplug protocol, and made into sound. P25 is decoded here (imbe.js); DMR by the radio's
 // own codec, which sends the sound as fast as it was spoken.
-import { FastLink, FastError } from "./fastlink.js?v=32dd815bee";
+import { FastLink, FastError } from "./fastlink.js?v=436ec02dd0";
+import { mhz } from "./fields.js?v=33f6aa5be1";
+import { recordable } from "./records.js?v=bd56aeb626";
 import { ImbeDecoder, IMBE_BYTES } from "./imbe.js?v=188dad1079";
 import { u16le, u32le, sleep } from "../flasher/bytes.js?v=b13dcbcbc9";
 
-const OP = { INFO: 32, LIST: 33, READ: 34, LOG: 35, PCM: 36, SET: 37 };
-const SET = { unlock: 0, lock: 1, delete: 2, clearLog: 3 };
+const OP = { INFO: 32, LIST: 33, READ: 34, LOG: 35, PCM: 36, SET: 37, TRACE: 38 };
+const SET = { unlock: 0, lock: 1, delete: 2, clearLog: 3, clearTrace: 4 };
 const REF = 20, CALL = 24, BLOCK = 84, RATE = 8000;
 export const P25 = 1, DMR = 2;
 // why a recording stopped (radio_rec.h RADIO_REC_WHY_*)
@@ -26,6 +28,7 @@ export class CallsError extends Error {
 const call = (d, o) => ({
 	time: u32le(d, o), dst: u32le(d, o + 4), src: u32le(d, o + 8), channel: u16le(d, o + 12), seconds: u16le(d, o + 14) / 50,
 	frames: u16le(d, o + 14), codec: d[o + 16], unit: !!(d[o + 17] & 1), emergency: !!(d[o + 17] & 2), gap: !!(d[o + 17] & 4), locked: !!(d[o + 17] & 8),
+	analog: !!(d[o + 17] & 16), am: !!(d[o + 17] & 32),	// an FM or AM channel's: no IDs, src is its frequency in Hz
 	prio: d[o + 18], rfss: d[o + 19] === 0xFF ? null : d[o + 19], site: d[o + 20] === 0xFF ? null : d[o + 20],
 	system: d[o + 21] === 0xFF ? null : d[o + 21], tz: d[o + 22] === 0xFF ? null : ((d[o + 22] << 24) >> 24) * 15,
 });
@@ -41,16 +44,22 @@ export function when(c, forFile = false) {
 }
 export const length = (c) => `${Math.floor(Math.round(c.seconds) / 60)}:${two(Math.round(c.seconds) % 60)}`;
 
-// Names from the codeplug open in the editor
-export function namer(contacts = []) {
+// How it was sent. Half rate voice with a P25 site is Phase 2; without one it is DMR
+export const kind = (c) => (c.am ? "AM" : c.analog ? "FM" : c.codec === P25 ? "P25 P1" : c.rfss != null && c.site != null ? "P25 P2" : "DMR");
+
+// Names from the codeplug open in the editor. An FM or AM call is its channel's: the one it was heard on if that still has the
+// frequency, else any with it
+export function namer(contacts = [], channels = []) {
 	const groups = new Map(), units = new Map();
 	for (const c of contacts) {
 		const m = c.type === "group" ? groups : units;
 		if (!m.has(c.id)) m.set(c.id, c.name);
 	}
+	const at = (c) => channels.find((x) => x.number === c.channel && x.rxHz === c.src) ?? channels.find((x) => x.rxHz === c.src && recordable(x));
+	const freq = (c) => `${mhz(c.src)} MHz`;
 	return {
-		to: (c) => (c.unit ? units : groups).get(c.dst) || `${c.unit ? "ID" : "TG"} ${c.dst || "?"}`,
-		from: (c) => (c.src ? units.get(c.src) || String(c.src) : ""),
+		to: (c) => c.analog ? at(c)?.name || freq(c) : (c.unit ? units : groups).get(c.dst) || `${c.unit ? "ID" : "TG"} ${c.dst || "?"}`,
+		from: (c) => c.analog ? freq(c) : (c.src ? units.get(c.src) || String(c.src) : ""),
 	};
 }
 
@@ -157,6 +166,23 @@ export class Calls {
 	}
 
 	set(c, what) { return this.op("calls set", [OP.SET, SET[what], ...c.ref]); }
+	clearTrace() { return this.op("calls set", [OP.SET, SET.clearTrace]); }
+
+	// The debugging log (tracelog.js), whole, the newest entry first
+	async trace({ progress = () => {}, signal } = {}) {
+		const out = [], SIZE = 28;
+		for (let at = 0; !signal?.aborted;) {
+			const d = await this.op("debugging log", [OP.TRACE, at & 255, (at >> 8) & 255, (at >> 16) & 255, at >>> 24, 35]);
+			for (let k = 0; k < d[0]; k++) {
+				const o = 1 + k * SIZE;
+				out.push({ entry: u32le(d, o), ms: u32le(d, o + 4), kind: d[o + 8], level: d[o + 9], data: d.slice(o + 10, o + SIZE) });
+			}
+			if (d[0] < 35 || out.at(-1).entry === 1) break;
+			at = out.at(-1).entry - 1;
+			progress(out.length, Math.min(4096, out[0].entry));
+		}
+		return out;
+	}
 	clearLog() { return this.op("calls set", [OP.SET, SET.clearLog]); }
 
 	// A call's coded frames: null for a lost one

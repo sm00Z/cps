@@ -19,3 +19,5 @@ __pycache__/
 /[a-z]-*.png
 /t*.png
 /rt-*.bin
+# the firmware builder: its kit and compiler, put there by the release (electron/build-windows.sh)
+/electron/builder/parts/

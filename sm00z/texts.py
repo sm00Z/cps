@@ -45,7 +45,7 @@ FLASH_ONLY = ("app.flash.", "app.report.")
 def belongs(k, page):
 	if k.startswith("app."):
 		return not k.startswith({"phone": FLASH_ONLY, "flash": PHONE_ONLY}.get(page, PHONE_ONLY + FLASH_ONLY))
-	return k.startswith({"codeplug": ("first.", "editor."), "flash": ("flash.move.",), "rescue": ("rescue.",), "phone": ("editor.tab.calls",)}[page])
+	return k.startswith({"codeplug": ("first.", "editor."), "flash": ("flash.", "builder."), "rescue": ("rescue.",), "phone": ("editor.tab.calls",)}[page])
 
 
 def rich(v):

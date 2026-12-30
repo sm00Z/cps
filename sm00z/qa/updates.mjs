@@ -10,6 +10,8 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
+// never on the screen of the person at the computer: a hidden one (xvfb-run) or nothing
+if (process.argv[2] !== "rules" && !process.env.XAUTHORITY?.includes("xvfb-run")) { console.log("run it with xvfb-run -a"); process.exit(2); }
 const [which, out] = process.argv.slice(2), root = path.resolve(import.meta.dirname, "../.."), dir = fs.mkdtempSync(path.join(os.tmpdir(), "sm00z-updates-"));
 const PAGE = "https://scanner.sm00z.org/downloads.html", file = (cps) => JSON.stringify({ format: "sm00z-updates/1", cps: { version: "99.0", page: PAGE, withdrawn: [], ...cps }, android: {} });
 
@@ -47,7 +49,7 @@ const answer = { newer: file({}), withdrawn: file({ withdrawn: [version] }), new
 const site = http.createServer((q, r) => { asked.push(q); if (which === "down") r.writeHead(503).end(); else r.end(answer); });
 await new Promise((ok) => site.listen(0, "127.0.0.1", ok));
 const app = await _electron.launch({ executablePath: path.join(root, "electron/node_modules/electron/dist/electron"),
-	args: ["--no-sandbox", process.env.PROGRAM || path.join(root, "electron"), ...(which === "off" ? [] : [`--sm00z-updates=http://127.0.0.1:${site.address().port}/updates.json`])], env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: path.join(dir, ".config") } });
+	args: ["--no-sandbox", "--ozone-platform=x11", process.env.PROGRAM || path.join(root, "electron"), ...(which === "off" ? [] : [`--sm00z-updates=http://127.0.0.1:${site.address().port}/updates.json`])], env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: path.join(dir, ".config") } });
 const page = await app.firstWindow(), issues = []; page.setDefaultTimeout(20000);
 page.on("pageerror", (e) => issues.push(e.message)); page.on("console", (m) => { if (m.type() === "error" && !/Refused to apply inline style/.test(m.text())) issues.push(m.text()); });
 await app.evaluate(({ shell }) => { globalThis.opened = []; shell.openExternal = async (u) => { globalThis.opened.push(u); }; });

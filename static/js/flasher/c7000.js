@@ -18,7 +18,7 @@
 
 import { concat, crc32, sha256, u32le, le32, startsWith } from "./bytes.js?v=b13dcbcbc9";
 import { byCodeSha, checkWords } from "./codecmap.js?v=34b57bcd1a";
-import { ECC } from "./stub.js?v=06fa9487aa";
+import { ECC } from "./stub.js?v=283276bb1b";
 
 // code: as stockfw.js StockError's, for the page's explanation (explain.js) and the error report; "image" is a
 // sm00Z Firmware image the codec slot can't take (the user's own build), not a vendor file

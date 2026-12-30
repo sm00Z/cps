@@ -54,7 +54,18 @@ def one_pass():
 	return changed, missing
 
 
+# sm00Z: a script's import without a stamp loads a second copy of a module another file imports with one, and an old copy
+# after an update
+BARE = re.compile(r'^\s*(?:import|export)\b[^\n]*"(\.[^"?\n]*\.js)"', re.M)
+
+
+def unstamped():
+	return ["%s: %s" % (f.relative_to(ROOT), m[1]) for f in files() if f.suffix == ".js" and "static" in f.parts for m in BARE.finditer(f.read_text(encoding="utf-8"))]
+
+
 def main():
+	if unstamped():
+		sys.exit("imports without ?v=0 for this tool to fill in:\n  " + "\n  ".join(unstamped()))
 	for round_ in range(1, 41):
 		changed, missing = one_pass()
 		if not changed:

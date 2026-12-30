@@ -14,7 +14,7 @@
 
 import { be32, concat, crc32, equal, le32, sleep, u32le } from "./bytes.js?v=b13dcbcbc9";
 import { decodeBlock } from "./lz4.js?v=047bf2e6c1";
-import { Link, LinkError } from "./link.js?v=85edcb0011";
+import { CableError, Link, LinkError } from "./link.js?v=20c2d8d6ad";
 import * as protect from "./protect.js?v=25399c3a60";
 
 // USB-serial chips known to take the boot ROM load well (adapter.js names a cable by these)
@@ -30,6 +30,35 @@ export class StubError extends Error {
 }
 // A damaged, short or missing frame, or a sector that failed its CRC: worth asking again
 export class FrameError extends StubError {}
+// A failure of the link itself (a port gone, no reply, a damaged one), which a reconnect can mend; every other error
+// (the radio's own answer, a refusal, a stop by the user) is not
+const LINK_ERRORS = new Set(["NetworkError", "NotFoundError", "BreakError", "FramingError", "ParityError", "BufferOverrunError", "CableError"]);
+export const isTransport = (e) => e instanceof FrameError || e?.transport === true || (!(e instanceof StubError) && LINK_ERRORS.has(e?.name));
+
+export const INSTALL_TRIES = 3, RECONNECT_MS = 20000;
+// Run an install or a restore (write(): only the sectors that differ are written, each checked) and, when the link
+// drops after it erased or wrote, get the link back and run it again: the loader still runs from the radio's RAM and
+// holds its power, and the next run writes only what still differs. A loader that doesn't answer for
+// reconnectMs ends it: the radio lost its power, or the cable stayed away
+export async function keepWriting(stub, write, { tries = INSTALL_TRIES, onAgain = () => {} } = {}) {
+	stub.runWrote = false;
+	for (let tried = 1; ; tried++) {
+		let last;
+		try {
+			return await write();
+		} catch (e) {
+			if (!stub.runWrote || !isTransport(e) || tried >= tries) throw e;
+			last = e;
+		}
+		stub.log(`the write stopped (${last.message}); the loader still runs, so it goes on (try ${tried + 1} of ${tries})`);
+		onAgain(tried + 1, tries);
+		try {
+			await stub.reconnect();
+		} catch (e) {	// the radio lost its power, or the cable stayed away
+			throw last;
+		}
+	}
+}
 // The NAND's ECC failed on the sector being read (status ECC): not worth asking again
 class EccError extends StubError {}
 
@@ -172,8 +201,12 @@ export function univFits(image, load, window = null) {
 
 export class Stub {
 	// stream: link.js SerialStream or a simulated one (buf, write, clear, take)
-	constructor(stream, { log = () => {}, retries = 6, cable = "", dataWrites = false } = {}) {
+	constructor(stream, { log = () => {}, retries = 6, cable = "", dataWrites = false, reopen = null } = {}) {
 		this.s = stream;
+		this.reopen = reopen;	// opens the loader's port again after its device went away (reconnect): the new stream
+		this.reconnectMs = RECONNECT_MS;
+		this.runWrote = false;	// this keepWriting erased or wrote (set before the first erase)
+		this.linkChecked = false;	// checkLink passed in this session
 		this.dataWrites = dataWrites;	// sm00Z Rescue only: writeData may write the data flash (everything else refuses to)
 		this.log = log;
 		this.cable = cable;	// the programming cable's chip (adapter.js), named in a boot ROM error
@@ -189,6 +222,59 @@ export class Stub {
 		// configure() gets: every erase and program checks them before it is sent
 		this.protect = [];
 		this.noise = null;	// {bytes, ms} once a wait for a quiet line gave up (drain)
+	}
+
+	// Before the first erase: frames to the radio and sectors back, uncompressed, all of them reads: a flash read with
+	// bytes after its address, which the chip ignores, and the bootloader's sectors. A cable that damages one in four, or
+	// where a try after the other fails, stops here with nothing erased. A frame damaged now and then is asked for again,
+	// as everywhere
+	async checkLink() {
+		const t0 = Date.now(), before = this.retried, UP = 48, DOWN = 8;
+		const bad = (why) => new CableError("unreliable", `the cable or USB link to the radio is unreliable (${why}): nothing was erased or written`);
+		try {
+			for (let i = 0; i < UP; i++) {
+				const junk = crypto.getRandomValues(new Uint8Array(PAGE));
+				await this.spi("progmem", concat(new Uint8Array([0x03, 0, 0, 0]), junk), 0);
+				if (this.retried - before > UP / 4) throw bad(`${this.retried - before} of ${i + 1} frames damaged`);
+			}
+			const at = this.retried, sectors = new Uint8Array(DOWN * SECTOR);
+			await this.readSectors(MEM.progmem, sectors, SECTOR, SECTOR, SECTOR + sectors.length, { compress: false, stats: { blank: 0, packed: 0, wire: 0 } });
+			if (this.retried - at > DOWN / 4) throw bad(`${this.retried - at} damaged reads`);
+		} catch (e) {
+			if (e.status !== undefined) this.log(`link check: ${e.message}, skipped`);	// a loader that won't do such a read
+			else if (e instanceof CableError || !(e instanceof StubError)) throw e;
+			else throw bad(e.message);
+		}
+		this.linkChecked = true;
+		this.log(`link check: ${((UP * PAGE + DOWN * SECTOR) >> 10)} KB both ways in ${((Date.now() - t0) / 1000).toFixed(1)} s, ${this.retried - before} asked again`);
+	}
+
+	// After a write that stopped: the loader still runs from RAM. Drop what came late and get a HELLO back, for up to
+	// reconnectMs with growing pauses. A port that closed (the cable was enumerated again) or takes no more writes is
+	// opened again through reopen, which may give another cable of the same kind: one where this radio's loader doesn't
+	// answer is closed, and the next try opens again
+	async reconnect() {
+		await sleep(300);
+		const end = Date.now() + this.reconnectMs;
+		for (let pause = 300; ; pause = Math.min(pause * 2, 2000)) {
+			let opened = false;
+			try {
+				if ((this.s.lost || this.s.closed || this.s.fault) && this.reopen) {
+					try { await this.s.close?.(); } catch (e) { /* gone */ }
+					this.s = await this.reopen();
+					opened = true;
+					this.log("the loader's port is open again");
+				}
+				await this.drain(300);
+				await this.hello({ retries: 1 });
+				if (this.configured && this.v6 && this.v6.board !== this.configured.id) throw new StubError("the loader on this port serves another radio");
+				return;
+			} catch (e) {
+				if (opened) this.s.lost = true;	// not this radio's: another port on the next try
+				if (Date.now() + pause > end) throw e;
+				await sleep(pause);
+			}
+		}
 	}
 
 	async readExact(n, timeout) {
@@ -474,7 +560,7 @@ export class Stub {
 				await sleep(20);
 			}
 		}
-		throw new StubError(`op 0x${op.toString(16)}: no clean reply after ${retries + 1} tries (${why})`);
+		throw Object.assign(new StubError(`op 0x${op.toString(16)}: no clean reply after ${retries + 1} tries (${why})`), { transport: true });
 	}
 
 	// The write resolves once the bytes are handed to the cable's driver, not once they are on the line: wait out the
@@ -840,6 +926,8 @@ export class Stub {
 		const todo = (await this.verify("progmem", data, start)).filter((a) => !kept(a));
 		for (let a = start; a < start + data.length; a += SECTOR) onSector(a, kept(a) ? "kept" : todo.includes(a) ? "todo" : "same");
 		const order = todo.filter((a) => a !== appStart).concat(todo.includes(appStart) ? [appStart] : []);
+		if (order.length && !this.linkChecked) await this.checkLink();	// nothing erased yet: a damaging cable stops here
+		if (order.length) this.runWrote = true;
 		for (const a of order) {
 			if (signal?.aborted) throw new StubError("stopped");
 			const sec = data.subarray(a - start, a - start + SECTOR);

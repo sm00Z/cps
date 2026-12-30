@@ -5,18 +5,28 @@
 // folder of talkgroups, or of radios) and single entries. Talkgroups are the group and all call contacts, Contacts
 // the private ones (radios). A group gives its members its mode, its trunked system and, for talkgroups, a timeslot.
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { newContact, remove } from "../codeplug/model.js?v=3c89ba8560";
-import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=de71bb82e9";
-import { TRUNK } from "../codeplug/kpg.js?v=6d30a8c8f0";
-import { typeRow } from "../codeplug/modes.js?v=d15cce2821";	// scanner fork: systems of one network
-import { isTalkgroup, newFolder, removeFolder, FOLDERS_MAX, FOLDER_NAME_MAX } from "../codeplug/contactfolders.js?v=7461d90dec";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { newContact, remove } from "../codeplug/model.js?v=3f12303f08";
+import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=23154bb5a9";
+import { TRUNK } from "../codeplug/kpg.js?v=5ac2ab164e";
+import { typeRow } from "../codeplug/modes.js?v=e6021df9a1";	// scanner fork: systems of one network
+import { isTalkgroup, newFolder, removeFolder, FOLDERS_MAX, FOLDER_NAME_MAX } from "../codeplug/contactfolders.js?v=173ada235e";
 
 const TRUNK_MODE = { p25t: "p25", dmrt: "dmr" };
 // What is selected in each tab: { type: "section", trunked } | { type: "system", sys } | { type: "folder", f } |
 // { type: "single", c }
 const sel = { tg: { type: "section", trunked: false }, unit: { type: "section", trunked: false } };
 const open = new WeakSet();		// the folders and systems shown open
+let found = null;
+// sm00Z: a talk group found by the search: chosen, with the folder, system and name group it is in shown open
+export function showTalkgroup(c) {
+	sel.tg = { type: "single", c };
+	found = c;
+	closed.clear();
+	for (const x of [c.folder, c.trunk, c.folder?.trunk]) if (x) open.add(x);
+	const g = (c.name.match(/^(\d\d)(?=[\s-]|[A-Z])/) ?? [])[1] ?? (c.name.match(/^[A-Za-z]+/) ?? [""])[0].toUpperCase();
+	openGroups.add(g || "#");
+}
 const openGroups = new Set();		// scanner fork: the name groups shown open (by their name)
 const closed = new Set();		// "conv" / "trunk": the sections shown closed
 
@@ -93,6 +103,7 @@ export function talkgroupsTab(ctx, kind) {
 	const home = kind === "tg" && systems.length === 1 ? systems[0].sys : null;
 	const homeMode = systems[0]?.mode ?? "any";
 	const sysOf = (c) => c.trunk ?? c.folder?.trunk ?? (home && mine(c) && !c.folder && [undefined, "any", homeMode].includes(c.mode) ? home : null);	// a talkgroup in a trunked folder is that system's
+	if (found) { const c = found; found = null; if (sysOf(c)) open.add(net(sysOf(c))); }	// sm00Z: the search
 	const singles = (trunk) => m.contacts.filter((c) => mine(c) && !c.folder && net(sysOf(c)) === trunk);
 	const groupOf = (c) => (c.name.match(/^(\d\d)(?=[\s-]|[A-Z])/) ?? [])[1] ?? (c.name.match(/^[A-Za-z]+/) ?? [""])[0].toUpperCase() ?? "";
 	const members = (f) => m.contacts.filter((c) => c.folder === f);

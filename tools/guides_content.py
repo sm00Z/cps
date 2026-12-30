@@ -193,13 +193,13 @@ PAGES.append(dict(slug="guides/program-dm-32uv-cps", by="n2ugs", nav="Program it
 PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 and DMR trunking", crumb="P25 and DMR trunking",
 	title="P25 and DMR Trunking on the Baofeng DM-32UV with sm00Z",
 	h1="P25 and DMR trunking on the DM-32UV",
-	desc="Listen to P25 Phase 1 trunked systems on VHF and UHF, DMR Tier III and Connect Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.",
+	desc="Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.",
 	image="radio-screens", read="8 min", proficiency="Intermediate",
 	related=["guides/program-dm-32uv-cps", "guides/how-to-flash-dm-32uv", "compare"],
-	faq=[("Does the DM-32UV do P25 trunking?", "With sm00Z, yes: it follows P25 Phase 1 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."),
+	faq=[("Does the DM-32UV do P25 trunking?", "With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."),
 		("Can it follow 700 or 800 MHz systems?", "No. The radio is made for 136 to 174 and 400 to 480 MHz. A setting for receiving past those bands exists, but it is experimental, the radio may be deaf there, and it isn't meant for trunking."),
-		("Does it follow P25 Phase 2?", "No. Only Phase 1 calls are played."),
-		("Is Connect Plus supported?", "Yes, listening only, from its control channel. So is DMR Tier III. Capacity Plus, Linked Capacity Plus and Hytera XPT are not."),
+		("Does it follow P25 Phase 2?", "Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1."),
+		("Is Connect Plus supported?", "Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not."),
 		("Does the radio register on the system?", "No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site."),
 		("Can it hear encrypted calls?", "No. sm00Z has no decryption.")],
 	body=f"""<p class="lead">On a trunked system, calls move between frequencies. sm00Z listens to the control channel, which announces each call, and goes to the frequency where the call is. It never registers or transmits.</p>
@@ -207,7 +207,9 @@ PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 a
 <h2 id="kinds">What it follows</h2>
 <ul>
 <li><strong>P25 Phase 1</strong> on VHF and UHF, with several sites.</li>
+<li><strong>P25 Phase 2</strong> voice on such a system. Experimental.</li>
 <li><strong>DMR Tier III</strong> and <strong>Connect Plus</strong>.</li>
+<li><strong>Motorola Capacity Plus</strong>, one site. Experimental.</li>
 </ul>
 <h2 id="setup">Set up a P25 system in the editor</h2>
 <ol class="steps-big">
@@ -251,7 +253,7 @@ PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 a
 <h2 id="limits">Limits</h2>
 <ul>
 <li>VHF and UHF only, not 700 or 800 MHz.</li>
-<li>P25 Phase 1 only. Phase 2 (TDMA) calls aren't played.</li>
+<li>P25 systems with a Phase 2 control channel aren't followed.</li>
 <li>No encrypted calls.</li>
 <li>One call at a time: the radio has one receiver.</li>
 <li>In some places the law limits what you may listen to, or having a scanner in a vehicle. Know your local rules.</li>
@@ -288,7 +290,7 @@ PAGES.append(dict(slug="guides/dm-32uv-aprs-map", by="n2ugs", nav="APRS and the 
 <li>Save it as an <code>.n2map</code> file to use again.</li>
 </ol>
 <h2 id="radio">Open it on the radio</h2>
-<p>Press <kbd>OK</kbd>, <kbd>6</kbd> Tools, and choose <strong>APRS Map</strong>, the last row. Or give a button the function APRS Map in the editor, under <strong>Buttons &amp; keys</strong>. <kbd>OK</kbd>, <kbd>6</kbd>, <kbd>8</kbd> opens the list of stations heard.</p>
+<p>Press <kbd>OK</kbd>, <kbd>6</kbd> Tools, and choose <strong>APRS Map</strong>, the last row. Or give a button the function APRS Map in the editor, under <strong>Buttons &amp; keys</strong>. <kbd>OK</kbd>, <kbd>6</kbd>, <kbd>8</kbd> APRS opens the list of stations heard.</p>
 <div class="notice info"><p>The map shares its space with the recordings. With a full map about 2½ hours of P25 calls fit instead of about 3½.</p></div>
 <p class="small muted">Map data © OpenStreetMap contributors.</p>
 """))
@@ -303,6 +305,8 @@ PAGES.append(dict(slug="guides/dm-32uv-fire-tones-mdc1200", by="n2ugs", nav="Fir
 	faq=[("Can the DM-32UV decode fire pager tones?", "With sm00Z, yes. Add the departments in the editor and choose the FM channels that listen for them."),
 		("How many departments can one channel watch?", "Up to 32."),
 		("Can it replace my pager?", "Don't rely on it for that. It hears a page only while it is on the right channel, with a good signal and a charged battery."),
+		("Does it hear pages sent as touch tones?", "Yes, 1 to 8 digits, since v3.7.0."),
+		("Can a channel stay quiet until it is paged?", "Yes. On Fire Tones choose Quiet until paged for the channel."),
 		("Does it show MDC-1200 unit IDs?", "Yes, on FM channels with MDC decode on. It shows the unit's ID, in hex.")],
 	body=f"""<p class="lead">sm00Z can tell you when a department is paged on an FM channel, and show the unit ID that many analog radios send. It only listens to both.</p>
 <h2 id="fire">Fire and EMS tones (Quick Call II)</h2>
@@ -315,6 +319,7 @@ PAGES.append(dict(slug="guides/dm-32uv-fire-tones-mdc1200", by="n2ugs", nav="Fir
 <li>Look at <strong>Problems</strong>: it warns when two tones are too close to tell apart, or when no channel listens for a department.</li>
 <li><strong>Write to Radio.</strong></li>
 </ol>
+<p><strong>Don't know the tones?</strong> Turn on <strong>Settings › Audio › Learn pager tones</strong> on the radio. It keeps the tones it hears, and the Fire Tones page lists them after you read the radio.</p>
 <h2 id="mdc">MDC-1200: see who is talking</h2>
 <p>Turn on MDC decode for an FM channel in the editor. When a radio sends its ID, Home shows it for 3 seconds, in hex.</p>
 <div class="notice"><p>In some places the law limits what you may listen to. Know your local rules.</p></div>
@@ -376,7 +381,7 @@ PAGES.append(dict(slug="guides/dm-32uv-troubleshooting", by="n2ugs", nav="Troubl
 <tr><td>Keys locked</td><td>Hold <kbd>*</kbd></td></tr>
 <tr><td>A trunked channel stays on FINDING or NO SITE</td><td>You may be out of range of that zone's sites. Try another zone, or <strong>Zones › Resume following</strong></td></tr>
 <tr><td>A talkgroup is never heard</td><td>Is it locked out? Is it in the channel's list? Are its calls encrypted? Hold <kbd>#</kbd> and check that <strong>All talkgroups</strong> is chosen</td></tr>
-<tr><td>Nothing is recorded</td><td><strong>Settings › Talk &amp; listen › Record calls</strong>. Only P25 and DMR calls are recorded</td></tr>
+<tr><td>Nothing is recorded</td><td><strong>Settings › Listening › Record calls</strong>. P25 and DMR calls are recorded. FM and air band channels need a share of the space first</td></tr>
 </tbody></table>
 <h2 id="report">Still stuck?</h2>
 <p>When a step fails, the page offers a report. It shows you the whole text first. Then it is saved on your computer as <code>sm00z-report-….txt</code> and isn't sent anywhere. Your channels, names, IDs, positions, serial numbers and folders are left out. Attach it to a new issue at github.com/sm00z/cps/issues, and say what you did last. Issues are public. The <a href="{MANUAL}">sm00Z Manual</a> has a longer list of problems.</p>
@@ -407,13 +412,13 @@ PAGES.append(dict(slug="guides/dm-32-vs-dm-32uv-vs-uv-32", by="n2ugs", nav="DM-3
 </ul>
 <h2 id="what-changes">What sm00Z changes on a DM-32UV</h2>
 <div class="notice warn"><p><strong>The radio becomes receive only.</strong> It can't transmit with sm00Z. If you want to talk, choose another firmware: see the <a href="{{root}}compare/">comparison</a>.</p></div>
-<p>sm00Z replaces Baofeng's firmware and keeps the radio's calibration and voice codec. The radio then follows P25 Phase 1, DMR Tier III and Connect Plus trunked systems, records P25 and DMR calls, and hears NXDN, D-STAR, M17, AM airband and APRS as well as FM and DMR.</p>
+<p>sm00Z replaces Baofeng's firmware and keeps the radio's calibration and voice codec. The radio then follows P25, DMR Tier III, Connect Plus and Capacity Plus trunked systems, records P25 and DMR calls, and hears NXDN, D-STAR, M17, System Fusion, AM airband and APRS as well as FM and DMR.</p>
 {fig("boot-screen", "The sm00Z start screen", "sm00Z's start screen.", maxw=300)}
 <p>Ready? <a href="{{root}}guides/how-to-flash-dm-32uv/">Flash your DM-32UV</a>.</p>
 """))
 
 # ------------------------------------------------------------------ comparison
-CHECKED = "December 24, 2026"
+CHECKED = "December 30, 2026"
 
 
 def row(cls, *cells):
@@ -426,19 +431,19 @@ def src(url, text="Source"):
 
 
 ROWS = (
-	("us", "sm00Z v3.6.10", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, D-STAR, M17, FM, AM airband, broadcast FM, APRS",
-		"P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus", "P25 and DMR calls, about 3½ hours of P25, with a call log",
+	("us", "sm00Z v3.7.0", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, FM, AM airband, broadcast FM, APRS; experimental: D-STAR, M17, YSF, POCSAG, AIS, ACARS, weather alerts",
+		"P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus. Experimental: P25 Phase 2 voice, Capacity Plus", "P25 and DMR calls, about 3½ hours of P25, with a call log; FM and AM channels experimental",
 		"sm00Z CPS: Windows program, Chrome or Edge, Android app", "GPL-3.0-or-later", '<a href="{root}guides/sm00z-features/">Features</a>'),
-	("", "N2UGS Firmware cp35", "Both", "P25, DMR, NXDN, D-STAR, M17 with text messages, YSF with WIRES-X (experimental), FM, AM airband, APRS",
-		"P25 Phase 1; DMR Tier III and Connect Plus", "Not listed", "N2UGS CPS and flasher in the browser", "Firmware GPL-3.0-or-later, CPS MIT", src("https://github.com/einsteine77/n2ugs-cps")),
+	("", "N2UGS Firmware cp37", "Both", "P25, DMR, NXDN, D-STAR, M17 with text messages, YSF with WIRES-X (experimental), FM, AM airband, APRS",
+		"P25 Phase 1; Phase 2 receive only, experimental; DMR Tier III and Connect Plus", "Not listed", "N2UGS CPS and flasher in the browser", "Firmware GPL-3.0-or-later, CPS MIT", src("https://github.com/einsteine77/n2ugs-cps")),
 	("", "RadioFoundry (no numbered releases)", "Both", "P25, DMR, NXDN, YSF, FM, AM airband, broadcast FM",
-		"P25 Phase 1; DMR Tier III. Phase 2 receive only tried on the bench", "Not listed", "Web installer and editor; works with qdmr", "MIT", src("https://github.com/radiofoundry/radiofoundry")),
-	("", "NXDN-P25-DM32 2026.12.24, by lyra XE1POC", "Both", "P25, DMR, NXDN, M17, YSF, D-STAR; dPMR receive (experimental)",
-		"P25 Phase 1, DMR Tier III, NXDN Type-C; Capacity Plus experimental. Its README says not tried on a real system. Test builds receive P25 Phase 2 and TETRA",
+		"P25 Phase 1 and 2; DMR Tier III. Its table has no radio check of them on the DM-32UV yet", "Not listed", "Web installer and editor; works with qdmr", "MIT", src("https://github.com/radiofoundry/radiofoundry")),
+	("", "NXDN-P25-DM32 2026.12.28, by lyra XE1POC", "Both", "P25, DMR, NXDN, M17, YSF, D-STAR, broadcast FM; experimental: dPMR, ACARS, POCSAG",
+		"P25 Phase 1, DMR Tier III, NXDN Type-C; Capacity Plus experimental, not yet tried with a real repeater. Separate builds for P25 Phase 2 and TETRA",
 		"Replay of DMR calls", "Web CPS and flasher, Spanish and English", "GPL-3.0-or-later", src("https://github.com/donttellmeimcute/DM32-nxdn-p25")),
-	("", "OpenDMR 0.13.0", "Both; TETRA receive only", "DMR, P25, NXDN, M17, YSF, D-STAR, TETRA, FM", "P25 Phase 1, receive only", "Not listed",
+	("", "OpenDMR 0.13.3", "Both; TETRA receive only", "DMR, P25, NXDN, M17, YSF, D-STAR, TETRA, FM", "P25 Phase 1, receive only", "Not listed",
 		"Its own CPS and flasher, an HTML page", "Its own terms, non-commercial", src("https://github.com/va3bpf/OpenDMR")),
-	("", "WaveX 1.8", "Both", "DMR, P25, NXDN, YSF with WIRES-X, M17, D-STAR, dPMR, FM", "Receive: P25, DMR Tier III, NXDN. Says not checked on a live system", "Not listed",
+	("", "WaveX 1.8", "Both", "DMR, P25, NXDN, YSF with WIRES-X, M17, D-STAR, dPMR, FM, AM airband, broadcast FM, APRS, POCSAG and FLEX pagers, weather alerts, SSTV", "Receive: P25, DMR Tier III, NXDN. Says not checked on a live system", "Not listed",
 		"WaveX CPS; installs from the browser", "GPL-3.0", src("https://github.com/uv32-wavex/wavex-dm32")),
 	("", "RadioWorks P2.5.0, by W2WFP", "Both", "DMR, P25, NXDN, FM", "P25, receive", "Not listed", "RadioWorks CPS for Windows and macOS", "MIT", src("https://github.com/w2wfp/radioworks")),
 	("", "Baofeng's own firmware", "Both", "DMR Tier I and II, FM; receives AM airband and broadcast FM", "Not listed", "Digital recording, 10 hours (Baofeng's figure)",
@@ -454,7 +459,7 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 	read="5 min", related=["guides/how-to-flash-dm-32uv", "guides/dm-32uv-p25-dmr-trunking", "changelog"],
 	faq=[("Which one is for listening only?", "sm00Z. It has no way to transmit. All the others can."),
 		("Which one should I use to talk?", "Any of the others, with the license your area requires. N2UGS's firmware is the closest to sm00Z: sm00Z is made from it."),
-		("Which ones receive P25 trunked systems?", "sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. Baofeng's firmware has no P25."),
+		("Which ones receive P25 trunked systems?", "sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. sm00Z, N2UGS, RadioFoundry and NXDN-P25-DM32 also list Phase 2. Baofeng's firmware has no P25."),
 		("Can I switch between them?", "Yes. Make a full backup first. Each one keeps channels its own way, so expect to program the radio again with that project's software.")],
 	body=f"""<p class="lead">Several free firmware projects run on the Baofeng DM-32UV. This table shows what each one says it does.</p>
 <div class="tldr"><p><strong>Who wrote this:</strong> the sm00Z Project, which makes sm00Z. Judge accordingly. The facts come from each project's own page, checked on <strong>{CHECKED}</strong>. We didn't test the other projects. "Not listed" means their page doesn't mention it, not that it can't be there. These projects change every few days: follow the source link for the latest.</p></div>
@@ -472,8 +477,8 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 <ul>
 <li><strong>You only want to listen,</strong> mostly to P25 trunked systems on VHF or UHF: sm00Z. It has priorities, recordings and a zone that follows you, and no key can transmit by mistake.</li>
 <li><strong>You want to talk too,</strong> with much the same screens: N2UGS Firmware.</li>
-<li><strong>You have several kinds of radio,</strong> or want to build firmware yourself: RadioFoundry. It runs on many DMR radios.</li>
-<li><strong>You want to try the newest experiments,</strong> such as P25 Phase 2 or TETRA receive: NXDN-P25-DM32 or OpenDMR.</li>
+<li><strong>You have several kinds of radio,</strong> or want to write firmware yourself: RadioFoundry. It runs on many DMR radios.</li>
+<li><strong>You want to try the newest experiments,</strong> such as TETRA receive: NXDN-P25-DM32 or OpenDMR. For satellites and SSTV: WaveX.</li>
 <li><strong>You use WIRES-X rooms:</strong> WaveX or N2UGS Firmware.</li>
 <li><strong>You want what Baofeng supports:</strong> stay with its firmware.</li>
 </ul>
@@ -486,6 +491,30 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 
 # ------------------------------------------------------------------ changelog
 RELEASES = (
+	("v3.7.0", "2026-12-30", "December 30, 2026", "The biggest update so far: more to listen to, an alert list, and a firmware you can put together yourself.", (
+		"P25 Phase 2 calls on trunked systems are heard, recorded and logged. Experimental.",
+		"System Fusion (YSF) on ham repeaters, both kinds of voice. Motorola Capacity Plus, one site. Both experimental.",
+		"Boats (AIS), aircraft's messages (ACARS) and pagers (POCSAG), each with a page under Tools. Experimental.",
+		"An FM radio page with 20 presets, station names, texts and traffic news.",
+		"Tools › Alerts keeps pages, P25 and DMR emergencies and US weather alerts. Each kind has its own sound, color and time on the screen.",
+		"US weather alerts on the NOAA channels. After the update they are on for watches and warnings: Settings › Alerts. Experimental.",
+		"Pages sent as touch tones, pages in digital voice, channels that stay quiet until their page, and pager tones the radio learns.",
+		"One scan over several zones, P25 trunked channels in a scan, a spectrum page, and Monitor that opens a quiet P25 channel.",
+		"FM and air band channels can be recorded. Off at first. Experimental.",
+		"10-codes, MGRS positions, miles and feet, a red theme for the night, softer key sounds, an APRS frequency of your own.",
+		"A codeplug password for reading, writing or both. It replaces the CPS read PIN.",
+		"A safe start after two crashes in a row, or by holding the lower side key while turning on.",
+		"Build your own firmware: the CPS builds one with only the features you choose.",
+		"sm00Z CPS: search everything, edit with one click, right-click menus, CHIRP files, RadioReference import of DMR trunked systems.",
+		"Fixed: P25 calls announced while the radio is busy, or in packet form with their own channel numbers, are no longer missed.",
+		"Fixed: clear DMR calls are no longer muted as encrypted, and a call on the other time slot is no longer played.",
+		"Fixed: loud voices no longer close the FM squelch, and DCS opens sooner.",
+		"Fixed: the codeplugs of two radios can no longer be mixed, and unsaved work is never replaced without asking.",
+		"The radio's menus are in English and Spanish only. The CPS and the app keep all 12 languages.",
+		"The APRS map follows the Units setting, metric at first. It always showed miles in the North America region.",
+		"Lists from RadioReference and CHIRP bring in every mode the radio receives. AM, D-STAR, M17 and System Fusion channels were left out.",
+		"The US cellular bands can no longer be tuned.",
+		"Settings › Talk &amp; listen is called Listening. The last 16 KB of the recordings' space now hold the list of boats.")),
 	("v3.6.10", "2026-12-27", "December 27, 2026", "Better reception. The fixes come from RadioFoundry, the project sm00Z is built on.", (
 		"FM: on a channel with a tone, long transmissions no longer pull the receiver off frequency.",
 		"DMR: strong signals no longer overload the receiver.",

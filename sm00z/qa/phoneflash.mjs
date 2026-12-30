@@ -133,7 +133,7 @@ const wroteAll = async ({ sees, firmware, shot, fits, on, off, page, tap }) => {
 };
 // after a stop: the radio is found again through its boot ROM, which no failed write can harm
 async function again(t, first) {
-	await t.sees(/Try again|Install Again|Resume/i, 60000);	// it asks a silent radio several times first
+	await t.sees(/Try again|Install Again|Resume/i, 90000);	// it asks a silent radio several times and waits for it first
 	await t.shot("stopped"); await t.fits("stopped");
 	assert.equal(await t.page.locator(".app-nav").isVisible(), true, "the navigation is back after a stop");
 	await first();

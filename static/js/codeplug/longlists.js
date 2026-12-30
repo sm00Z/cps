@@ -7,7 +7,7 @@
 // channel using the list names. Reading merges them back. sm00Z: the parts are 32 long while the codeplug fits the
 // open-firmware layout (oldFits), else 256.
 
-import { LIMITS, OLD_LIMITS } from "./records.js?v=01092c7532";
+import { LIMITS, OLD_LIMITS } from "./records.js?v=bd56aeb626";
 
 // model.js assignNumbers, here to keep this module out of an import cycle
 function assignNumbers(list, max) {

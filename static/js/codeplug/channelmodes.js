@@ -16,13 +16,18 @@
 // fields, raw}], secret (the module's fields, {raw} for a type without, null for none), flagsRaw, raw}.
 // m.modeSettings: {kind id: the module's fields}.
 
-import { familyKey, familyIndex, familyOld, decodeArea, getValue, dedupe, putArea, KV_ADDR, KV_SIZE, KV_HDR, KEYS, getKey, keyValid, keyValue, RECORD_KEYS, getRecord, sameRecord, recordValid, recordValue } from "./kv.js?v=b27ad48704";
-import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=b2089592ac";
+import { familyKey, familyIndex, familyOld, decodeArea, getValue, dedupe, putArea, KV_ADDR, KV_SIZE, KV_HDR, KEYS, getKey, keyValid, keyValue, RECORD_KEYS, getRecord, sameRecord, recordValid, recordValue } from "./kv.js?v=c63016a2a8";
+import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
 import { getName, putName } from "./fields.js?v=33f6aa5be1";
-import { redactDmrBasicKeys } from "./records.js?v=01092c7532";
-import { KINDS, kindRow, typeRow, radioRuns, retiredKind } from "./modes.js?v=d15cce2821";
+import { redactDmrBasicKeys } from "./records.js?v=bd56aeb626";
+import { KINDS, kindRow, typeRow, radioRuns, retiredKind } from "./modes.js?v=e6021df9a1";
 import { u16, u32, put16, put32, sameBytes, sameValue, nameCheck } from "./modebytes.js?v=8577fd6eb5";
-import { RADIO_SETTINGS_KEY, radioSettingsBytes, PRIO_TIMING_KEY, prioTimingBytes, P25_SITES_KEY, p25SitesBytes } from "./radiosettings.js?v=bb1c95b74a";	// scanner fork
+import { RADIO_SETTINGS_KEY, radioSettingsBytes, PRIO_TIMING_KEY, prioTimingBytes, P25_SITES_KEY, p25SitesBytes } from "./radiosettings.js?v=e22e6ecbf8";	// scanner fork
+import { ALERT_SOUNDS_KEY, alertSoundsBytes } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
+import { WEATHER_PLACES_KEY, weatherPlacesBytes } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
+import { LOCAL_CODES_KEY, TEN_CODES_KEY, localCodesBytes, tenCodesBytes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z
+import { PAGERS_KEY, pagersBytes } from "./pagers.js?v=8aedf120e1";	// sm00Z
+import { scanSetsBytes } from "./scansets.js?v=b661d84632";	// sm00Z
 import { SCRAMBLER_ALG, SCRAMBLER_SEED_MAX } from "./mode_nxdn.js?v=7492ae3cf5";
 
 export const MODE_KEY = { system: 0x0100, entry: 0x0200, secret: 0x0300, tag: 0x0400, setting: 0x0A00 };
@@ -34,6 +39,23 @@ export const TAG = { tx: 0x01, baseOwn: 0x02, fallback: 0x04, reserved: 0x08 };
 export const SYS = { needsKey: 0x01, tx: 0x02 };
 export const SHARE = { off: 0, identity: 1, whole: 2 };
 const TAG_HDR = 5, TAG_FB = 4, SYS_HDR = 28, ENTRY_HDR = 4;
+
+// sm00Z: the radio runs a DMR trunked system (Tier III, Capacity Plus, Connect Plus) only as one of its first eight records
+// (firmware: core/radio/radio_trunk.h RADIO_T3_SYSTEMS)
+export const DMR_TRUNKED = 1, DMR_SYSTEMS = 8;
+const freeNumber = (list, max) => { for (let n = 1; n <= max; n++) if (!list.some((s) => s.number === n)) return n; return null; };
+// Numbers for the systems without a good one. A DMR trunked one past the eighth gets a free one the radio runs, when there is
+// one (validateModes says when there isn't); what names a system names the record, so a new number changes nothing else
+export function numberSystems(list) {
+	const seen = new Set();
+	for (const s of list) {
+		if (!Number.isInteger(s.number) || s.number < 1 || s.number > MODE_LIMITS.systems || seen.has(s.number)) s.number = null;
+		seen.add(s.number);
+	}
+	const dmr = list.filter((s) => s.type === DMR_TRUNKED && !(s.number && s.number <= DMR_SYSTEMS));
+	for (const s of dmr) s.number = freeNumber(list, DMR_SYSTEMS) ?? s.number;
+	for (const s of list) s.number ??= freeNumber(list, MODE_LIMITS.systems);
+}
 
 const inFamily = (key, base, count) => key >= base && key < base + count;
 const find = (list, n) => list.find((x) => x.number === n) || n;
@@ -428,6 +450,37 @@ export function modeEntries(m, entries, baseNames = () => new Map()) {
 			if (v) set(P25_SITES_KEY, v);
 			else if (get(P25_SITES_KEY)) del(P25_SITES_KEY);
 		}
+		if ("weatherPlaces" in m.general) {	// sm00Z: the places whose weather alerts are wanted
+			const v = weatherPlacesBytes(m.general.weatherPlaces);
+			if (v) set(WEATHER_PLACES_KEY, v);
+			else if (get(WEATHER_PLACES_KEY)) del(WEATHER_PLACES_KEY);
+		}
+		if ("tenCodes" in m.general) {	// sm00Z: the owner's own 10-codes
+			const v = tenCodesBytes(m.general.tenCodes);
+			if (v) set(TEN_CODES_KEY, v);
+			else if (get(TEN_CODES_KEY)) del(TEN_CODES_KEY);
+		}
+		if ("localCodes" in m.general) {	// sm00Z: what "Code 1, 2, 3" are, and the owner's
+			const v = localCodesBytes(m.general.localCodes);
+			if (v) set(LOCAL_CODES_KEY, v);
+			else if (get(LOCAL_CODES_KEY)) del(LOCAL_CODES_KEY);
+		}
+		if ("pagers" in m.general) {	// sm00Z: the owner's pagers
+			const v = pagersBytes(m.general.pagers);
+			if (v) set(PAGERS_KEY, v);
+			else if (get(PAGERS_KEY)) del(PAGERS_KEY);
+		}
+		if ("scanSets" in m.general) {	// sm00Z: the zones scanned together
+			for (const [k, v] of scanSetsBytes(m.general.scanSets, m.zones)) {
+				if (v) set(k, v);
+				else if (get(k)) del(k);
+			}
+		}
+		if ("alertSounds" in m.general) {	// sm00Z: the owner's own alert sounds
+			const v = alertSoundsBytes(m.general.alertSounds);
+			if (v) set(ALERT_SOUNDS_KEY, v);
+			else if (get(ALERT_SOUNDS_KEY)) del(ALERT_SOUNDS_KEY);
+		}
 		const image = m.general.bootImage;
 		if (bootImageValid(image)) set(BOOT_IMAGE_KEY, image);
 		else if (image === null && bootImageValid(get(BOOT_IMAGE_KEY))) del(BOOT_IMAGE_KEY);
@@ -490,6 +543,7 @@ export function validateModes(m, err, warn, { features = null, large = true } = 
 			continue;
 		}
 		const mod = row.module;
+		if (s.type === DMR_TRUNKED && !(s.number && s.number <= DMR_SYSTEMS) && !freeNumber(systems, DMR_SYSTEMS)) err(S, s, null, "dmr_system_number", { max: DMR_SYSTEMS });
 		if (!s.name) err(S, s, "name", "no_name");
 		if (s.name.length > MODE_LIMITS.name) err(S, s, "name", "too_long", { max: MODE_LIMITS.name });
 		if (!(Number.isInteger(s.ownId) && s.ownId >= 0 && s.ownId <= 0xFFFFFFFF)) err(S, s, "ownId", "range", { min: 0, max: 0xFFFFFFFF });

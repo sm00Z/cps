@@ -17,6 +17,10 @@ cp -r ../rescue/app site/rescue/
 mkdir -p site/rescue/test && cp ../rescue/test/sim.js site/rescue/test/	# Recovery in practice mode, where the fixer leads
 cp ../rescue/host.js ../rescue/files.js ../rescue/preload.js rescue/
 cp ../static/img/icon-512.png icon.png
+# the firmware builder's files (Build your own firmware): the kit from the firmware's sm00z/make-kit.py and the Windows
+# compiler from tools/pack_compiler.mjs. The page's list has to be the kit's own
+for f in kit.json.gz compiler.br compiler.br.id; do [ -f builder/parts/$f ] || { echo "missing: electron/builder/parts/$f"; exit 1; }; done
+node -e 'const z=require("zlib"),f=require("fs"),k=JSON.parse(z.gunzipSync(f.readFileSync("builder/parts/kit.json.gz"))),p=JSON.parse(f.readFileSync("../data/picker.json"));if(k.id!==p.id){console.log("data/picker.json is not of this kit");process.exit(1)}'
 npm install --no-audit --no-fund
 npm install --no-save resedit@2
 rm -rf dist

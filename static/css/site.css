@@ -860,3 +860,46 @@ table.grid tr.selected td { background: var(--accent-soft); }
 
 /* Back to sm00Z after a firmware file was picked by hand */
 .other-back { margin: 0.75rem 0; }
+/* Build your own firmware (static/js/flasher/ownbuild.js) */
+.own-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: var(--space-4) var(--space-5, 1.5rem); align-items: start; }
+.own-list { display: grid; gap: var(--space-2); }
+.own-side { position: sticky; top: var(--space-4); display: grid; gap: var(--space-3); background: var(--accent-soft); border-radius: var(--radius); padding: var(--space-4); }
+.own-side p, .own-side ol { margin: 0; }
+.own-side .own-more > * + * { margin-top: var(--space-2); }
+.own-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.own-basics { margin-bottom: var(--space-4); }
+.own-presets > span { flex-basis: 100%; }
+.own-presets [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.own-row + .own-row { border-top: 1px solid var(--border); }
+.own-row { padding: var(--space-1) 0; }
+.own-build .toggle input { width: 1.25rem; height: 1.25rem; }
+.own-row label { font-weight: 600; }
+.own-sub { padding-left: 2rem; }
+.own-sub label { font-weight: 400; }
+.own-tag { margin-left: 0.5em; font-size: var(--text-sm); color: var(--muted); border: 1px solid var(--border); border-radius: 1em; padding: 0 0.6em; white-space: nowrap; }
+.own-new { color: var(--accent); border-color: var(--accent); }
+.own-info { position: relative; display: inline-block; }
+.own-build .own-info .info { width: 1.6rem; height: 1.6rem; }
+.own-info .info::after { content: ""; position: absolute; inset: -0.5rem; }
+.own-info .tip { font-weight: 400; left: -6rem; margin-top: 0; }
+.own-no label, .own-no .why { color: var(--muted); }
+.own-no .own-why { color: var(--warn); }
+.own-meter-top { display: flex; justify-content: space-between; gap: var(--space-2); align-items: baseline; }
+.own-bar { height: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; margin-top: var(--space-1); }
+.own-bar span { display: block; height: 100%; background: var(--accent); transition: width 0.2s; }
+.own-bar .near { background: var(--warn); }
+.own-tight { color: var(--text); font-weight: 600; }
+.own-said:empty { display: none; }
+.own-said { background: var(--surface); border-radius: var(--radius-sm); padding: var(--space-3); display: grid; gap: var(--space-2); justify-items: start; }
+.own-code { width: 100%; font-family: var(--font-mono, monospace); }
+.own-code-text { display: block; margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.own-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.own-room { display: grid; gap: var(--space-2); }
+.own-room button { justify-content: space-between; text-align: left; }
+@media (max-width: 52rem) { .own-cols { grid-template-columns: minmax(0, 1fr); } .own-side { position: static; order: -1; } .own-info .tip { left: -9rem; } }
+/* sm00Z: what the radio's firmware can't use (missing.js) */
+.mode-tag.is-lacking { opacity: .6; text-decoration: line-through; }
+.missing-one { margin: .5rem 0; }
+.missing-one p { margin: .1rem 0 0 1.6rem; }
+.missing-note { margin-bottom: 1rem; }
+.missing-note p { margin: .25rem 0; }

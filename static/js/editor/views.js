@@ -4,19 +4,21 @@
 // membership editor for zones and RX group lists. Setters parse what was typed and return an error text, or
 // nothing when the value was taken.
 
+import { runs } from "../codeplug/radiofeatures.js?v=781ddbee54";	// sm00Z
 import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { phoneForm, phoneMembers } from "./phoneui.js?v=5489c75cb5";
-import { unitHex } from "../codeplug/mdcunits.js?v=43683ebd7c";
+import { phoneForm, phoneMembers } from "./phoneui.js?v=5b27f39624";
+import { unitHex } from "../codeplug/mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "../codeplug/mdctx.js?v=06f026cccc";
-import { FIRE_NAME, FIRE_HZ_MIN, FIRE_HZ_MAX, FIRE_S_MAX, FIRE_PER_CHANNEL } from "../codeplug/firetones.js?v=11eb6fc6cd";
-import { ID_RANGE_NAME, ID_MAX, idRangeSize } from "../codeplug/idranges.js?v=ad5d518378";
+import { FIRE_NAME, FIRE_HZ_MIN, FIRE_HZ_MAX, FIRE_S_MAX, FIRE_PER_CHANNEL, fireChannel, fireFeature, fireDigits, fireDigitsOk } from "../codeplug/firetones.js?v=b7bf0bf196";
+import { ID_RANGE_NAME, ID_MAX, idRangeSize } from "../codeplug/idranges.js?v=a17e2a06ea";
 import { h, button } from "../flasher/dom.js?v=6342bea025";
 import { parseFreq, parseTone, mhz } from "../codeplug/fields.js?v=33f6aa5be1";
-import { LIMITS, POWER_NAMES, DMR_PRIV, FM_SQUELCH_OPEN } from "../codeplug/records.js?v=01092c7532";
-import { refNumber, listenBand, applyLowFm } from "../codeplug/model.js?v=3c89ba8560";
-import { keyValid } from "../codeplug/kv.js?v=b27ad48704";
-import { kindRow, kindName, offeredKinds } from "../codeplug/modes.js?v=d15cce2821";
-import { KEY_ALGS, validKeyHex, setKind } from "../codeplug/channelmodes.js?v=24452bacc0";
+import { LIMITS, POWER_NAMES, DMR_PRIV, FM_SQUELCH_OPEN, recordable } from "../codeplug/records.js?v=bd56aeb626";
+import { refNumber, listenBand, applyLowFm } from "../codeplug/model.js?v=3f12303f08";
+import { keyValid } from "../codeplug/kv.js?v=c63016a2a8";
+import { channelNeeds } from "../codeplug/missing.js?v=b71e246e09";	// sm00Z
+import { kindRow, kindName, offeredKinds } from "../codeplug/modes.js?v=e6021df9a1";
+import { KEY_ALGS, validKeyHex, setKind } from "../codeplug/channelmodes.js?v=4ded2715ff";
 import { specField } from "./modefields.js?v=de323eb434";
 
 // --- Parsers shared by the columns and the forms ---
@@ -76,6 +78,8 @@ const kindText = (id, t) => {
 	const key = `editor.mode_name.${kindRow(id)?.token}`, s = kindRow(id) ? t(key) : key;
 	return s === key ? kindName(id) : s;
 };
+// (0: plain DMR)
+export const kindShown = (id, t) => (id ? kindText(id, t) : "DMR");	// sm00Z
 const modeText = (r, t) => {
 	const band = listenBand(r.rxHz);
 	if (isLowFm(r)) return "FM";
@@ -174,7 +178,7 @@ const TX_FIELDS = new Set(["power", "tot", "txTone", "vox", "toneBurst", "mdcTx"
 const TX_KIND_FIELDS = new Set(["txNac", "txRan", "txDgid", "rtch", "dest", "ur", "rpt1", "rpt2"]);
 
 // Decryption is offered only for firmware that has it: sm00Z has none
-const hasFeature = (features, f) => features == null || (Array.isArray(features) ? features : String(features).split(",")).includes(f);
+const hasFeature = runs;
 
 // --- Columns per table ---
 
@@ -236,6 +240,8 @@ export function columns(table, m, t, { features = null } = {}) {
 			{
 				...col("mode", "editor.col.mode", "select", pick), ...mode, readOnly: isLowFm,
 				set: (r, v) => { if (!isLowFm(r)) mode.set(r, v); }, format: (v, r) => modeText(r, t),
+				lacks: (r) => { const f = channelNeeds(r); return !!f && !!features && !hasFeature(features, f); },	// sm00Z
+				title: (r) => { const f = channelNeeds(r); return f && features && !hasFeature(features, f) ? t("editor.missing.channel") : null; },
 			},
 			own(col("rxHz", "editor.col.rx", "text", (r, k, v) => {
 				// a simplex channel stays simplex: TX follows RX when they were the same
@@ -266,7 +272,7 @@ export function columns(table, m, t, { features = null } = {}) {
 			...((m.fireTones || []).length ? [{
 				key: "fire", label: t("editor.col.fire"), type: "text", readOnly: true,
 				get: (r) => {
-					const on = r.mode === "fm" && !r.kind ? (r.fire || []).filter((d) => m.fireTones.includes(d)) : [];
+					const on = fireChannel(r) ? (r.fire || []).filter((d) => m.fireTones.includes(d)) : [];
 					const groups = [...new Set(on.map((d) => d.group).filter(Boolean))];
 					return on.length ? (groups.length === 1 ? `${groups[0]} (${on.length})` : on.map((d) => d.name).join(", ")) : "";
 				},
@@ -301,6 +307,7 @@ export function columns(table, m, t, { features = null } = {}) {
 				return;
 			}
 			const n = Math.round(Number(v) * 10) / 10;
+			if (r.dtmf) return t("editor.err.fire_has_digits");
 			if (!Number.isFinite(n) || n < FIRE_HZ_MIN || n > FIRE_HZ_MAX) return t("editor.err.fire_hz");
 			r[k] = n;
 			if (k === "b" && !r.bS) r.bS = 3;
@@ -311,18 +318,26 @@ export function columns(table, m, t, { features = null } = {}) {
 			r[k] = n;
 		};
 		const fix = (v) => (v ? Number(v).toFixed(1) : "");
+		const digits = (v, r) => (r.dtmf ? "" : fix(v));
 		return [
 			{ ...num, get: (r) => m.fireTones.indexOf(r) + 1 },	// the radio's department number is the order
 			col("name", "editor.col.name", "text", (r, k, v) => name(FIRE_NAME)(t)(r, k, String(v ?? "").toUpperCase())),
 			col("group", "editor.col.fire_group", "text", (r, k, v) => { r[k] = String(v ?? "").trim().slice(0, 40); }),
-			col("a", "editor.col.fire_a", "text", hz(false), { format: fix, numeric: true }),
-			col("b", "editor.col.fire_b", "text", hz(true), { format: fix, numeric: true }),
-			col("aS", "editor.col.fire_as", "text", secs, { format: fix, numeric: true }),
-			col("bS", "editor.col.fire_bs", "text", secs, { format: (v, r) => (r.b ? fix(v) : ""), numeric: true, readOnly: (r) => !r.b }),
+			col("a", "editor.col.fire_a", "text", hz(false), { format: digits, numeric: true, readOnly: (r) => !!r.dtmf }),
+			col("b", "editor.col.fire_b", "text", hz(true), { format: digits, numeric: true, readOnly: (r) => !!r.dtmf }),
+			col("aS", "editor.col.fire_as", "text", secs, { format: digits, numeric: true, readOnly: (r) => !!r.dtmf }),
+			col("bS", "editor.col.fire_bs", "text", secs, { format: (v, r) => (r.b && !r.dtmf ? fix(v) : ""), numeric: true, readOnly: (r) => !r.b || !!r.dtmf }),
+			// a page sent as touch tones instead: shown while the radio can, or the codeplug has one
+			...(hasFeature(features, "DTMF_PAGES") || m.fireTones.some((d) => d.dtmf) ? [col("dtmf", "editor.col.fire_dtmf", "text", (r, k, v) => {
+				const code = fireDigits(v);
+				if (code && !fireDigitsOk(code)) return t("editor.err.fire_dtmf");
+				r[k] = code;
+				if (!code && !r.a) Object.assign(r, { a: 349, b: 600.9, aS: 1, bS: 3 });	// tones again
+			}, { format: (v) => v || "" })] : []),
 			{ key: "type", label: t("editor.col.fire_type"), type: "text", readOnly: true,
-				get: (r) => (r.b ? t("editor.fire.two") : t("editor.fire.long_type")) },
+				get: (r) => (r.dtmf ? t("editor.fire.dtmf_type") : r.b ? t("editor.fire.two") : t("editor.fire.long_type")) },
 			{ key: "watch", label: t("editor.col.fire_watch"), type: "number", readOnly: true, width: "7rem",
-				get: (r) => m.channels.filter((c) => c.mode === "fm" && !c.kind && c.fire?.includes(r)).length },
+				get: (r) => m.channels.filter((c) => fireChannel(c) && c.fire?.includes(r)).length },
 		];
 	}
 	case "idRanges": {
@@ -449,6 +464,8 @@ export function channelForm(m, t, { features = null, record = null } = {}) {
 	// the FM and DMR parts show only for a channel of that mode; the other mode's values are kept as they are. A
 	// channel of a kind shows the DMR record fields its module uses
 	const fm = (f) => ({ ...f, show: (r, value) => typingLowFm(r, value) || (r.mode === "fm" && !r.kind) });
+	// pages are heard on FM, and in digital voice where the firmware listens for them there
+	const pages = (f) => ({ ...f, show: (r, value) => typingLowFm(r, value) || (fireChannel(r) && hasFeature(features, fireFeature(r))) });
 	const dmr = (f) => ({ ...f, show: (r, value) => !typingLowFm(r, value) && r.mode === "dmr" && recordField(r, f.key) && (!f.show || f.show(r)) });
 	const kinds = offeredKinds(m, features);
 	const mode = modeColumn(m, t, features);
@@ -563,6 +580,8 @@ export function channelForm(m, t, { features = null, record = null } = {}) {
 		})),
 		fm(chk("vox", "editor.col.vox")),
 		fm(chk("toneBurst", "editor.col.tone_burst")),
+		{ ...chk("record", "editor.col.record"), show: (r) => recordable(r) && (hasFeature(features, "FM_RECORD") || !!r.record),
+			help: t(m.general?.radioSettings?.[49] ? "editor.col.record_help" : "editor.col.record_help_none") },
 		// N2UGS: MDC-1200 PTT ID, sent with this channel's ID or the radio's (Radio settings)
 		fm({ group: t("editor.form.mdc") }),
 		fm({ ...sel("mdcTx", "editor.col.mdc_tx", () => [[0, t("editor.general.off")], [1, t("editor.mdc.tx1")],
@@ -574,16 +593,12 @@ export function channelForm(m, t, { features = null, record = null } = {}) {
 		}, (v) => mdcHex(v)), show: (r, value) => r.mode === "fm" && !r.kind && !!r.mdcTx,
 			help: m.general?.mdcId ? t("editor.mdc.id_help", { id: mdcHex(m.general.mdcId) }) : t("editor.mdc.id_help_none") },
 		fm({ ...chk("mdcDecode", "editor.col.mdc_decode"), help: t("editor.mdc.decode_help") }),
-		// N2UGS: the fire tone departments this channel listens for, picked by dispatch (up to 32)
-		...((m.fireTones || []).length ? [
-			fm({ group: t("editor.form.fire") }),
-			fm(firePicker(m, t, record)),
-		] : []),
 		dmr({ group: t("editor.form.digital") }),
 		dmr(sel("colorCode", "editor.col.cc", () => [...Array(16).keys()].map((n) => [n, String(n)]))),
 		dmr(sel("timeslot", "editor.col.ts", () => [[1, "1"], [2, "2"]])),
 		dmr(sel("contact", "editor.col.contact", () => refOptions(m.contacts, t))),
 		dmr(sel("rxList", "editor.col.rx_list", () => refOptions(m.rxLists, t))),
+		{ ...chk("hearAll", "editor.col.hear_all"), show: (r) => r.mode === "dmr" && !r.kind && (hasFeature(features, "CHANNEL_HEAR_ALL") || !!r.hearAll), help: t("editor.col.hear_all_help") },
 		{ ...chk("acceptBadCrc", "editor.col.accept_bad_crc"), show: (r) => r.kind === 1, help: t("editor.col.accept_bad_crc_help") },
 		dmr(txt("dmrId", "editor.col.channel_id", dmrId(t), (v) => (v ? String(v) : ""))),
 		dmr(chk("dmo", "editor.col.dmo")),
@@ -613,6 +628,14 @@ export function channelForm(m, t, { features = null, record = null } = {}) {
 		dmr(sel("aliasTs1", "editor.col.alias_ts1", () => aliasOptions(t))),
 		dmr(sel("aliasTs2", "editor.col.alias_ts2", () => aliasOptions(t))),
 		dmr(chk("noBeep", "editor.col.no_beep")),
+		// N2UGS: the fire tone departments this channel listens for, picked by dispatch (up to 32)
+		...((m.fireTones || []).length ? [
+			pages({ group: t("editor.form.fire") }),
+			pages(firePicker(m, t, record)),
+			// sm00Z: the speaker waits for a page of these; never by itself
+			pages({ ...sel("fireQuiet", "editor.fire.quiet", () => [[0, t("editor.fire.quiet0")], [1, t("editor.fire.quiet1")], [2, t("editor.fire.quiet2")]]),
+				get: (r) => r.fireQuiet ?? 0, help: t("editor.fire.quiet_help") }),
+		] : []),
 		{ group: t("editor.form.scan") },
 		chk("zoneSkip", "editor.col.zone_skip"),
 		chk("allSkip", "editor.col.all_skip"),
@@ -660,7 +683,7 @@ function firePicker(m, t, record) {
 		}
 		for (const s of sections) s.sync();
 	};
-	const tones = (d) => `${d.a ? d.a.toFixed(1) : "–"}${d.b ? ` / ${d.b.toFixed(1)}` : ""}`;
+	const tones = (d) => d.dtmf ? `${t("editor.fire.dtmf_type")} ${d.dtmf}` : `${d.a ? d.a.toFixed(1) : "–"}${d.b ? ` / ${d.b.toFixed(1)}` : ""}`;
 	const sections = [...groups].map(([g, list]) => {
 		const mark = h("span", { class: "fire-grp-n" });
 		const all = h("button", { type: "button", class: "btn btn-quiet fire-grp-all", onclick: (e) => {

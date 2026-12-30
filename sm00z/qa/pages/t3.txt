@@ -1,0 +1,27 @@
+Database
+Trunked Systems
+Cedar Public Works
+System Name:	Cedar Public Works
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Tier 3 Standard
+System Voice:	DMR
+System ID:	HEX: 004 DEC: 4
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Key:###.####Ctrl control channel
+East
+Site 001 · 1
+3 freqs · 3 control
+461.225Ctrl461.575Ctrl461.825Ctrl
+Central
+Site 002 · 2
+3 freqs · 1 control
+461.050
+461.425 Ctrl
+461.875
+Talkgroups
+Works
+DEC	Mode	Alpha Tag	Description	Tag
+1000	T	Works 1000	Public Works	Public Works
+1001	T	Works 1001	Public Works	Public Works

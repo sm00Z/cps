@@ -4,11 +4,11 @@
 // channels. Each way adds to the codeplug in the editor as one change that Undo takes back; only Write to Radio reaches
 // the radio. Everything it makes is receive only.
 // ctx: { api, read(), write() or null, openFile(name, bytes), fromRadio: the codeplug in the editor was read from a radio }
-import { importRr, parseRrTone, RrError } from "../codeplug/rr.js?v=c0c8a608e4";
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { wideParts, wideOf } from "../codeplug/radiosettings.js?v=bb1c95b74a";
+import { importRr, parseRrTone, RrError } from "../codeplug/rr.js?v=bd52574f47";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { wideParts, wideOf } from "../codeplug/radiosettings.js?v=e22e6ecbf8";
 import { page as cat } from "../i18n.js?v=c0ea2b4cfd";
-import { openRrImport } from "./rrpart.js?v=40883fe532";
+import { openRrImport } from "./rrpart.js?v=49f86f475e";
 
 // NOAA Weather Radio (weather.gov/nwr). Canada used the same seven until Weatheradio was switched off in March 2026
 export const WEATHER = ["162.400", "162.425", "162.450", "162.475", "162.500", "162.525", "162.550"];

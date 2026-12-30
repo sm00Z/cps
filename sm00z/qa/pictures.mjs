@@ -38,7 +38,7 @@ async function opened(hash) {
 	return p;
 }
 
-const TABS = { sound: "rSound", display: "rDisplay", keys: "rKeys", listening: "rListen", location: "rLocation", channels: "channels", zones: "zones",
+const TABS = { sound: "rSound", display: "rDisplay", keys: "rKeys", listening: "rListen", alerts: "rAlerts", location: "rLocation", channels: "channels", zones: "zones",
 	scan: "w2scan", talkgroups: "talkgroups", contacts: "contacts", systems: "systems", followed: "followed", priorities: "priorities", record: "record",
 	aprsmap: "aprsMap", problems: "problems", room: "room" };
 await part("cps-first", async () => { const p = await opened("codeplug/index.html#sim-first"); await shot("cps-first", p); });
@@ -67,7 +67,6 @@ const recordings = async () => {
 };
 const flasher = async () => {
 	const p = await editor("flash/index.html#sim=dm32");
-	await shot("cps-flash-start", p);
 	await p.locator(".choice").first().click();
 	for (let k = 0; k < 60 && !(await p.locator("progress, .bar-percent, [role=progressbar]").first().isVisible().catch(() => false)); k++) {
 		if (await p.getByRole("button", { name: /^Update$/ }).last().isVisible().catch(() => false) && await p.getByText(/→ sm00Z/).count()) { await shot("cps-flash-update", p); return; }
@@ -75,6 +74,13 @@ const flasher = async () => {
 		await p.waitForTimeout(250);
 	}
 	throw new Error("the update's page didn't come");
+};
+const builder = async () => {	// Build your own firmware, with a preset chosen
+	const p = await editor("flash/index.html");	// (not in practice mode, which has no builder)
+	await shot("cps-flash-start", p);
+	await p.setViewportSize({ width: 1280, height: 1000 });
+	await p.click("#own-firmware"); await p.waitForSelector(".own-list"); await p.click("#own-preset-safety");
+	await p.waitForTimeout(500); await p.evaluate(() => scrollTo(0, 0)); await shot("cps-builder", p);
 };
 const phone = async () => {
 	const ctx = await browser.newContext({ viewport: { width: 384, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage();
@@ -101,7 +107,7 @@ const phone = async () => {
 	await tap("Connect the radio"); await tap("The radio is off and plugged in"); await see("Radio connected"); await tap("Back up"); await see("Backup complete"); await shot("phone-backup-done", p);
 };
 const names = Object.keys(TABS), half = Math.ceil(names.length / 2);
-await Promise.all([part("tabs", () => tabs(names.slice(0, half))), part("tabs", () => tabs(names.slice(half))), part("forms", forms), part("recordings", recordings), part("flasher", flasher), part("phone", phone)]);
+await Promise.all([part("tabs", () => tabs(names.slice(0, half))), part("tabs", () => tabs(names.slice(half))), part("forms", forms), part("recordings", recordings), part("flasher", flasher), part("builder", builder), part("phone", phone)]);
 await browser.close();
 execFileSync("python3", ["-c", `
 import sys

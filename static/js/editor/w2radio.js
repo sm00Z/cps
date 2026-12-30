@@ -4,9 +4,9 @@
 // alias and talk confirmation, and the radio's audio settings. All of it lives in the settings area (kv.js KEYS) or the
 // key slots of the general record, so a radio on firmware without these features ignores it
 
-import { decodeKeys, KEY_FNS, KEY_FN_RETIRED, KEY_FN_PRESS_ONLY, KEY_FN_HOLD_ONLY, KEY_FN_NOT_HERE } from "../codeplug/records.js?v=01092c7532";
-import { SIG_STEPS } from "../codeplug/kv.js?v=b27ad48704";
-import { NXDN_ALIAS_MAX, aliasOk } from "../codeplug/nxdnalias.js?v=e2ff9cda1c";
+import { decodeKeys, KEY_FNS, KEY_FN_RETIRED, KEY_FN_PRESS_ONLY, KEY_FN_HOLD_ONLY, KEY_FN_NOT_HERE, KEY_FN_FEATURE } from "../codeplug/records.js?v=bd56aeb626";
+import { SIG_STEPS } from "../codeplug/kv.js?v=c63016a2a8";
+import { NXDN_ALIAS_MAX, aliasOk } from "../codeplug/nxdnalias.js?v=979ee98d86";
 
 const EQ_STYLES = ["flat", "clear", "bright", "bass", "warm", "lowcut"];
 const KEY_ROLE_NAMES = {
@@ -15,7 +15,7 @@ const KEY_ROLE_NAMES = {
 		defaults: [["monitor", null], ["ab", "dualWatch"], ["zoneDown", "zoneDown"], ["zoneUp", "zoneUp"]] },
 };
 
-export function w2RadioPart({ g, S, t, h, change, field }) {
+export function w2RadioPart({ g, S, t, h, change, field, has = () => true }) {
 		const names = Object.assign([t("editor.rset.sk1"), t("editor.rset.sk2"), "P1", "P2"], KEY_ROLE_NAMES.dm32);
 		const roles = g.keys || decodeKeys(new Uint8Array(0x10000));
 		const put = (k, which, v) => change(t("editor.undo.edit"), () => {
@@ -27,6 +27,7 @@ export function w2RadioPart({ g, S, t, h, change, field }) {
 			const sel = h("select", { "aria-label": `${names[k]} ${t("editor.w2.keys_" + which)}` });
 			KEY_FNS.forEach((name, i) => {
 				if (KEY_FN_RETIRED.includes(i) || KEY_FN_NOT_HERE.includes(i)) return;
+				if (KEY_FN_FEATURE[i] && !has(KEY_FN_FEATURE[i]) && roles[k][which] !== i) return;	// (one set stays shown)
 				if (which === "hold" && KEY_FN_PRESS_ONLY.includes(i)) return;
 				if (which === "press" && KEY_FN_HOLD_ONLY.includes(i)) return;
 				if (home && KEY_FN_PRESS_ONLY.includes(i)) return;

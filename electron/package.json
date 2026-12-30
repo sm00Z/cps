@@ -1,7 +1,7 @@
 {
   "name": "sm00z-cps-scanner",
   "productName": "sm00Z CPS - Scanner Version",
-  "version": "3.6.10",
+  "version": "3.7.0",
   "description": "Programming software for radios with sm00Z: offline codeplug editor for the Baofeng DM-32UV (a receive-only fork of N2UGS firmware): channels, zones, trunked systems, the Scanner tab; reads and writes the radio over its USB cable.",
   "main": "main.js",
   "author": "The sm00Z Authors, based on N2UGS CPS",
@@ -18,6 +18,7 @@
       "main.js",
       "updates.js",
       "rescue/*.js",
+      "builder/*.js",
       "icon.png",
       "site/**/*"
     ],
@@ -26,7 +27,13 @@
         "nsis",
         "portable"
       ],
-      "icon": "icon.png"
+      "icon": "icon.png",
+      "extraResources": [
+        {
+          "from": "builder/parts",
+          "to": "builder"
+        }
+      ]
     },
     "linux": {
       "target": [

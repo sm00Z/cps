@@ -33,6 +33,22 @@ check(`a DMR call: ${two.name}`, two.data.length > 44 + 320 * 100);
 await page.locator(".calls-table tbody input").nth(0).check(); await page.locator(".calls-table tbody input").nth(2).check();
 const some = await save(() => click("Save 2 chosen"));
 check(`two at once: ${some.name}`, some.name.endsWith(".zip") && some.data.subarray(0, 2).toString() === "PK");
+// a list far down stays there when a box is checked, a call is locked, all are chosen; another list starts at its top
+const list = page.locator(".calls-table"), at = () => list.evaluate((e) => Math.round(e.scrollTop));
+const seen = page.locator(".calls-table tbody tr").nth(30);
+await seen.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);	// (a click scrolls to a row out of sight by itself)
+const deep = await at();
+await seen.locator("input").check(); await page.waitForTimeout(400);
+const checked = await at(); await seen.locator("input").uncheck(); await page.waitForTimeout(400);
+check(`a box checked and unchecked far down: the list stays (${deep}, ${checked}, ${await at()})`, deep > 300 && checked === deep && await at() === deep);
+await seen.getByRole("button", { name: "Lock", exact: true }).click(); await page.waitForTimeout(500); const locked = await at();
+await seen.getByRole("button", { name: "Unlock", exact: true }).click(); await page.waitForTimeout(500);
+check("a call locked and unlocked far down: the list stays", locked === deep && await at() === deep);
+await seen.getByRole("button", { name: "Play", exact: true }).click(); await page.waitForTimeout(600);
+check("a call played far down: the list stays", await at() === deep);
+await page.fill('.calls input[type=search]', "P25"); await page.keyboard.press("Enter"); await page.waitForTimeout(400);
+check("a search starts at the top", await at() === 0);
+await page.fill('.calls input[type=search]', ""); await page.keyboard.press("Enter"); await page.waitForTimeout(400);
 await click("Lock");
 check("locked", await page.getByRole("button", { name: "Unlock", exact: true }).count() === 1);
 await page.locator(".calls-table tbody tr").nth(1).getByRole("button", { name: "Delete" }).click();
@@ -60,17 +76,19 @@ check("going on writes it", (await said()).includes("The map is on"));
 // what to record
 await page.click('[data-tab="record"]'); await page.waitForTimeout(300);
 await page.selectOption("#rec-mode", "3"); await page.waitForTimeout(300);
+const groups = page.locator(".rec-pick").first();	// the second list is the FM and AM channels
 const panel = () => page.locator(".ed-scanner").innerText();
 const chosen = async () => Number((await panel()).match(/([\d,]+) of [\d,]+ chosen/)[1].replace(",", ""));
 check("nothing chosen is said", (await panel()).includes("No talk group is chosen"));
-await page.locator(".rec-pick input").nth(0).check(); await page.waitForTimeout(300);
-await page.locator(".rec-pick input").nth(400).scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
-await page.locator(".rec-pick input").nth(400).check(); await page.waitForTimeout(400);
-check("two chosen, and the list stays where it was", await chosen() === 2 && await page.locator(".rec-pick").evaluate((e) => e.scrollTop) > 300);
+await groups.locator("input").nth(0).check(); await page.waitForTimeout(300);
+await groups.locator("input").last().scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
+const before = await groups.evaluate((e) => e.scrollTop);
+await groups.locator("input").last().check(); await page.waitForTimeout(400);
+check("two chosen, and the list stays where it was", await chosen() === 2 && await groups.evaluate((e) => e.scrollTop) === before);
 await page.screenshot({ path: out("record.png") });
-const word = (await page.locator(".rec-pick label").nth(5).innerText()).trim().slice(0, 5);
+const word = (await groups.locator("label").nth(5).innerText()).trim().slice(0, 5);
 await page.fill('input[aria-label="Find a talk group"]', word); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
-const all = page.getByRole("button", { name: /^Choose the [\d,]+ shown/ });
+const all = page.getByRole("button", { name: /^Choose the [\d,]+ shown/ }).first();
 const shown = Number((await all.innerText()).match(/[\d,]+/)[0].replace(",", ""));
 await all.click(); await page.waitForTimeout(300);
 const n = await chosen();

@@ -3,13 +3,13 @@
 // The talk groups inside the sm00Z Android app: one list with each talk group's priority on it, where a computer shows the
 // tree of folders (talkgroups.js, still there under the page's menu: folders, ranges of IDs, RadioReference). A priority
 // belongs to a trunked system, so the list shows one system's at a time.
-import { RowList, setBar, sheet, pickOne, chip, searchBox } from "./phoneui.js?v=5489c75cb5";
-import { policyOf, setPolicy, followedContacts, trunkSystems, trunkChannels } from "./scannerpart.js?v=c48dfe4c04";
-import { formDialog } from "./views.js?v=dd7a48ccfc";
-import { isTalkgroup } from "../codeplug/contactfolders.js?v=7461d90dec";
-import { newContact, remove } from "../codeplug/model.js?v=3c89ba8560";
-import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=de71bb82e9";
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
+import { RowList, setBar, sheet, pickOne, chip, searchBox } from "./phoneui.js?v=5b27f39624";
+import { policyOf, setPolicy, followedContacts, trunkSystems, trunkChannels } from "./scannerpart.js?v=b00764a5d8";
+import { formDialog } from "./views.js?v=bbd43f65c0";
+import { isTalkgroup } from "../codeplug/contactfolders.js?v=173ada235e";
+import { newContact, remove } from "../codeplug/model.js?v=3f12303f08";
+import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=23154bb5a9";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
 import { t as words } from "../flasher/dom.js?v=6342bea025";
 import { P25_POLICY_LOCKOUT as LOCKOUT } from "../codeplug/mode_p25.js?v=5e84355141";
 

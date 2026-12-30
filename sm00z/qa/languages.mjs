@@ -50,7 +50,7 @@ const one = async (l) => {
 			await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 			await page.locator(".ed-toolbar input[type=file]").setInputFiles(process.env.FILE);
 			await page.locator('[data-tab="rListen"]').waitFor(); await page.waitForTimeout(600);
-			for (const [tab, key] of [["rSound", "editor.rset.1"], ["rDisplay", "editor.rset.20"], ["rKeys", "editor.rset.sk1"], ["rListen", "editor.rset.40"], ["rScan", "editor.rset.51"], ["rPower", "editor.rset.60"], ["rLocation", "editor.rset.81"],
+			for (const [tab, key] of [["rSound", "editor.rset.1"], ["rDisplay", "editor.rset.20"], ["rKeys", "editor.rset.sk1"], ["rListen", "editor.rset.40"], ["rAlerts", "editor.rset.4"], ["rScan", "editor.rset.51"], ["rPower", "editor.rset.60"], ["rLocation", "editor.rset.81"],
 				["followed", "editor.follow.every"], ["priorities", "editor.prio.wait"], ["record", "editor.record.modes_help"], ["room", "editor.room.intro"], ["calls", "editor.calls.log_help"]]) {
 				await page.locator(`[data-tab="${tab}"]`).click(); await page.waitForTimeout(150);
 				if (tab === "calls") { await page.getByRole("button", { name: T["editor.calls.list_get"], exact: true }).click(); await page.getByRole("button", { name: T["editor.calls.play"], exact: true }).first().waitFor(); }

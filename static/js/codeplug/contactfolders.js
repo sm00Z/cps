@@ -16,12 +16,13 @@
 // c.zone on a contact, ch.clist and ch.privCalls on a channel. The radio names a call from every contact as it always
 // has; ch.clist and ch.privCalls are for the radio's private call picker (w2wfp.md 37.3)
 
-import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=b27ad48704";
-import { MODES } from "./contactmodes.js?v=de71bb82e9";
+import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
+import { MODES } from "./contactmodes.js?v=23154bb5a9";
 
 export const KEY_FOLDERS = 0x8034, KEY_CFOLDER = 0x8035, KEY_CZONE = 0x8036, KEY_CH_CLIST = 0x8037;
 export const FOLDERS_MAX = 100;	// 7 bits for a channel's list, with room past it
 export const FOLDER_NAME_MAX = 16;
+export const CZONE_MAX = 255;	// sm00Z: the zones a contact can be kept with (one byte of 0x8036)
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 
@@ -114,7 +115,7 @@ export function encodeFolders(m, b, limits) {
 		[KEY_CFOLDER]: perRecord(m.contacts, limits.contacts, (c) => (c.folder && (c.folder.kind === "unit") === !isTalkgroup(c) ? idx(c.folder) : 0)),
 		[KEY_CZONE]: perRecord(m.contacts, limits.contacts, (c) => {
 			const z = !isTalkgroup(c) && c.zone ? m.zones.indexOf(c.zone) : -1;
-			return z >= 0 && z < 255 ? z + 1 : 0;
+			return z >= 0 && z < CZONE_MAX ? z + 1 : 0;
 		}),
 		[KEY_CH_CLIST]: perRecord(m.channels, limits.channels, (ch) => {
 			const f = ch.clist?.kind === "unit" ? idx(ch.clist) : 0;

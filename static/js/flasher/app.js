@@ -21,7 +21,7 @@ import { supportAfterSuccess } from "../support.js?v=10ba9525e4";
 import { hex, sha256, toHex, fromHex, startsWith, sleep } from "./bytes.js?v=b13dcbcbc9";
 import { unzip } from "./zip.js?v=1a8b14e683";
 import * as stockfw from "./stockfw.js?v=086401ccd7";
-import { openVendorFile, describe as describeVendorFile, analysisCandidate, offerFile, whyNot } from "./vendorfile.js?v=cd68fb795a";
+import { openVendorFile, describe as describeVendorFile, analysisCandidate, offerFile, whyNot } from "./vendorfile.js?v=0dad750364";
 import { pickProblem, errorProblem, vendorContext, supportedFiles, foldSupported, keepNote, nowFor, nowChoice, OFFER } from "./explain.js?v=0c86cd940a";
 import { confirmNoCodec } from "./nocodec.js?v=f701e033a5";
 import { makePlan, KEEP, MERGE } from "./plan.js?v=60b41549c4";
@@ -29,43 +29,44 @@ import { radioPicture, holdKeys, hasNoScreen } from "./radiotop.js?v=271655485f"
 import { validRef, refShort, firmwareName, betaLink } from "./version.js?v=978f1ddd1a";
 import { verify, segments, forDevBuild } from "./manifest.js?v=b77fcbe9b8";
 import { Dfu, DfuError, NormalModeError, WebUsbTransport, checkKey, usbSupported } from "./dfu.js?v=6af8d2af3e";
-import { Link, LinkError, CableError, SerialStream, N2UGS_USB, N2UGS_NET, probe, whyNoAnswer, noAnswerKey, serialSupported, serialApi, browserErrorKey, knownRadioPort } from "./link.js?v=85edcb0011";
-import { readRadio, makeBundle, openBundle, bundleFolder, notBundle, bundleName, describeFirmware, CODEPLUG_SPAN } from "./backup.js?v=6d26d58648";
-import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=ca18eae985";
+import { Link, LinkError, CableError, SerialStream, N2UGS_USB, N2UGS_NET, probe, whyNoAnswer, noAnswerKey, serialSupported, serialApi, browserErrorKey, knownRadioPort } from "./link.js?v=20c2d8d6ad";
+import { readRadio, makeBundle, openBundle, bundleFolder, notBundle, bundleName, describeFirmware, CODEPLUG_SPAN } from "./backup.js?v=b01059bad8";
+import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=411b879342";
 import { Selection } from "./select.js?v=814aad575e";
 import { codecPresent, decideCodec, DecisionError } from "./decide.js?v=6d1a0a73e6";
 import { tooBig } from "./buildfit.js?v=1a03787aad";
 import { suggestPack, packCode, startLanguages, startLanguage, setStartLanguage } from "./langsuggest.js?v=dfcf554486";
 import { readBootKey } from "./bootkey.js?v=e3e38504e5";
 import { codecSegments, loadCodec, readCodec, saveCodec } from "./codecsave.js?v=fd733d551d";
-import { FakeRadio, simulation, randomBytes, rng } from "./fake.js?v=2fa62525d0";
+import { FakeRadio, simulation, randomBytes, rng } from "./fake.js?v=a8892b6418";
 import { t, tOr, num, LANG, ROOT, HOME, h, download, filePicker, progressBar, stopBars, logBox, notice, button, spinner, panel, localTime, partNames, barsRunning } from "./dom.js?v=6342bea025";
 import { inApp } from "./phoneapp.js?v=c8dfc01679";
 import { runsSm00z } from "./firstinstall.js?v=910be86e72";
 import { inCps, recoveryHref, recoveryWords } from "../program.js?v=e6fda6b9c6";
 import { stepHistory } from "./stephistory.js?v=f06bcf949c";
 import { fileKind } from "./ownfile.js?v=f6e73755ef";
-import * as fixer from "./fixer.js?v=bdd5e5aeff";
-import * as c7ui from "./c7000ui.js?v=4d54acbda2";
-import { variantWarning, variantVerdict } from "./iapui.js?v=7652207141";
+import * as fixer from "./fixer.js?v=676dc9557c";
+import * as c7ui from "./c7000ui.js?v=c4825b8b28";
+import { variantWarning, variantVerdict } from "./iapui.js?v=75c50253b7";
 import { groups as variantGroups } from "./variant.js?v=aaf5930a92";
-import { FakeC7000, c7000Simulation, fakeC7000Options } from "./fakec7000.js?v=edad2d3992";
+import { FakeC7000, c7000Simulation, fakeC7000Options } from "./fakec7000.js?v=917dee0914";
 import { APP_ENTRY } from "./iap.js?v=d9431d6372";
-import { slotBytes, locateCodec } from "./c7000.js?v=f5763e9eea";
-import { Stub, StubError } from "./stub.js?v=06fa9487aa";
-import { F4Stub, f4Image, registerShort, withCodec } from "./f4stub.js?v=286f36e0a9";
-import { f4LoaderReader } from "./readers.js?v=1eeeff2313";
-import * as openfw from "./openfw.js?v=723033c85e";
+import { slotBytes, locateCodec } from "./c7000.js?v=a7b2a3c1be";
+import { Stub, StubError } from "./stub.js?v=283276bb1b";
+import { F4Stub, f4Image, registerShort, withCodec } from "./f4stub.js?v=42e0cd6abf";
+import { f4LoaderReader } from "./readers.js?v=301f33e566";
+import * as openfw from "./openfw.js?v=7c90890287";
 import { register, backendOf, bundleBackend, allBackends } from "./backends.js?v=baeaadb17d";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { initReporting, reportLine, errorNotice, reportButton, guideLink } from "../report.js?v=f9658e4af1";
-import * as adapter from "./adapter.js?v=e1ea74631d";
-import * as crumbs from "./trail.js?v=39b1e606af";
+import { initReporting, reportLine, errorNotice, reportButton, guideLink } from "../report.js?v=b6c9c1dc82";
+import * as adapter from "./adapter.js?v=d8f3b5cc29";
+import * as crumbs from "./trail.js?v=2e5d116e3a";
 import { missingApi, kitPanel, kitLine } from "./manual.js?v=2a68868a6f";
+import { ownBuildView } from "./ownbuild.js?v=5a75ff96e4";
 import { showBetaNotice } from "./beta.js?v=577af8a3f5";
 import { readDfuInfo, choiceFor, hwoptAction, pendingHwopt, majorsFor, runsOriginal, BOOTLOADER } from "./origversion.js?v=b69ae95389";
 import { readOriginal, deviceKind, spiSeconds, Guard } from "./origbackup.js?v=00af096756";
-import { toSerial, CLICK_WAIT_MS } from "./netmode.js?v=9d00354e14";
+import { toSerial, CLICK_WAIT_MS } from "./netmode.js?v=54b8f23975";
 
 // ---------------------------------------------------------------------------------------------------------------
 // strings and DOM
@@ -333,6 +334,7 @@ const STEPS = {
 	install: ["radio", "build", "now", "codec", "write", "done"],
 	backup: ["radio", "backup"],
 	restart: ["radio", "restart"],
+	own: ["own"],	// a firmware with the features one picks (ownbuild.js); on to install with it
 	restore: ["bundle", "restore"],
 	help: fixer.FIX_STEPS,
 };
@@ -752,7 +754,7 @@ async function getKey(board) {
 // layout
 
 // The steps that never talk to the radio: everything else may have a transfer running
-const NO_TRANSFER = new Set(["radio", "build", "bundle", "see", "repair", "done"]);
+const NO_TRANSFER = new Set(["own", "radio", "build", "bundle", "see", "repair", "done"]);
 const transferStep = () => !!S.task && !(S.task === "help" && !S.fix?.simple) && !NO_TRANSFER.has(stepsFor()[S.step]);
 const trail = stepHistory(window, {
 	busy: () => barsRunning() && transferStep(),
@@ -776,7 +778,7 @@ function render() {
 	const stepper = () => h("ol", { class: "stepper" }, stepsFor().map((s, i) =>
 		h("li", { class: i < S.step ? "done" : "", "aria-current": i === S.step ? "step" : false }, t(`flash.step.${label(s)}`))));
 	let shown = stepper();
-	app.append(shown);
+	if (S.task !== "own") app.append(shown);	// one page, no steps
 	render.stepper = () => { const n = stepper(); shown.replaceWith(n); shown = n; };
 	if (S.sim) app.append(h("p", { class: "small muted sim-line" }, t("flash.sim.banner")));
 	if (VERSION_REF && S.task === "install") app.append(versionBanner());
@@ -802,7 +804,7 @@ function render() {
 	// a step this browser can't run (no WebUSB or Web Serial): the manual install kit in its place
 	const missing = S.radio && !S.sim && missingApi(S.radio, S.task, step, { usb: usbSupported(), serial: serialSupported(), stub: stubRoute() });
 	const view = (missing && (() => kitView(missing))) || (step === "restore" && bundleBackend(S.bundle)?.views.restore) || (S.radio && backend().views[step])
-		|| { update: updateView, radio: radioView, build: buildView, bundle: bundleView, see: fixer.seeView, look: fixer.lookView, repair: fixer.repairView, restart: restartView }[step];
+		|| { update: updateView, radio: radioView, build: buildView, own: ownView, bundle: bundleView, see: fixer.seeView, look: fixer.lookView, repair: fixer.repairView, restart: restartView }[step];
 	if (!missing && transferStep()) app.append(h("p", { class: "notice bad" }, h("strong", {}, t("flash.stay_on_page"))));
 	app.append(view());
 	app.append(h("div", { class: "nav-bar" },
@@ -865,6 +867,8 @@ function startView() {
 			h("div", { class: "choice-grid" }, choice("update", "⟳"), choice("install", "⤓"), choice("backup", "⎘"), inApp ? null : choice("restore", "↺"), choice("restart", "⏻"),
 				choice("help", "?"), h("a", { class: "choice", href: `${HOME}codeplug/index.html#startup-image` },
 					h("strong", {}, t("flash.task.startup_image")), h("span", { class: "small muted" }, t("flash.task.startup_image.text"))),
+				inApp || S.sim ? null : h("button", { class: "choice", type: "button", id: "own-firmware", onclick: () => { S.task = "own"; S.step = 0; render(); } },
+					h("strong", {}, `☑ ${t("builder.card")}`), h("span", { class: "small muted" }, t("builder.card_text"))),
 				inCps ? h("a", { class: "choice", href: recoveryHref }, h("strong", {}, `⛨ ${recoveryWords().title}`), h("span", { class: "small muted" }, recoveryWords().text)) : null)),
 		inApp ? null : h("details", { class: "small" }, h("summary", {}, t("flash.start.privacy_title")), h("p", {}, t("flash.start.privacy"))),
 		h("p", { class: "small muted" }, S.sim ? h("a", { href: "#", onclick: (e) => { e.preventDefault(); location.hash = ""; location.reload(); } }, t("flash.sim.leave"))
@@ -1055,6 +1059,7 @@ function selectRadio(r) {
 	S.ownImageRequest = null;
 	S.variant = null;	// the hardware variant is read from the radio again
 	S.stockRead = null;
+	if (S.built?.manifest.board === S.board.id) S.firmware = S.built;	// one just built for it stays the one to write
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1082,6 +1087,23 @@ function otherNotice(redraw) {
 const otherProjects = () => h("p", { class: "small muted other-projects" }, S.task === "update" ? [t("flash.other.pick"), " ", h("a", { href: "#", onclick: (e) => { e.preventDefault(); S.task = "install"; S.step = 0; render(); } }, t("flash.other.pick_link")), ". "] : null,
 	t("flash.other.text"), " ", h("a", { href: inApp ? "../phone/projects.html" : `${HOME}compare/index.html` }, t("flash.other.link")));
 
+// A firmware with one's own choice of features: made there, then the usual installation with it in hand
+function ownView() {
+	const radio = S.data.radios.find((r) => r.id === "dm32");
+	S.forward(null);
+	return ownBuildView(S, { board: fb().boards[radio.flash.board], release: async () => {
+		S.radio = radio;
+		S.board = fb().boards[radio.flash.board];
+		return releasedFirmware();
+	}, onWrite: (firmware) => {
+		selectRadio(radio);
+		S.built = S.firmware = firmware;
+		S.task = "install";
+		S.step = 1;
+		render();
+	} });
+}
+
 function ownFirmwareFields(redraw) {
 	return [
 		filePicker(t("flash.build.own_image"), ".bin", (f) => { S.ownFile = f; return loadOwnImage(f, redraw); }),
@@ -1108,8 +1130,8 @@ function buildView() {
 			: busy ? h("p", { class: "muted", role: "status" }, spinner(), S.build.text)
 			: S.sim ? h("p", { class: "small muted" }, t("flash.sim.image")) : null;
 		wrap.replaceChildren(panel(t("flash.fw.title"),
-			otherFile() ? otherNotice(draw) : firmwareNotice(),
-			S.firmware?.origin === "own" ? h("div", { class: "other-back" }, button(t("flash.other.instead"), () => { S.firmware = null; S.ownManifest = S.ownFile = null; draw(); })) : rel ? h("dl", { class: "kv-list" },
+			otherFile() ? otherNotice(draw) : S.firmware?.origin === "built" ? null : firmwareNotice(),
+			S.firmware?.origin === "own" || S.firmware?.origin === "built" ? h("div", { class: "other-back" }, button(t("flash.other.instead"), () => { S.firmware = S.built = null; S.ownManifest = S.ownFile = null; draw(); })) : rel ? h("dl", { class: "kv-list" },
 				h("dt", {}, t("flash.fw.version")), h("dd", {}, (rel.name || rel.version)),
 				h("dt", {}, t("flash.fw.size")), h("dd", {}, t("flash.fw.kb", { n: Math.round(rel.size / 1024) })),
 				h("dt", {}, "SHA-256"), h("dd", {}, h("code", { class: "small" }, rel.sha256)))
@@ -1189,7 +1211,24 @@ function nest(items) {
 
 const selectionKey = (sel) => `${VERSION_REF || ""}:${sel.radio.id}:${JSON.stringify(S.buildOptions || {})}:${[...sel.on].sort().join(",")}`;
 
-// Download the selected preset and verify it against the release catalog and its manifest.
+// The release catalog's firmware, checked against the catalog and its manifest
+async function releasedFirmware() {
+	const rel = sm00zRelease();
+	if (!rel) throw new Error(t("flash.build.no_image"));
+	const get = async (url) => {
+		const r = await fetch(S.data.releaseRoot + url, { cache: "no-cache" });
+		if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+		return r;
+	};
+	const [manifest, image] = await Promise.all([get(rel.manifest).then((r) => r.json()),
+		get(rel.image).then((r) => r.arrayBuffer()).then((x) => new Uint8Array(x))]);
+	if (manifest.image?.sha256 !== rel.sha256 || manifest.variant !== rel.variant)
+		throw new Error(`${rel.manifest} is not the manifest releases.json lists`);
+	await verify(manifest, image, fb(), S.board.id);
+	return { manifest, image };
+}
+
+// Download the selected preset and verify it.
 async function requestBuild(redraw) {
 	const key = selectionKey(S.selection);
 	S.build = { selection: key, text: t("flash.fw.loading") };
@@ -1198,16 +1237,7 @@ async function requestBuild(redraw) {
 		Object.assign(S.data, await loadReleaseCatalog(true));
 		const rel = sm00zRelease();
 		if (!rel) throw new Error(t("flash.build.no_image"));
-		const get = async (url) => {
-			const r = await fetch(S.data.releaseRoot + url, { cache: "no-cache" });
-			if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-			return r;
-		};
-		const [m, img] = await Promise.all([get(rel.manifest).then((r) => r.json()),
-			get(rel.image).then((r) => r.arrayBuffer()).then((x) => new Uint8Array(x))]);
-		if (m.image?.sha256 !== rel.sha256 || m.variant !== rel.variant)
-			throw new Error(`${rel.manifest} is not the manifest releases.json lists`);
-		await verify(m, img, fb(), S.board.id);
+		const { manifest: m, image: img } = await releasedFirmware();
 		S.firmware = { manifest: m, image: img, source: rel.name || t("flash.fw.source", { version: m.version }), origin: "release", variant: m.variant };
 		S.build = null;
 	} catch (e) {
@@ -2365,7 +2395,7 @@ async function bringChannels(status, { finish }) {
 	const saved = S.backupDone ? S.backupParts?.find((x) => x.what === "spi-flash")?.data : null;
 	let m;
 	try {
-		m = await import("./migrate.js?v=d5614541fd");
+		m = await import("./migrate.js?v=066b7564ef");
 	} catch (e) {
 		diag.error("flash/channels load", e);
 	}

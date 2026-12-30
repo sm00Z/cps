@@ -39,7 +39,7 @@ await page.locator("#rs-85").fill("999"), await page.locator("#rs-85").blur();
 check("a wrong longitude is refused", (await page.locator("main").innerText()).includes("Between -180 and 180"));
 await page.locator("#rs-85").fill("-104.9903"), await page.locator("#rs-85").blur();
 await page.screenshot({ path: `${out}-location.png`, fullPage: true });
-for (const name of ["rDisplay", "rSound", "rListen", "rScan", "rPower"]) await tab(name).then(() => page.screenshot({ path: `${out}-${name}.png`, fullPage: true }), () => console.log("no page", name));
+for (const name of ["rDisplay", "rSound", "rListen", "rAlerts", "rScan", "rPower"]) await tab(name).then(() => page.screenshot({ path: `${out}-${name}.png`, fullPage: true }), () => console.log("no page", name));
 await page.locator("summary", { hasText: "Save" }).click();
 const [d] = await Promise.all([page.waitForEvent("download"), page.locator(".ed-menu-list > *").first().click()]);
 const m = await openFile(d.suggestedFilename(), new Uint8Array(readFileSync(await d.path())));

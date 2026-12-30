@@ -125,7 +125,7 @@ await run("ways", "codeplug/index.html#sim", async (t) => {
 	await page.getByText(/now holds this codeplug/).first().waitFor({ timeout: 25000 });
 	await t.tap("New");
 	const sure = page.locator("dialog[open]");
-	if (await sure.count()) await sure.getByRole("button").last().click();
+	if (await sure.count()) await sure.getByRole("button", { name: "Discard My Changes" }).click();
 	await t.sees("Your codeplug has no channels yet.");
 	// weather alone over a radio with nine channels: the write says what goes
 	await t.way("weather");
@@ -139,7 +139,7 @@ await run("ways", "codeplug/index.html#sim", async (t) => {
 	await t.way("keep");
 	await t.shot("keep", { fullPage: true });
 	await page.locator("#first-way-keep").getByRole("button", { name: "Read from Radio" }).click();
-	await page.locator("dialog[open]").getByRole("button").last().click();	// the undone channels count as a change
+	await page.locator("dialog[open]").getByRole("button", { name: "Discard My Changes" }).click();	// the undone channels count as a change
 	await page.getByText("In your codeplug: channels 9, zones 2.").waitFor({ timeout: 25000 });
 	assert.equal(await page.locator("#first-read").count(), 0, "it was read");
 	await page.locator("#first-way-keep").getByRole("button", { name: "Open the Backup" }).click();

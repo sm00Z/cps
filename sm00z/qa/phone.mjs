@@ -20,7 +20,8 @@ page.setDefaultTimeout(8000);
 const issues = [], frames = new Set(), saved = [], busy = [];
 page.on("pageerror", (e) => issues.push(e.message));
 page.on("console", (m) => { if (m.type() === "error") issues.push(`${m.text()} ${m.location().url}`); });
-page.on("requestfailed", (r) => issues.push(`failed ${r.url()}`));
+// (a request the browser drops because the check went on to another page is no fault)
+page.on("requestfailed", (r) => { if (r.failure()?.errorText !== "net::ERR_ABORTED") issues.push(`failed ${r.url()}`); });
 page.on("request", (r) => { if (!r.url().startsWith("http://127.0.0.1:47325/")) issues.push(`outside: ${r.url()}`); });
 await page.exposeFunction("qaFrame", (hex) => { frames.add(hex); });
 await page.exposeFunction("qaSaved", (name, b64) => { saved.push({ name, bytes: Buffer.from(b64, "base64") }); });

@@ -7,8 +7,8 @@
 //   N2UGS: no zone names a list. A zone scan uses the first list (by number) that holds the channel the radio is on;
 //   a channel in no list scans its zone.
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { LISTS_MAX, CHANNELS_MAX, newScanList } from "../codeplug/scanlists.js?v=0017646335";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { LISTS_MAX, CHANNELS_MAX, newScanList } from "../codeplug/scanlists.js?v=d7fbc3d13d";
 
 const sel = { list: 0 };
 const priKey = (k) => "editor.w2s.pri_" + k;
@@ -23,6 +23,9 @@ function table(h, heads, rows, at, onPick) {
 			return tr;
 		})));
 }
+
+// sm00Z: the list the search found is the one shown
+export const showScanList = (n) => { sel.list = n; };
 
 export function scanTab(ctx) {
 	const { model: m, t, h, button, change } = ctx;

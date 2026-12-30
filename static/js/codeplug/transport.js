@@ -10,17 +10,18 @@
 // 0x700000 on the DM-32UV) on the wire. Writes send only changed bytes inside the codeplug's regions, never whole
 // sectors: a sector the codeplug shares with the radio's own settings (0x6000) keeps them.
 
+import { fullFeatures } from "./radiofeatures.js?v=781ddbee54";	// sm00Z
 import { CodeplugImage, EDITOR_REGIONS, IDDB_HEADER, CODEPLUG_SPAN } from "./image.js?v=366cf1638f";
 import { readHeader, extent, AREA1, AREA1_SIZE, AREA2 } from "./iddb.js?v=05d11c802c";
-import { GENERAL, BOOT_TEXT } from "./records.js?v=01092c7532";
-import { Link, probe, whyNoAnswer } from "../flasher/link.js?v=85edcb0011";
+import { GENERAL, BOOT_TEXT } from "./records.js?v=bd56aeb626";
+import { Link, probe, whyNoAnswer } from "../flasher/link.js?v=20c2d8d6ad";
 import { crc32, sleep } from "../flasher/bytes.js?v=b13dcbcbc9";
 import { encodeBlock } from "../flasher/lz4.js?v=047bf2e6c1";
-import { FastLink, FastError, BLOCK, REASON, STORE_AT } from "./fastlink.js?v=32dd815bee";
-import { imageToStore, overLimits, storeToImage } from "./cpstore.js?v=728a86a1d9";
+import { FastLink, FastError, BLOCK, REASON, STORE_AT } from "./fastlink.js?v=436ec02dd0";
+import { imageToStore, overLimits, storeToImage } from "./cpstore.js?v=21f4f93315";
 import { note } from "../diag.js?v=6bc65dfa33";
 
-import { FIRE_AREA } from "./firetones.js?v=11eb6fc6cd";
+import { FIRE_AREA } from "./firetones.js?v=b7bf0bf196";
 import { MAX_BYTES as MAP_MAX, MAGIC as MAP_MAGIC } from "./aprsmap.js?v=3640c52cf9";
 
 export class TransportError extends Error {
@@ -30,6 +31,19 @@ export class TransportError extends Error {
 		this.code = code;
 		this.params = params;
 	}
+}
+
+// The error for a refused codeplug write (cps-fast.md 6): a busy radio, another firmware's settings area, a block the
+// radio doesn't serve at that address and a flash failure each have their own. addr: the block it happened at, null for
+// a refusal at BEGIN or COMMIT, where no block is open. DL_ST_BUSY is status 3 (debuglink.md 2)
+const DL_BUSY = 3;
+export function writeError(e, addr) {
+	const p = { addr: addr ?? undefined, step: e?.message ? `${e.what} (${e.message})` : e?.what || "" };
+	if (e?.reason === REASON.STORAGE) return new TransportError("storage_foreign", p);
+	if (e?.reason === REASON.RANGE && addr != null) return new TransportError("write_range", p);
+	if (e?.reason === REASON.FLASH) return new TransportError("write_flash", p);
+	if (e?.status === DL_BUSY && !e.reason) return new TransportError("write_busy", p);
+	return new TransportError(addr == null ? "write_refused_start" : "write_refused", p);
 }
 
 // The radio's settings block starts inside the first region (open-firmware-cps.md 7.1): never written
@@ -153,18 +167,28 @@ export class CpsSerial {
 			throw new TransportError(why.kind === "openfw" ? "openfw" : why.kind === "other" ? "not_rfoundry"
 				: this.cable ? "no_answer_cable" : "no_answer", why);
 		}
-		if (p.version?.programming_locked === "1" && p.version?.cps_read_pin !== "1") throw new TransportError("programming_locked");
+		if (p.version?.programming_locked === "1") {
+			// sm00Z: the codeplug password (the firmware's docs/spec/codeplug-lock.md), known since this connection asked for it:
+			// the radio forgets it after a minute without a request
+			if (this.password && p.version.cp_lock) {
+				await this.unlock(this.password);
+				return this.identify(radios);
+			}
+			if (p.version.cps_read_pin !== "1") throw new TransportError("programming_locked");
+		}
+		this.lock = p.version?.programming_locked === "1" ? Number(p.version.cp_lock || 0) : 0;	// 1 reading, 2 writing, 3 both
 		const radio = radios.find((r) => r.codeplug?.names?.some((n) => n.toLowerCase() === String(p.board || "").toLowerCase()));
 		if (!radio) throw new TransportError("unknown_radio", { board: p.board || "?" });
 		this.radio = radio;
 		this.base = radio.codeplug.base;
+		p.features = fullFeatures(p.features, p.version?.lacks);	// sm00Z: with what its owner left out
 		this.probe = p;
 		const features = String(p.features || "").split(",");
 		this.compact = features.includes("IDDB_COMPACT");
 		this.fireTones = features.includes("FIRE_TONES");	// N2UGS: the boot image's area holds the fire tones
 		this.aprsMap = features.includes("APRS_MAP");	// N2UGS: the firmware reads a map from the image's last 2 MiB
 		this.fast = null;
-		if (p.version?.programming_locked === "1") {
+		if (p.version?.programming_locked === "1" && !this.lock) {	// firmware before the codeplug password: a read PIN
 			this.flash = null;
 			this.fl = null;
 			return { radio, probe: p };
@@ -173,6 +197,12 @@ export class CpsSerial {
 			const fl = new FastLink(this.link);
 			const info = await fl.info().catch(() => null);
 			if (info?.writable !== undefined && info.block === BLOCK) {
+				fl.relock = async () => {	// refused: the password again, when this connection has it
+					if (!this.password || !this.lockable) return false;
+					await this.unlock(this.password);
+					return true;
+				};
+				this.lockable = !!p.version?.cp_lock;
 				this.fl = fl;
 				this.fast = info;
 			}
@@ -181,6 +211,20 @@ export class CpsSerial {
 		note("transport", { fast: !!this.fast, compact: this.compact, staging: this.fast?.stageMax || 0, flash: this.flash });
 		if ((await this.storage())?.region === "nomap") throw new TransportError("no_storage", { flash: this.flash });
 		return { radio, probe: p };
+	}
+
+	// sm00Z: the codeplug password sent to the radio, six digits: everything after it is allowed until a minute without a
+	// request. Kept while the connection is open; wrong, it is forgotten
+	async unlock(digits) {
+		const kept = Uint8Array.from(digits), fl = new FastLink(this.link);
+		this.password = null;
+		try {
+			await fl.op("password", [10, ...kept, 0]);
+		} catch (e) {
+			if (e instanceof FastError && e.status !== "no answer") throw new TransportError("password_refused");
+			throw e;
+		}
+		this.password = kept;
 	}
 
 	// Only INFO, SUMS and READ can carry the read PIN. Other programming operations
@@ -211,7 +255,7 @@ export class CpsSerial {
 	// A programming cable stays open while the radio on it is swapped, so a write can't trust what an earlier read saw
 	async who(radios) {
 		await this.identify(radios);
-		if (this.probe.version?.programming_locked === "1") return null;
+		if (this.probe.version?.programming_locked === "1" && !this.lock) return null;
 		try {
 			return (await this.link.chip())?.uid ?? null;
 		} catch {
@@ -652,10 +696,12 @@ export class CpsSerial {
 	}
 
 	async fastSession(staged, blocks, { signal, step, refused }) {
-		await this.fl.begin(staged);
+		let at = null;	// the block being written: the address a refusal is reported at
 		try {
+			await this.fl.begin(staged);	// its refusal is reported like a block's
 			for (const [a, b] of blocks) {
 				if (signal?.aborted) throw new TransportError("stopped");
+				at = a;
 				try {
 					await this.fl.write(a, b);
 				} catch (e) {
@@ -666,13 +712,13 @@ export class CpsSerial {
 				}
 				step();
 			}
+			at = null;	// COMMIT opens no block
 			await this.fl.commit();
 		} catch (e) {
 			await this.fl.abort();
 			if (e instanceof FastError) {
-				if (e.status === "no answer") throw new TransportError("write_no_answer", { addr: 0, step: e.what });
-				if (e.reason === REASON.STORAGE) throw new TransportError("storage_foreign", { addr: 0 });
-				throw new TransportError("write_refused", { addr: 0, step: `${e.what} (${e.message})` });
+				if (e.status === "no answer") throw new TransportError("write_no_answer", { addr: at ?? blocks[0]?.[0] ?? 0, step: e.what });
+				throw writeError(e, at);
 			}
 			throw e;
 		}
@@ -682,8 +728,8 @@ export class CpsSerial {
 		for (;;) {
 			const st = await this.fl.status();
 			if (st.state === 4) return;
-			if (st.state === 5) throw new TransportError("write_refused", { addr: 0, step: `commit (reason ${st.reason})` });
-			if (Date.now() > until) throw new TransportError("write_no_answer", { addr: 0, step: "commit" });
+			if (st.state === 5) throw writeError(new FastError("commit", "failed", st.reason), null);
+			if (Date.now() > until) throw new TransportError("write_no_answer", { addr: blocks[0]?.[0] ?? 0, step: "commit" });
 			await sleep(50);
 		}
 	}
@@ -711,6 +757,8 @@ export class CpsSerial {
 
 	async close() {
 		this.endProtectedRead();
+		this.password?.fill(0);
+		this.password = null;
 		try {
 			await this.stream.close?.();
 		} catch {

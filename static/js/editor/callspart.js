@@ -2,12 +2,13 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The Recordings page: the calls the radio recorded, played here, saved as WAV files, locked and deleted; the radio's call
 // log; and how the radio's storage is shared out. Nothing here is part of the codeplug
-import { Calls, CallsError, DMR, fileName, length, namer, wav, when } from "../codeplug/calls.js?v=cb9444e742";
+import { Calls, CallsError, DMR, fileName, kind, length, namer, wav, when } from "../codeplug/calls.js?v=e342b20626";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
-import { stringify } from "../codeplug/csv.js?v=c3920034e9";
+import { traceText } from "../codeplug/tracelog.js?v=2cde8afc17";
+import { stringify } from "../codeplug/csv.js?v=fc31b44370";
 
 import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { phoneCalls } from "./phonecalls.js?v=4acee1cd67";
+import { phoneCalls } from "./phonecalls.js?v=4987972af2";
 
 const PAGE = 200;
 // What was listed, kept while the editor is open: a list of one radio at one moment
@@ -16,12 +17,12 @@ const S = { info: null, calls: null, more: false, picked: new Set(), log: null, 
 const mb = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 // a radio's refusal, in the page's language
 const errorText = (e, t) => (e.key ? t(`editor.calls.err.${e.key}`) : e.message);
-const kind = (c) => (c.codec === DMR ? "DMR" : "P25");
 
 export function callsTab(api) {
 	const { h, t, button, say, download, confirmDialog } = api;
-	const names = namer(api.model.contacts);
+	const names = namer(api.model.contacts, api.model.channels);
 	const redraw = () => api.refresh();
+	const toTop = () => document.querySelector(".calls-table")?.scrollTo(0, 0);	// another list: from its start (a redraw keeps the place)
 	const run = (title, fn) => api.withCalls(title, async (calls, bar, signal) => {
 		try {
 			return await fn(calls, bar, signal);
@@ -42,7 +43,10 @@ export function callsTab(api) {
 		S.info = info;
 		S.calls = after ? [...S.calls, ...r.calls] : r.calls;
 		S.more = r.more;
-		if (!after) S.picked.clear();
+		if (!after) {
+			S.picked.clear();
+			toTop();
+		}
 		redraw();
 	});
 
@@ -119,14 +123,29 @@ export function callsTab(api) {
 		S.log = [];
 		redraw();
 	}));
-	if (inApp) return phoneCalls(api, S, { names, chosen, load, getLog, soundOf, run, save, lock, remove, logCsv, clearLog: clear, storage });
+	// The debugging log, where the radio's firmware has it: straight into a file, and cleared
+	const trace = !api.hasTrace ? null : {
+		save: () => run(t("editor.trace.reading"), async (calls, bar, signal) => {
+			const entries = await calls.trace({ progress: got(bar), signal });
+			if (signal.aborted) return;
+			if (!entries.length) return say(t("editor.trace.empty"), "warn");
+			const now = new Date(), two = (n) => String(n).padStart(2, "0"), radio = api.firmware();
+			const name = `Debugging log ${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())} ${two(now.getHours())}.${two(now.getMinutes())}.txt`;
+			download(name, new TextEncoder().encode(traceText(entries, { about: [`sm00Z debugging log${radio ? `, firmware ${radio}` : ""}`] })));
+		}),
+		clear: () => confirmDialog(t("editor.trace.clear_ask"), t("editor.calls.clear"), () => run(t("editor.trace.clearing"), async (calls) => {
+			await calls.clearTrace();
+			say(t("editor.trace.cleared"));
+		})),
+	};
+	if (inApp) return phoneCalls(api, S, { names, chosen, load, getLog, soundOf, run, save, lock, remove, logCsv, clearLog: clear, trace, storage });
 
 	// --- The recordings ---
 	const shown = (S.calls ?? []).filter((c) => !S.filter || `${names.to(c)} ${names.from(c)} ${c.dst} ${c.src} ${when(c)} ${kind(c)}`.toLowerCase().includes(S.filter.toLowerCase()));
 	const picks = chosen();
 	const tick = (on, change, label) => h("input", { type: "checkbox", checked: on, "aria-label": label, onchange: (e) => { change(e.target.checked); redraw(); } });
 	const find = h("input", { type: "search", value: S.filter, placeholder: t("editor.calls.find"), "aria-label": t("editor.calls.find_label"),
-		onchange: (e) => { S.filter = e.target.value.trim(); redraw(); } });
+		onchange: (e) => { S.filter = e.target.value.trim(); toTop(); redraw(); } });
 	const row = (c) => h("tr", { class: S.playing?.id === c.id ? "is-playing" : "" },
 		h("td", {}, tick(S.picked.has(c.id), (on) => (on ? S.picked.add(c.id) : S.picked.delete(c.id)), t("editor.calls.choose_one", { name: names.to(c) }))),
 		h("td", { class: "num" }, when(c) || t("editor.calls.no_time")), h("td", {}, c.emergency ? h("strong", {}, t("editor.calls.emergency") + " ") : null, names.to(c), c.locked ? h("span", { class: "calls-locked" }, t("editor.calls.locked")) : null), h("td", {}, names.from(c)),
@@ -165,6 +184,8 @@ export function callsTab(api) {
 		h("tbody", {}, ...S.log.slice(0, 500).map((c) => h("tr", {}, h("td", { class: "num" }, when(c)), h("td", {}, c.emergency ? t("editor.calls.emergency") + " " : "", names.to(c)), h("td", {}, names.from(c)),
 			h("td", { class: "num" }, length(c)), h("td", {}, kind(c)), h("td", {}, c.rfss != null && c.site != null ? `${c.rfss}-${c.site}` : "")))))) : h("p", {}, t("editor.calls.log_empty")));
 	if (S.log?.length > 500) out.push(h("p", { class: "small muted" }, t("editor.calls.log_newest", { n: S.log.length })));
+	if (trace) out.push(h("h3", {}, t("editor.trace.title")), h("p", { class: "small muted" }, t("editor.trace.help")),
+		h("div", { class: "w2-btns" }, button(t("editor.trace.save"), trace.save, { quiet: true }), button(t("editor.trace.clear"), trace.clear, { quiet: true })));
 	return h("div", { class: "ed-scanner calls" }, ...out);
 }
 

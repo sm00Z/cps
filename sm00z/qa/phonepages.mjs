@@ -230,6 +230,14 @@ async function calls() {
 	assert.equal(await back(), true); assert.equal(await rows(), 57); assert.equal(await back(), false, "Back leaves for the start page");
 	await page.locator(".app-nav a[data-place=codeplug]").click(); await shot("calls-to-codeplug");
 	await page.locator(".app-nav a[data-place=calls]").click(); assert.equal(await rows(), 57, "still listed");
+	await button("More").click(); assert.equal(await top().getByText("debugging log").count(), 0, "no debugging log with a radio that keeps none"); await back();
+	// a radio whose firmware keeps a debugging log
+	await open("#sim-calls&features=FM,DMR,P25,P25_TRUNK,CALL_RECORD,TRACE_LOG");
+	await button("Get the list from the radio").click(); await page.locator(".phone-calls .row").first().waitFor();
+	await button("More").click(); await shot("calls-menu-log"); await top().getByText("Save the debugging log").click(); await page.waitForTimeout(800);
+	assert.match(saved.at(-1).name, /^Debugging log .*\.txt$/); assert.match(saved.at(-1).bytes.toString(), /call group 1001 from 1000 on 1-7/);
+	await button("More").click(); await top().getByText("Clear the debugging log").click(); await top().getByRole("button", { name: "Clear", exact: true }).click(); await page.waitForTimeout(500);
+	await button("More").click(); await top().getByText("Save the debugging log").click(); await page.getByText(/The debugging log is empty\. Turn it on first/).waitFor(); await shot("calls-log-empty");
 }
 // Callers' names (DMR, MDC-1200) aren't written from the phone: their pages aren't offered, and a file keeps what it has
 async function names() {

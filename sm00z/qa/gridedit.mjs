@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 The sm00Z Authors
+// The codeplug's tables: one click edits, the lists open, a locked cell says why, the right-click menu, copy and paste.
+//   node sm00z/qa/gridedit.mjs example.bin [folder for pictures]
+import { chromium } from "playwright";
+const [file, out] = process.argv.slice(2);
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ["--no-sandbox"] });
+const context = await browser.newContext({ viewport: { width: 1568, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+const page = await context.newPage();
+const bad = [];
+const check = (what, ok) => { if (!ok) bad.push(what); console.log(`${ok ? "ok  " : "FAIL"} ${what}`); };
+page.on("pageerror", (e) => bad.push(e.message));
+await page.goto("http://127.0.0.1:47325/codeplug/#sim", { waitUntil: "networkidle" });
+await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
+await page.locator("input[type=file]").first().setInputFiles(file); await page.waitForTimeout(1500);
+const cell = (i, k) => page.locator(`table.grid tr[data-i="${i}"] td[data-key="${k}"]`);
+const press = async (l, button = "left") => { await l.scrollIntoViewIfNeeded(); const x = await l.boundingBox(); await page.mouse.move(x.x + x.width / 2, x.y + x.height / 2); await page.mouse.down({ button }); await page.waitForTimeout(90); await page.mouse.up({ button }); await page.waitForTimeout(250); };
+const editing = () => page.evaluate(() => { const td = document.querySelector("td.editing"); return td ? `${td.parentNode.dataset.i}/${td.dataset.key}/${document.activeElement.parentNode === td}` : null; });
+const hint = () => page.locator(".grid-hint").innerText();
+const menu = (name) => page.locator(".grid-menu button", { hasText: name }).first();
+const shot = async (n) => { if (out) await page.screenshot({ path: `${out}/${n}.png` }); };
+const rows = () => page.locator('[data-tab="channels"] .ed-count').innerText().then(Number);
+
+check("the line above the table says how", /Click a cell/.test(await hint()));
+await press(cell(0, "name"));
+check("one click opens a cell for typing", await editing() === "0/name/true"); await shot("edit");
+await page.keyboard.type("One"); await press(cell(2, "name"));
+check("a click on the next cell saves the first and opens that one", await cell(0, "name").innerText() === "One" && await editing() === "2/name/true");
+const third = await page.locator("td.editing input").inputValue();
+await page.keyboard.type("Not this"); await page.keyboard.press("Escape");
+check("Esc keeps the old value", await cell(2, "name").innerText() === third && await editing() === null);
+await page.keyboard.press("ArrowUp"); await page.keyboard.type("Two");
+check("arrows move, typing starts an edit", await editing() === "1/name/true");
+await page.keyboard.press("Enter");
+check("Enter saves and goes down", await cell(1, "name").innerText() === "Two" && await page.evaluate(() => document.activeElement.parentNode.dataset.i) === "2");
+const state = () => page.locator(".ed-state").getAttribute("class");
+await press(cell(3, "name")); await press(cell(4, "name")); await page.keyboard.press("Escape");
+const undo = page.locator(".ed-toolbar button", { hasText: "Undo" });
+await undo.click(); check("a cell only looked at is no change (one Undo takes back Two)", await cell(1, "name").innerText() !== "Two");
+await press(cell(1, "name")); await page.keyboard.type("Clicked"); const had = await rows(); await press(page.locator(".ed-actions button", { hasText: /^Add/ }));
+check("a button pressed while typing works at the first press", await cell(1, "name").innerText() === "Clicked" && await rows() === had + 1);
+await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close())); await page.waitForTimeout(300);
+
+await press(cell(0, "mode"));
+check("a list opens with one click", await page.evaluate(() => document.querySelector("td.editing select")?.matches(":open") ?? false)); await shot("list");
+await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+const tick = page.locator("table.grid tr[data-i='0'] td.c-bool.c-edit").first(), before = await tick.innerText();
+await press(tick); check("a tick changes with one click", await tick.innerText() !== before);
+const na = page.locator("table.grid tr[data-i='2'] td.c-na").first(); await press(na);
+check("a locked cell says why", /isn't used here/.test(await hint()) && await editing() === null); await shot("locked");
+await press(cell(0, "rxHz"));
+check("and where a trunked channel's frequency comes from", /comes from its system/.test(await hint()));
+await press(cell(2, "rxHz")); await page.keyboard.press("Control+A"); await page.keyboard.type("nonsense"); await press(cell(4, "name")); await shot("wrong");
+check("a value that doesn't fit stays open, and says so", await editing() === "2/rxHz/true" && await page.locator(".grid-hint.ed-err").count() === 1);
+await page.keyboard.press("Escape");
+
+await press(cell(0, "name"), "right");
+check("right-click: the cell's and the row's menu", (await page.locator(".grid-menu button").allInnerTexts()).join("|") === "Edit|Copy|Paste|Edit Row|Duplicate|Delete"); await shot("menu");
+await menu("Copy").click(); await page.waitForTimeout(200);
+check("Copy", await page.evaluate(() => navigator.clipboard.readText()) === "One");
+await press(cell(3, "name"), "right"); await menu("Paste").click(); await page.waitForTimeout(300);
+check("Paste", await cell(3, "name").innerText() === "One");
+await press(cell(4, "name"), "right"); await menu(/^Edit$/).click(); await page.waitForTimeout(200);
+check("Edit", await editing() === "4/name/true"); await page.keyboard.press("Escape");
+await page.keyboard.press("Control+C"); await page.keyboard.press("ArrowDown"); const five = await cell(4, "name").innerText();
+await page.keyboard.press("Control+V"); await page.waitForTimeout(300);
+check("Ctrl+C and Ctrl+V on a cell", await cell(5, "name").innerText() === five);
+await page.evaluate(() => navigator.clipboard.writeText("a\tb")); await page.keyboard.press("Control+V"); await page.waitForTimeout(200);
+check("more than one value isn't pasted, and it says so", await cell(5, "name").innerText() === five && /one value/.test(await hint()));
+const all = await rows();
+await press(cell(1, "name"), "right"); await menu("Duplicate").click(); await page.waitForTimeout(300);
+check("Duplicate", await rows() === all + 1);
+await press(cell(1, "name"), "right"); await menu("Delete").click(); await page.waitForTimeout(300);
+check("Delete", await rows() === all);
+await press(cell(1, "name"), "right"); await page.keyboard.press("Escape");
+check("Esc closes the menu, back on the cell", await page.locator(".grid-menu").count() === 0 && await page.evaluate(() => document.activeElement.dataset.key) === "name");
+await press(cell(1, "name"), "right"); await menu("Edit Row").click(); await page.waitForTimeout(300);
+check("Edit Row", await page.locator("dialog[open]").count() === 1);
+await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close())); await page.waitForTimeout(300);
+await page.click('[data-tab="zones"]'); await page.waitForTimeout(300); await press(cell(0, "list"));
+check("a zone's channels open the zone", await page.locator("dialog[open]").count() === 1);
+console.log(bad.length ? `${bad.length} failed: ${bad.join("; ")}` : "all passed");
+await browser.close();
+process.exit(bad.length ? 1 : 0);

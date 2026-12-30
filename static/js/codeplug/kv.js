@@ -321,7 +321,24 @@ const sameBytes = (a, b) => a === b || (a != null && b != null && a.length === b
 // - The edit changed it and the radio has a valid area: the radio's area with only the keys the edit changed, set or
 //   removed. A key the radio's menu or debug link changed since the file was read keeps the radio's value.
 // - The radio has no valid area, or no base is given (a file sent as it is): the file's.
+//   What the radio alone writes (RADIO_KEYS, the FM radio's presets) stays, unless the file has its own.
 // Throws RangeError when the radio's keys and the edit's don't fit together
+const RADIO_KEYS = [0x804c, 0x804d];
+// sm00Z: the pager tones learned (learnedtones.js), which the radio adds to while the codeplug is edited: record by record.
+// The edit's list, with the radio's own newer name or count where the edit left a record alone, without the ones forgotten
+// on the radio, and with the ones it learned since
+const LEARNED_KEY = 0x810B, LEARNED_BYTES = 24, LEARNED_MAX = 16;
+function mergeLearned(was, now, radio) {
+	const split = (v) => new Map(Array.from({ length: Math.floor((v?.length ?? 0) / LEARNED_BYTES) }, (_, i) => v.slice(i * LEARNED_BYTES, (i + 1) * LEARNED_BYTES))
+		.map((r) => [[...r.subarray(0, 4), r[8], r[9]].join(), r]));
+	const w = split(was), n = split(now), r = split(radio), out = [];
+	for (const [id, rec] of n) {
+		if (!w.has(id) || !sameBytes(w.get(id), rec)) out.push(rec);
+		else if (r.has(id)) out.push(r.get(id));
+	}
+	for (const [id, rec] of r) if (!w.has(id) && !n.has(id)) out.push(rec);
+	return Uint8Array.from(out.slice(0, LEARNED_MAX).flatMap((x) => [...x]));
+}
 export function areaForWrite(file, radio, base = null, { forceKeys = [] } = {}) {
 	const sector = (b) => b.subarray(KV_ADDR, KV_ADDR + KV_SIZE);
 	const f = decodeArea(file), r = decodeArea(radio), wide = [file, radio, base].some((b) => b && isWide(b));
@@ -336,11 +353,23 @@ export function areaForWrite(file, radio, base = null, { forceKeys = [] } = {}) 
 		else sector(file).set(sector(radio));
 		return;
 	}
+	if (!base && r.state === "valid") {
+		const kept = dedupe(r.entries).filter((e) => RADIO_KEYS.includes(e.key) && getValue(f.entries, e.key) == null);
+		if (kept.length) {
+			const all = [...dedupe(f.entries), ...kept];
+			if (wide) putArea(file, all);
+			else sector(file).set(encodeArea(all, sector(file)));
+		}
+	}
 	if (!base || r.state !== "valid") return;
 	const was = map(decodeArea(base).entries), now = map(f.entries), out = map(r.entries);
 	for (const key of new Set([...was.keys(), ...now.keys()])) {
 		if (!forced.has(key) && sameBytes(was.get(key) ?? null, now.get(key) ?? null)) continue;
-		if (now.has(key)) out.set(key, now.get(key));
+		if (key === LEARNED_KEY) {
+			const v = mergeLearned(was.get(key), now.get(key), out.get(key));
+			if (v.length) out.set(key, v);
+			else out.delete(key);
+		} else if (now.has(key)) out.set(key, now.get(key));
 		else out.delete(key);
 	}
 	const entries = [...out].map(([key, value]) => ({ key, value }));

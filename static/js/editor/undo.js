@@ -6,7 +6,7 @@
 // under the model (base, which holds the DMR ID database) is kept by reference: a change to it puts a new image in
 // place, never edits the old one.
 
-const TABLES = ["channels", "zones", "contacts", "rxLists", "dtmfContacts", "aprs", "systems", "fireTones", "mdcUnits", "idRanges"];
+const TABLES = ["channels", "zones", "contacts", "rxLists", "dtmfContacts", "aprs", "systems", "fireTones", "learnedTones", "mdcUnits", "idRanges"];
 const LIMIT = 100;
 
 function snapshot(m) {
@@ -72,6 +72,12 @@ export class History {
 	// Drop the last record() when the change it guarded didn't happen
 	cancel() {
 		this.past.pop();
+	}
+
+	// sm00Z: the same when a part of it did happen: m is as it was at that record()
+	rollback(m) {
+		const e = this.past.pop();
+		if (e) restore(m, e.s);
 	}
 
 	get canUndo() {

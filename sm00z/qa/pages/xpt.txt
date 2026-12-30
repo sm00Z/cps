@@ -1,0 +1,22 @@
+Database
+Trunked Systems
+Mesa Taxi
+System Name:	Mesa Taxi
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Hytera XPT
+System Voice:	DMR
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Site 001 · 1
+2 freqs
+01461.487502464.5875
+Talkgroups
+Taxi
+DEC	Mode	Alpha Tag	Description	Tag
+101	T	Pine Taxi 1	Dispatch	Business
+102	T	Pine Taxi 2	Drivers	Business
+Works
+DEC	Mode	Alpha Tag	Description	Tag
+240	T	Mesa Works	Yard	Business
+241	TE	Mesa Priv	Private	Business

@@ -7,7 +7,7 @@
 
 import * as diag from "./diag.js?v=6bc65dfa33";
 import { h, t, ROOT, button, download, stopBars } from "./flasher/dom.js?v=6342bea025";
-import { inApp } from "./flasher/phoneapp.js";
+import { inApp } from "./flasher/phoneapp.js?v=c8dfc01679";
 
 let namesFn = () => [];
 let site = {};

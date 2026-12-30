@@ -1,0 +1,21 @@
+Database
+Trunked Systems
+Mesa Power
+System Name:	Mesa Power
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Motorola Connect Plus (TRBO)
+System Voice:	DMR
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Site 001 · 1
+2 freqs · 1 control
+01
+451.1125
+Ctrl
+02
+452.2125
+Talkgroups
+Power
+DEC	Mode	Alpha Tag	Description	Tag
+5	T	Power 5	Power	Utilities

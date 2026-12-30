@@ -3,7 +3,7 @@
 // The talk groups recorded when the radio's Record calls is Manual (the firmware's docs/spec/call-recording.md 5). In the settings area:
 //   0x8104 byte n-1: contact n's: bit 0 its calls are recorded; cut after the last that isn't 0, absent when none is
 // (in a codeplug store it is in the contact's record, cpstore.js). In the model: c.rec, true or absent
-import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=b27ad48704";
+import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
 
 export const KEY_CONTACT_REC = 0x8104;
 

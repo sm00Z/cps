@@ -5,20 +5,22 @@
 // stock TYT-family codeplug, docs/spec/codeplug-stock-tyt.md, or a stock DM-32UV one, dm32-stock-codeplug.md) is
 // converted, or reported as foreign.
 
+import { isChirp } from "../codeplug/chirp.js?v=b5da3e444b";
+import { isChirpImg } from "../codeplug/chirp_img.js?v=45bbb4f074";
 import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
 import { CodeplugImage, CODEPLUG_SPAN, IDDB_HEADER, isWide, TFTP_SIZE } from "../codeplug/image.js?v=366cf1638f";
 import { recordSize, extent, convert, readHeader } from "../codeplug/iddb.js?v=05d11c802c";
-import { openBundle, bundleFolder } from "../flasher/backup.js?v=6d26d58648";
+import { openBundle, bundleFolder } from "../flasher/backup.js?v=b01059bad8";
 import { unzip } from "../flasher/zip.js?v=1a8b14e683";
 import { equal, startsWith, toHex } from "../flasher/bytes.js?v=b13dcbcbc9";
-import { classify } from "../codeplug/detect.js?v=f5e41dcde6";
-import { importStock, STOCK, RDT_MD380 } from "../codeplug/stock_tyt.js?v=db65b128a6";
-import { DM32_STOCK, importStock as importDm32 } from "../codeplug/stock_baofeng.js?v=684e715ca5";
-import { empty, encode } from "../codeplug/model.js?v=3c89ba8560";
-import { KEY_BASE, KEY_MAX, withoutSecrets } from "../codeplug/channelmodes.js?v=24452bacc0";
-import { COPY_SECTORS, imageToStore, isStore, SECTOR, storeToImage } from "../codeplug/cpstore.js?v=728a86a1d9";
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { areaForWrite, decodeArea, putArea } from "../codeplug/kv.js?v=b27ad48704";
+import { classify } from "../codeplug/detect.js?v=cd76741552";
+import { importStock, STOCK, RDT_MD380 } from "../codeplug/stock_tyt.js?v=9974c7f8ab";
+import { DM32_STOCK, importStock as importDm32 } from "../codeplug/stock_baofeng.js?v=036995edb8";
+import { empty, encode } from "../codeplug/model.js?v=3f12303f08";
+import { KEY_BASE, KEY_MAX, withoutSecrets } from "../codeplug/channelmodes.js?v=4ded2715ff";
+import { COPY_SECTORS, imageToStore, isStore, SECTOR, storeToImage } from "../codeplug/cpstore.js?v=21f4f93315";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { areaForWrite, decodeArea, putArea } from "../codeplug/kv.js?v=c63016a2a8";
 
 // code: the editor.err.* text; params: what the file was, for the error report (never its contents)
 export class FileError extends Error {
@@ -62,6 +64,31 @@ function storeFile(bytes) {
 	return image;
 }
 
+// sm00Z: the codeplug in a full backup of a radio that runs sm00Z: the whole data chip, where the codeplug store has two copies
+// (the firmware's boards/dm32/board.c store_a, store_b) and the valid one with the higher number counts; a radio whose codeplug
+// was never moved there has it in the open-firmware layout. null: neither
+const CHIP_STORES = [0x280000, 0x480000], CHIP_IMAGE = 0x700000;
+function chipCodeplug(chip) {
+	const seq = (b) => new DataView(b.buffer, b.byteOffset).getUint32(8, true), old = chip.subarray(CHIP_IMAGE);
+	const copies = CHIP_STORES.map((a) => chip.subarray(a, a + STORE_ROOM)).filter(isStore).sort((a, b) => seq(b) - seq(a));
+	let why = null;
+	for (const c of copies) {
+		try {
+			const image = storeToImage(c), from = IDDB_HEADER[0], top = Math.min(old.length, idDbTop(old));
+			if (top > from) {	// the ID database stays in the open-firmware layout's place
+				image.ensure(top);
+				image.bytes.set(old.subarray(from, top), from);
+			}
+			return image;
+		} catch (e) {
+			if (!e.what) throw e;
+			why ??= e;	// (the radio, too, uses the other copy then)
+		}
+	}
+	if (why) throw new FileError(why.what === "newer" ? "store_newer" : "store_damaged", { size: chip.length, why: why.message });
+	return old.length >= TFTP_SIZE && classify(old).layout === "openfw" ? imageFrom(old) : null;
+}
+
 // What a codeplug image or SPI flash dump holds, as openFile returns it:
 //   {kind: "image", image, board}: the open-firmware layout, or blank
 //   {kind: "converted", from, model, image, counts, notes, board}: a stock codeplug, converted. model is the editing
@@ -78,7 +105,7 @@ export function fromBytes(bytes, board = null, { offerStockAes = false } = {}) {
 	return { kind: "foreign", format: layout, board };
 }
 
-// {kind: "image" | "converted" | "foreign" | "yaml" | "csv" | "csv-set", ...} from a file the user picked (fromBytes
+// {kind: "image" | "converted" | "foreign" | "yaml" | "csv" | "chirp" | "chirp-img" | "csv-set", ...} from a file the user picked (fromBytes
 // for the first three)
 export async function openFile(name, bytes) {
 	if (startsWith(bytes, "PK\u0003\u0004")) {
@@ -98,6 +125,8 @@ export async function openFile(name, bytes) {
 			const f = fromBytes(data.data, meta?.radio?.board || null);
 			if (f.kind === "converted") return f;
 		}
+		const chip = !spi && parts.get("c7000-data")?.data, own = chip && chipCodeplug(chip);
+		if (own) return { kind: "image", image: own, board: meta?.radio?.board || null };
 		// a firmware or calibration backup, or one whose radio keeps its channels elsewhere: the report names its parts
 		if (!spi || spi.data.length < TFTP_SIZE) {
 			throw new FileError("backup_no_codeplug", { board: meta?.radio?.board || null, parts: [...parts.keys()].slice(0, 10), spi: spi?.data.length ?? 0 });
@@ -105,7 +134,11 @@ export async function openFile(name, bytes) {
 		return fromBytes(spi.data, meta?.radio?.board || null);
 	}
 	if (/\.ya?ml$/i.test(name)) return { kind: "yaml", text: new TextDecoder().decode(bytes) };
-	if (/\.(csv|txt)$/i.test(name)) return { kind: "csv", text: new TextDecoder().decode(bytes) };
+	if (/\.(csv|txt)$/i.test(name)) {
+		const text = new TextDecoder().decode(bytes);
+		return { kind: isChirp(text) ? "chirp" : "csv", text };
+	}
+	if (/\.img$/i.test(name) && isChirpImg(bytes)) return { kind: "chirp-img", bytes };
 	if (isStore(bytes)) {
 		try {
 			return { kind: "image", image: storeFile(bytes), board: null };

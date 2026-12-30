@@ -9,7 +9,7 @@
 // In the model: m.idRanges = [{ name, lo, hi }].
 
 import { ID_RANGE_AREA } from "./image.js?v=366cf1638f";
-import { crc32 } from "./firetones.js?v=11eb6fc6cd";
+import { crc32 } from "./firetones.js?v=b7bf0bf196";
 
 export { ID_RANGE_AREA };
 const AREA_BYTES = ID_RANGE_AREA[1] - ID_RANGE_AREA[0];

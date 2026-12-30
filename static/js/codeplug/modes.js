@@ -8,12 +8,13 @@
 // mode is offered for a new channel only when the radio reports it or the codeplug already holds it; with none, every
 // mode is offered (validation warns once a radio that lacks one connects).
 
-import { t3Kind, t3System } from "./mode_t3.js?v=9e0793c942";
+import { t3Kind, t3System } from "./mode_t3.js?v=b276d17d0d";
 import { p25Kind, p25TrunkKind, p25System } from "./mode_p25.js?v=5e84355141";
 import { nxdnKind, nxdnScramblerKind } from "./mode_nxdn.js?v=7492ae3cf5";
 import { amKind } from "./mode_am.js?v=ae5812568d";
 
 import { m17Kind } from "./mode_m17.js?v=26a460e50d";
+import { ysfKind } from "./mode_ysf.js?v=e6bdc6858d";
 import { dstarKind } from "./mode_dstar.js?v=be167b4ff5";
 
 // id, the C token, the short name the radio shows, the feature that runs it, its module
@@ -23,6 +24,7 @@ export const KINDS = [
 	{ id: 3, token: "P25_TRUNK", short: "P25T", feature: "P25_TRUNK", module: p25TrunkKind },
 	{ id: 4, token: "NXDN", short: "NXDN", feature: "NXDN", module: nxdnKind },
 	{ id: 5, token: "AM", short: "AM", feature: "AM_RX", module: amKind },
+	{ id: 6, token: "YSF", short: "YSF", feature: "YSF", module: ysfKind },
 	{ id: 7, token: "M17", short: "M17", feature: "M17", module: m17Kind },
 	{ id: 8, token: "NXDN_SCRAMBLER", short: "NXDN-S", feature: "NXDN_SCRAMBLER", module: nxdnScramblerKind },
 	{ id: 9, token: "DSTAR", short: "D-STAR", feature: "DSTAR", module: dstarKind },
@@ -30,7 +32,6 @@ export const KINDS = [
 
 // Numbers no longer used: a channel of one is kept byte for byte and named, never offered or received
 export const RETIRED_KINDS = [
-	{ id: 6, token: "YSF", short: "YSF" },
 ];
 
 export const SYSTEM_TYPES = [

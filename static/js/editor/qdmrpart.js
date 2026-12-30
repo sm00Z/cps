@@ -5,9 +5,9 @@
 // hold is listed afterwards.
 
 import { register } from "./extensions.js?v=f1b127df20";
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { importQdmr, exportQdmr, QdmrError } from "../codeplug/qdmr.js?v=e58176d59f";
-import { datedName } from "./files.js?v=b091d9b810";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { importQdmr, exportQdmr, QdmrError } from "../codeplug/qdmr.js?v=fa58a2067f";
+import { datedName } from "./files.js?v=df35224d1e";
 
 register({
 	saveItems(api) {

@@ -18,9 +18,9 @@
 import { RESTORE, makePlan } from "./plan.js?v=60b41549c4";
 import { overlapping as protectOverlap } from "./protect.js?v=25399c3a60";
 import { stockApplication } from "./stockfw.js?v=086401ccd7";
-import { CODEPLUG_SPAN } from "./backup.js?v=6d26d58648";
+import { CODEPLUG_SPAN } from "./backup.js?v=b01059bad8";
 import { TFTP_SIZE } from "../codeplug/image.js?v=366cf1638f";
-import { classify } from "../codeplug/detect.js?v=f5e41dcde6";
+import { classify } from "../codeplug/detect.js?v=cd76741552";
 
 export class RestoreError extends Error {}
 

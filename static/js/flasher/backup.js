@@ -19,8 +19,8 @@
 
 import { equal, hex, sha256 } from "./bytes.js?v=b13dcbcbc9";
 import { zip, unzip } from "./zip.js?v=1a8b14e683";
-import { debugLinkReader } from "./readers.js?v=1eeeff2313";
-import { parseRadioInfo, flashBytes } from "./link.js?v=85edcb0011";
+import { debugLinkReader } from "./readers.js?v=301f33e566";
+import { parseRadioInfo, flashBytes } from "./link.js?v=20c2d8d6ad";
 
 export const FORMAT = "rfoundry-backup/1";
 // Bundles made before the project was renamed: same layout, the old format id and firmware kind

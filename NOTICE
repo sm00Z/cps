@@ -38,6 +38,13 @@ Fonts: Figtree, Geist (Cyrillic) and Roboto (Greek). SIL Open Font License 1.1 (
 Electron and Chromium, in the Windows programs
   MIT, BSD and others: LICENSE.electron.txt and LICENSES.chromium.html beside the program.
 
+GCC 14.2.0, GNU Binutils 2.42 and newlib 4.4.0, in the Windows program (resources/builder)
+  The compiler behind Build your own firmware, built for C-SKY by the firmware's tools/build-csky-toolchain.sh, unchanged.
+  GCC and Binutils: GPL-3.0-or-later (GCC's own library with the GCC Runtime Library Exception 3.1); newlib: BSD and
+  other permissive licenses. https://gcc.gnu.org, https://www.gnu.org/software/binutils, https://sourceware.org/newlib
+  The compiler's source is in the release too (sm00Z-Compiler-Sources-3.7.0.tar).
+  The firmware's source, from which the builder works, is the sm00Z source of the same version. GPL-3.0-or-later.
+
 Map data: (c) OpenStreetMap contributors, Open Database License, https://www.openstreetmap.org/copyright
   The maps you build for the radio, and the map in the pictures.
 

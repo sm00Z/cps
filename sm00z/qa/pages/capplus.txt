@@ -1,0 +1,25 @@
+Database
+Trunked Systems
+Harbor Mall
+System Name:	Harbor Mall
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Motorola Capacity Plus Single Site (TRBO)
+System Voice:	DMR
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Key:12###.#### DMR LCN
+Site 1
+Site 001 · 1
+3 freqs
+01461.487502464.587503452.0125
+Talkgroups
+Security
+DEC	Mode	Alpha Tag	Description	Tag
+10	T	Harbor Sec 1	Security Operations	Security
+11	T	Harbor Ctrl	Control Room	Business
+12	TE	Harbor Priv	Private	Security
+Maintenance
+DEC	Mode	Alpha Tag	Description	Tag
+100	T	Maint 1	Maintenance	Business
+300	T	Maint Big	Out of range	Business

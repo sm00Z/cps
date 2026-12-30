@@ -13,23 +13,25 @@ import {
 	decodeZone, encodeZone, ZONE_DATA, ZONE_RECORD, zoneAddr, zoneUsed, setZoneUsed, contactAddr, CONTACT_SIZE, decodeContact,
 	encodeContact, decodeList, encodeList, storeList, DTMF_CONTACTS, decodeDtmf, encodeDtmf, validDtmf, APRS_BASE, APRS_SIZE,
 	decodeAprs, encodeAprs, decodeGeneral, encodeGeneral, VFO, LUCZ,
-} from "./records.js?v=01092c7532";
+} from "./records.js?v=bd56aeb626";
 import { parseTone, nameBytes } from "./fields.js?v=33f6aa5be1";
 import { readHeader, extent } from "./iddb.js?v=05d11c802c";
 import { decodeChannelMdc, mdcDmrId, validateChannelMdc } from "./mdctx.js?v=06f026cccc";
-import { decodeMdc, withMdcContacts, encodeMdcTable, encodeMdcIddb, validateMdc } from "./mdcunits.js?v=43683ebd7c";
-import { decodeFire, encodeFire, OLD_FIRE_KEYS, validateFire } from "./firetones.js?v=11eb6fc6cd";
-import { decodeIdRanges, encodeIdRanges, validateIdRanges } from "./idranges.js?v=ad5d518378";
-import { decodeArea, keyValid, KEYS, RECORD_KEYS, recordValid, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=b27ad48704";
-import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=4f463e3163";	// scanner fork
-import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, MODE_LIMITS, OLD_ENTRIES } from "./channelmodes.js?v=24452bacc0";
+import { decodeMdc, withMdcContacts, encodeMdcTable, encodeMdcIddb, validateMdc } from "./mdcunits.js?v=ea445fc777";
+import { decodeFire, encodeFire, OLD_FIRE_KEYS, validateFire } from "./firetones.js?v=b7bf0bf196";
+import { decodeLearned, encodeLearned } from "./learnedtones.js?v=f792031869";	// sm00Z
+import { decodeIdRanges, encodeIdRanges, validateIdRanges } from "./idranges.js?v=a17e2a06ea";
+import { decodeArea, keyValid, KEYS, RECORD_KEYS, recordValid, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
+import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=a23a4892f2";	// scanner fork
+import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, numberSystems, OLD_ENTRIES } from "./channelmodes.js?v=4ded2715ff";
 
-import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=6d30a8c8f0";
-import { decodeContactRecord, encodeContactRecord } from "./contactrecord.js?v=0153395551";	// sm00Z
-import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=de71bb82e9";
-import { decodeNxdnAlias, encodeNxdnAlias } from "./nxdnalias.js?v=e2ff9cda1c";
-import { decodeFolders, encodeFolders } from "./contactfolders.js?v=7461d90dec";
-import { decodeScans, encodeScans, scanEntries, tidyScanLists, LISTS_MAX as SCAN_LISTS_MAX, OLD_LISTS_MAX as OLD_SCAN_LISTS, CHANNELS_MAX as SCAN_CHANNELS_MAX } from "./scanlists.js?v=0017646335";
+import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=5ac2ab164e";
+import { decodeContactRecord, encodeContactRecord } from "./contactrecord.js?v=19cd051a63";	// sm00Z
+import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=23154bb5a9";
+import { decodeNxdnAlias, encodeNxdnAlias } from "./nxdnalias.js?v=979ee98d86";
+import { CZONE_MAX, decodeFolders, encodeFolders, isTalkgroup } from "./contactfolders.js?v=173ada235e";
+import { decodeScans, encodeScans, scanEntries, tidyScanLists, LISTS_MAX as SCAN_LISTS_MAX, OLD_LISTS_MAX as OLD_SCAN_LISTS, CHANNELS_MAX as SCAN_CHANNELS_MAX } from "./scanlists.js?v=d7fbc3d13d";
+import { decodeScanSetsOf } from "./scansets.js?v=b661d84632";	// sm00Z
 
 const REFS = ["contact", "rxList", "aprs"];
 
@@ -37,7 +39,7 @@ export function decode(image) {
 	const b = image.bytes, L = limitsOf(b);
 	const m = {
 		general: decodeGeneral(b),
-		channels: [], vfo: [], zones: [], contacts: [], rxLists: [], dtmfContacts: [], aprs: [], systems: [], scanLists: [], fireTones: [], mdcUnits: [], mdcTable: [],
+		channels: [], vfo: [], zones: [], contacts: [], rxLists: [], dtmfContacts: [], aprs: [], systems: [], scanLists: [], fireTones: [], learnedTones: [], mdcUnits: [], mdcTable: [],
 		iddb: readHeader(b),
 		base: image,
 	};
@@ -81,9 +83,11 @@ export function decode(image) {
 	}
 	decodeHideTg(m, b);	// W2WFP
 	decodeFire(m, b);	// N2UGS: fire tone departments and the channels that watch them
+	decodeLearned(m, b);	// sm00Z: the pager tones the radio learned
 	decodeIdRanges(m, b);	// N2UGS: names for spans of unit IDs
 	decodeKpg(m, b);	// W2WFP: systems, personalities, linked copies
 	decodeScans(m, b);	// W2WFP: scan lists, and the list each zone scans
+	m.general.scanSets = decodeScanSetsOf(m, b);	// sm00Z: the sets of zones a scan covers
 	decodeContactModes(m, b);	// W2WFP: each contact's mode
 	decodeContactSystems(m, b);	// W2WFP: each contact's trunked system
 	decodeContactRecord(m, b);	// sm00Z: the talk groups recorded
@@ -148,7 +152,7 @@ export function numberAll(m) {
 	assignNumbers(m.rxLists, LIMITS.rxLists);
 	assignNumbers(m.dtmfContacts, LIMITS.dtmfContacts);
 	assignNumbers(m.aprs, LIMITS.aprs);
-	assignNumbers(m.systems ??= [], MODE_LIMITS.systems);
+	numberSystems(m.systems ??= []);
 	assignNumbers(m.scanLists ??= [], SCAN_LISTS_MAX);	// W2WFP: a new scan list's number (w2wfp.md 18.2)
 }
 
@@ -160,7 +164,7 @@ function same(a, b, keys) {
 const CHANNEL_KEYS = [
 	"name", "rxHz", "txHz", "mode", "power", "tot", "rxTone", "txTone", "bw", "rxOnly", "allSkip", "zoneSkip", "vox",
 	"squelch", "colorCode", "timeslot", "contact", "rxList", "aprs", "dmrId", "dmrPrivacy", "dmrPrivacyKey", "noBeep", "noEco", "dmo", "roam",
-	"aliasTs1", "aliasTs2", "useLocation", "lat", "lon", "sfr", "sfrA", "sfrB", "toneBurst", "acceptBadCrc",
+	"aliasTs1", "aliasTs2", "useLocation", "lat", "lon", "sfr", "sfrA", "sfrB", "toneBurst", "acceptBadCrc", "hearAll", "record",
 ];
 
 function flatChannel(c) {
@@ -320,6 +324,7 @@ function encodeAll(m, large) {
 	// the modes' records after the records they name (channel-modes.md 2.4: the record first, then its tag)
 	encodeModes(m, b, () => channelNames(m.base.bytes));
 	encodeFire(m, b);	// N2UGS: the old color boot image's area holds the fire tones (after the channels' numbers)
+	encodeLearned(m, b);	// sm00Z
 	encodeIdRanges(m, b);	// N2UGS
 	fixLucz(b, m);
 	return img;
@@ -346,7 +351,7 @@ export function newChannel(fields = {}) {
 		txTone: "", bw: 12.5, rxOnly: false, allSkip: false, zoneSkip: false, hideTg: false, vox: false, squelch: 0, colorCode: 1,
 		timeslot: 1, contact: null, rxList: null, aprs: null, dmrId: 0, noBeep: false, noEco: false, dmo: false,
 		roam: false, aliasTs1: 0, aliasTs2: 0, useLocation: false, lat: 0, lon: 0, sfr: false, sfrA: 0, sfrB: 0,
-		toneBurst: false, acceptBadCrc: false, mdcTx: 0, mdcDecode: false, mdcId: 0, kind: 0, w2sys: -1, w2link: null, ...fields,
+		toneBurst: false, acceptBadCrc: false, hearAll: false, record: false, mdcTx: 0, mdcDecode: false, mdcId: 0, kind: 0, w2sys: -1, w2link: null, ...fields,
 	};
 }
 
@@ -362,6 +367,7 @@ export function remove(m, table, items) {
 	if (table === "channels") {
 		for (const z of m.zones) z.channels = z.channels.filter((c) => !gone.has(c));
 		tidyScanLists(m, gone);	// W2WFP: and from every scan list
+		for (const x of m.learnedTones ?? []) if (gone.has(x.channel)) x.channel = null;	// sm00Z
 	} else if (table === "contacts") {
 		for (const c of [...m.channels, ...m.vfo]) if (c && gone.has(c.contact)) c.contact = null;
 		for (const l of m.rxLists) l.contacts = l.contacts.filter((c) => !gone.has(c));
@@ -437,9 +443,9 @@ export function validate(m, { bands = null, features = null, large = true } = {}
 	for (const c of m.channels) {
 		if (!c.name) err("channels", c, "name", "no_name");
 		if (c.name.length > LIMITS.name) err("channels", c, "name", "too_long", { max: LIMITS.name });
-		for (const f of ["rxHz", "txHz"]) {
+		for (const f of ["rxHz", "txHz"]) {	// sm00Z: a receive-only radio never tunes to the TX frequency
 			if (!(c[f] > 0 && c[f] < 1e9)) err("channels", c, f, "bad_freq");
-			else if (bands && listenBand(c[f]) !== "low_fm" && !bands.some(([lo, hi]) => c[f] >= lo && c[f] <= hi)) warn("channels", c, f, "out_of_band");
+			else if (bands && (f === "rxHz" || txRadio) && listenBand(c[f]) !== "low_fm" && !bands.some(([lo, hi]) => c[f] >= lo && c[f] <= hi)) warn("channels", c, f, "out_of_band");
 		}
 		for (const f of ["rxTone", "txTone"]) if (parseTone(c[f]) === null) err("channels", c, f, "bad_tone");
 		if (c.colorCode < 0 || c.colorCode > 15) err("channels", c, "colorCode", "range", { min: 0, max: 15 });
@@ -485,6 +491,9 @@ export function validate(m, { bands = null, features = null, large = true } = {}
 		if (first) warn("contacts", c, "id", "contact_id_same", { name: first.name, id: c.id });
 		else firstOfId.set(key, c);
 	}
+	// sm00Z: a contact's zone past what its byte holds isn't kept
+	const farZones = new Set(m.zones.slice(CZONE_MAX));
+	for (const c of m.contacts) if (!isTalkgroup(c) && farZones.has(c.zone)) warn("contacts", c, "zone", "contact_zone_far", { zone: c.zone.name, max: CZONE_MAX });
 	for (const l of m.rxLists) {
 		if (!l.name) err("rxLists", l, "name", "no_name");
 	}

@@ -7,10 +7,11 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { RADIO_SETTINGS, optionKey, wideOf, wideParts, wideParse, wideText, radioSettingsBytes, decodeRadioSettings } from "../static/js/codeplug/radiosettings.js";
+import { LACKS, runs } from "../static/js/codeplug/radiofeatures.js";
 import { KEY_FNS, KEY_FN_RETIRED, KEY_FN_PRESS_ONLY, KEY_FN_HOLD_ONLY, KEY_FN_NOT_HERE } from "../static/js/codeplug/records.js";
 
 const root = new URL("..", import.meta.url).pathname;
-const fw = JSON.parse(execFileSync("python3", [`${root}../firmware/sm00z/menu-settings.py`], { maxBuffer: 1 << 26 }).toString());
+const fw = JSON.parse(execFileSync("python3", [`${root}../firmware/sm00z/menu-settings.py`, "CONFIG_TRACE_LOG=y"], { maxBuffer: 1 << 26 }).toString());
 let failed = 0;
 const check = (what, ok, more = "") => {
 	if (!ok) failed++, console.log(`FAIL ${what}${more ? ": " + more : ""}`);
@@ -33,7 +34,16 @@ const OUT = {
 	UI_SET_REF_TRIM: "one radio's own calibration: a codeplug written to another would spoil that one",
 };
 // In the record but in no menu table: set on pages of their own on the radio
-const PAGES = ["UI_SET_LANGUAGE", "UI_SET_VFO_SCAN_LOW", "UI_SET_VFO_SCAN_HIGH", "UI_SET_POS_FIXED_LAT", "UI_SET_POS_FIXED_LON", "APRS_REGION"];
+const PAGES = ["UI_SET_LANGUAGE", "UI_SET_VFO_SCAN_LOW", "UI_SET_VFO_SCAN_HIGH", "UI_SET_POS_FIXED_LAT", "UI_SET_POS_FIXED_LON", "APRS_REGION", "APRS_MUTE", "APRS_FREQ"];
+
+// The alerts' built-in sounds, played here as the radio plays them (core/radio/alert_sound.c)
+const { BUILT_IN, SOUND } = await import(`${root}static/js/codeplug/alertsounds.js`);
+const snd = readFileSync(`${root}../firmware/core/radio/alert_sound.c`, "utf8");
+for (const [name, n] of Object.entries(SOUND).filter(([, n]) => BUILT_IN[n])) {
+	const text = new RegExp(`\\[ALERT_SND_${name.toUpperCase()} - [^=]*= STEPS\\(([^)]*)\\)`).exec(snd)?.[1] ?? "";
+	const steps = [...text.matchAll(/\{ (\d+), (\d+) \}/g)].map((x) => [Number(x[1]), Number(x[2])]);
+	check(`the alert sound ${name} is the radio's`, JSON.stringify(steps) === JSON.stringify(BUILT_IN[n]));
+}
 
 // What the editor offers with no radio connected: the features of the sm00Z firmware it carries
 const { SM00Z_FEATURES } = await import(`${root}static/js/editor/firmwarefeatures.js`);
@@ -42,6 +52,13 @@ check("the editor offers what its sm00Z firmware has", manifests.length === 1 &&
 
 const ours = new Map(RADIO_SETTINGS.filter((s) => !s.tx).map((s) => [fw.codes[s.code]?.id, s]));
 const app = readFileSync(`${root}static/js/editor/app.js`, "utf8");
+// What the radio says it has (VERSION's features=, core/hostlink/build_info.c). With a radio connected the editor shows only
+// that, so every feature the editor asks for by name has to be in it, or its settings are there without a radio and gone with one
+const told = new Set([...readFileSync(`${root}../firmware/core/hostlink/build_info.c`, "utf8").matchAll(/"([A-Z0-9_,]+)"/g)].flatMap((m) => m[1].split(",")).filter(Boolean).concat(LACKS));
+const pages = ["editor", "codeplug"].flatMap((d) => readdirSync(`${root}static/js/${d}`).filter((f) => f.endsWith(".js") && f !== "firmwarefeatures.js").map((f) => readFileSync(`${root}static/js/${d}/${f}`, "utf8"))).join("\n");
+const asked = [...SM00Z_FEATURES.split(","), "TRACE_LOG"].filter((f) => pages.includes(`"${f}"`));
+check(`the radio tells every feature the editor asks for (${asked.length})`, asked.length > 10 && asked.every((f) => told.has(f)), asked.filter((f) => !told.has(f)).join(" "));
+
 for (const s of RADIO_SETTINGS) check(`"${s.label}": the firmware takes code ${s.code}`, fw.codes[s.code] && fw.codes[s.code].wide === !!s.wide);
 const menu = new Map();
 for (const s of fw.settings) if (s.id.startsWith("UI_SET_") && !s.id.startsWith("UI_SET_KEY_FIRST")) menu.set(s.id, s);
@@ -91,7 +108,7 @@ for (const [code, text, want] of [[52, "151.25", 151250000], [54, "480", 4800000
 check("a wrong number is refused", wideParse({ wide: "degrees", max: 90 }, "91").error && wideParse({ wide: "mhz" }, "5000").error && wideParse({ wide: "mhz" }, "x").error);
 
 // The guide's table: every setting on the Radio pages, those with a key of their own included
-const PAGE = { Sound: "Sound", Display: "Display", Keys: "Buttons & keys", Listening: "Listening", Scanning: "Scanning", Power: "Power", Location: "Location & clock" };
+const PAGE = { Sound: "Sound", Display: "Display", Keys: "Buttons & keys", Listening: "Listening", Alerts: "Alerts", Scanning: "Scanning", Power: "Power", Location: "Location & clock" };
 const MORE = {
 	Sound: [["Speaker EQ", "Flat, Clear voice, Bright, Bass boost, Warm, Low cut (digital voice only)"], ["Call end tone", "On, Off"], ["Battery warning tone", "On, Off"]],
 	Display: [["Display style", "Standard, Tactical, Modern, WaveX, and what it shows"], ["Mode", "Bright, Dark"], ["Home screen layout", "Standard, Simple"], ["Night mode", "Red or green, and how bright"]],
@@ -100,16 +117,17 @@ const MORE = {
 	Scanning: [["Scan display", "Still, or each channel"]],
 	Location: [["Clock time zone", "Automatic, or a fixed offset"]],
 };
-const values = (s) => (s.wide === "mhz" ? "MHz, 0 for the whole band" : s.wide ? "Degrees" : s.range ? `${s.range.min} to ${s.range.max}${s.range.unit ?? ""}`
-	: s.options[1][1] === "Red" ? "Default, or one of 7 colors" : s.options.length > 6 ? `${s.options[0][1]} to ${s.options.at(-1)[1]}` : s.options.map(([, l]) => l).join(", "));
+const values = (s) => (s.code === 96 ? "MHz, 0 for the region\u2019s" : s.wide === "mhz" ? "MHz, 0 for the whole band" : s.wide ? "Degrees" : s.range ? `${s.range.min} to ${s.range.max}${s.range.unit ?? ""}`
+	: s.options[1][1] === "Red" ? `Default, or one of ${s.options.length - 1} colors` : s.options.at(-1)[1] === "My sound 3" ? "Standard, Off, 6 others, or 3 of your own"
+	: s.options[0][1] === "Until closed" ? `Until closed, ${s.options[1][1]} to ${s.options.at(-2)[1]}, Off` : s.options.length > 6 ? `${s.options[0][1]} to ${s.options.at(-1)[1]}` : s.options.map(([, l]) => l).join(", "));
 const table = Object.entries(PAGE).map(([g, page]) => [`**${page}**`, "", "| Setting | Choices |", "|---|---|",
 	...(MORE[g] ?? []).map(([a, b]) => `| ${a} | ${b} |`),
-	...RADIO_SETTINGS.filter((s) => s.group === g && !s.tx).map((s) => `| ${s.label} | ${values(s)} |`)].join("\n")).join("\n\n");
+	...RADIO_SETTINGS.filter((s) => s.group === g && !s.tx && runs(SM00Z_FEATURES, s.feature)).map((s) => `| ${s.label} | ${values(s)} |`)].join("\n")).join("\n\n");
 // the page shows the texts of sm00z/texts/en.json, not the table's: the same English in both
 const en = JSON.parse(readFileSync(`${root}sm00z/texts/en.json`, "utf8")), worded = (key, text) => check(`${key} in sm00z/texts/en.json`, en[key] === text, `"${en[key]}", the table has "${text}"`);
 for (const s of RADIO_SETTINGS.filter((s) => !s.tx)) {
-	worded(`editor.rset.${s.code}`, s.label);
-	if (s.help) worded(`editor.rset.${s.code}_help`, s.help);
+	worded(`editor.rset.${s.text ?? s.code}`, s.label);
+	if (s.help) worded(`editor.rset.${s.text ?? s.code}_help`, s.help);
 	for (const [, label] of s.options ?? []) if (optionKey(label)) worded(optionKey(label), label);
 }
 const guide = `${root}../firmware/docs/sm00z/guide.md`, text = readFileSync(guide, "utf8");

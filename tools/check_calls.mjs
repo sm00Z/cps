@@ -10,7 +10,8 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CpsSerial } from "../static/js/codeplug/transport.js";
-import { Calls, CallsError, adpcm, fileName, namer, taken, wav, when, P25, DMR } from "../static/js/codeplug/calls.js";
+import { Calls, CallsError, adpcm, fileName, kind, namer, taken, wav, when, P25, DMR } from "../static/js/codeplug/calls.js";
+import { traceText } from "../static/js/codeplug/tracelog.js";
 import { ImbeDecoder } from "../static/js/codeplug/imbe.js";
 import { concat } from "../static/js/flasher/bytes.js";
 
@@ -92,6 +93,13 @@ await radio("cpsSimCalls", ["--populate", "--calls", String(N)], async (calls, t
 	const left = await calls.list();
 	check("deleted", left.calls.length === N - 1 && !left.calls.some((c) => c.id === list[5].id));
 	check("a deleted one is refused", await calls.set(list[5], "lock").then(() => false, (e) => e instanceof CallsError) );
+	const trace = await calls.trace(), text = traceText(trace, { zone: -420, about: ["about"] }).split("\r\n");
+	check("the debugging log, whole", trace.length === 201 && trace.every((e, i) => e.entry === 201 - i), `${trace.length}`);
+	check("  as text", text[0] === "about" && text[1].startsWith("201 entries. Times: UTC-07:00,") && text[4] === "2026-12-23 07:30:00.000 - log on" &&
+		text[5] === "2026-12-23 07:30:00.000 -100 block 00 00 800000000703E90003E8 nac 293 call group 1001 from 1000 on 0-7" && text[204].startsWith("2026-12-23 07:33:19.000 -100 ") && text[204].endsWith("from 1199 on 0-7"), text.slice(0, 6).join("|"));
+	await calls.clearTrace();
+	await new Promise((r) => setTimeout(r, 200));
+	check("  cleared", !(await calls.trace()).length && traceText([]).includes("0 entries"));
 	const log = await calls.log();
 	check("the call log", log.length === N && log.every((c, i) => c.src === 9000 + N - i && c.entry === N - i) && log.at(-3).emergency);
 	await calls.clearLog();
@@ -99,6 +107,12 @@ await radio("cpsSimCalls", ["--populate", "--calls", String(N)], async (calls, t
 	check("the log cleared, the recordings kept", !(await calls.log()).length && (await calls.list()).calls.length === N - 1);
 });
 await radio("cpsSimStore", ["--populate"], async (calls) => check("a radio that records none", await calls.info() === null));
+{	// FM and AM calls: no IDs, a channel and a frequency instead
+	const fm = { analog: true, am: false, codec: P25, dst: 0, src: 154310000, channel: 7 }, chans = [{ number: 3, name: "Pine Old", rxHz: 154310000, mode: "fm", kind: 0 }, { number: 7, name: "Pine Fire", rxHz: 154310000, mode: "fm", kind: 0 }];
+	const to = (c, l) => namer([{ type: "private", id: c.src, name: "Wrong" }], l).to(c);
+	check("an FM call is its channel's", to(fm, chans) === "Pine Fire" && kind(fm) === "FM" && kind({ ...fm, am: true }) === "AM" && kind({ codec: DMR }) === "DMR");
+	check("  that channel changed: another with the frequency, else the frequency", to(fm, [{ ...chans[1], rxHz: 1 }, chans[0]]) === "Pine Old" && /^154\.31\d* MHz$/.test(to(fm, [])) && /^154\.31\d* MHz$/.test(namer().from(fm)));
+}
 check("a block of silence", adpcm(new Uint8Array(84)).every((x) => x === 0));
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

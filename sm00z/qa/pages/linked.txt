@@ -1,0 +1,26 @@
+Database
+Trunked Systems
+Mesa Linked
+System Name:	Mesa Linked
+Location:	Mesa, Anywhere
+County:	Cedar
+System Type:	DMR Motorola Capacity Plus Multi Site (TRBO)
+System Voice:	DMR
+Last Updated:	July 1, 2026, 20:31 pm UTC
+Sites
+Site 001 · 1
+2 freqs
+01461.487502464.5875
+Site 2
+Site 002 · 2
+1 freqs
+01452.0125
+Talkgroups
+Taxi
+DEC	Mode	Alpha Tag	Description	Tag
+101	T	Pine Taxi 1	Dispatch	Business
+102	T	Pine Taxi 2	Drivers	Business
+Works
+DEC	Mode	Alpha Tag	Description	Tag
+240	T	Mesa Works	Yard	Business
+241	TE	Mesa Priv	Private	Business

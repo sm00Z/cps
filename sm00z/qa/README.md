@@ -22,8 +22,12 @@ saved codeplug go to `sm00z/qa/out/` (git-ignored, never packaged); set `QA_OUT=
 
 | Test | Checks |
 |---|---|
-| firstinstall | the rules of a first installation: a classic radio, a newer one (NRFB), an unknown one, other firmware, Baofeng's file for the wrong kind, update mode, and how the backup is checked in a browser and in the program |
+| firstinstall | another radio on the cable after the check starts from nothing; a backup of another radio is asked about or refused; the rules of a first installation: a classic radio, a newer one (NRFB), an unknown one, other firmware, Baofeng's file for the wrong kind, update mode, and how the backup is checked in a browser and in the program |
 | t3 | open a codeplug, save it, byte-identical round trip ("diff bytes 0") |
+| openask | (the example codeplug) nothing replaces unsaved changes without a question, also while a cell is typed in; a second read says nothing changed |
+| gridedit | (the example codeplug, a folder for pictures) the tables: one-click editing, lists, locked cells, the right-click menu, copy and paste |
+| bulkedit | Bulk Edit with a value one row can't take changes none of them |
+| radios | two practice radios on one cable: a codeplug read from one goes to the other whole and says what goes, Undo after a write is written, what the radio changed itself stays, a change made in its menus is said before a write |
 | languages | (FILE=the example codeplug) sm00Z's own texts in every language, on a phone's and a computer's width: guided start, settings, priorities, recordings, flasher, Recovery |
 | untranslated | (the example codeplug) lists fixed English texts in the editor, which no language can translate; names and units are listed too |
 | t8 | Systems page, followed talk groups, roaming rows, no file dialogs |
@@ -33,6 +37,8 @@ saved codeplug go to `sm00z/qa/out/` (git-ignored, never packaged); set `QA_OUT=
 | t20 | every tab opens and has its rows |
 | t21 | priority timing defaults and minimums (150/5000/250 ms, look from 50), contacts count |
 | calls | (a full codeplug, as for t22) the Recordings page on the practice radio (`#sim-calls`): list, play, save, lock, delete, the call log, the warning before a map |
+| listplace | (a full codeplug) a value changed far down the Priorities list or the talk groups to record: the list stays there; another page and back starts at its top |
+| trace | (a full codeplug) the debugging log: shown with a radio that keeps one, saved as text, cleared, its setting on Listening; not there with the ready-made firmware |
 | theme | light and dark: a page follows the device, a choice is kept, the app's own choice; every text in both has enough contrast |
 | firstchannels | [runs] every way to get first channels, a write read back, the warning before channels are lost, on a phone. STOCK_BACKUP=a.zip (from firstinstall's KEEP_BACKUP, or a copy of a real one) also opens that |
 | whatsnew | (no file) every way out of the What's New window leaves it closed, also on the page its links open; the menu opens it again; the app's page |
@@ -47,6 +53,7 @@ saved codeplug go to `sm00z/qa/out/` (git-ignored, never packaged); set `QA_OUT=
 | phoneflash | updates, installs and the fixer in the app on a simulated radio, also stopped by its power, the cable or the app, and finished again |
 | phonerestore | a restore and the calibration's repair in the app on a simulated radio: refused, confirmed, stopped in the middle and finished; the app's updates page |
 | updates | the program's look for a newer version: the question, the notices, a withdrawn version, no network, and that nothing is sent about the user. `rules` alone needs no program |
+| longtable | 3,000 made-up contacts: rows in sight wherever the table is scrolled while a field is typed in, what was typed is kept, and Add stays in sight (wide and narrow windows) |
 | t22 | a completely full codeplug (`tools/check_limits.mjs --out full.bin`, given as the file): how long each page takes, scrolling, an edit, saving |
 
 `flashsim.mjs` drives the flasher in practice mode (a simulated radio; nothing reaches a real one) and prints the page.

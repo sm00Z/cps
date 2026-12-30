@@ -2,6 +2,696 @@
   "about": "What's new, newest first. The site shows the first entry once to each visitor (static/js/whatsnew.js); the What's new button shows it again. Add an entry with each firmware or CPS release, in all languages.",
   "releases": [
     {
+      "id": "sm00Z-3.7.0",
+      "date": "2026-12-30",
+      "firmware": "sm00Z v3.7.0",
+      "cps": "3.7.0",
+      "en": {
+        "title": "What's new in sm00Z v3.7.0",
+        "lead": "The biggest update so far: more to listen to, an alert list, and a firmware you can put together yourself.",
+        "groups": [
+          {
+            "title": "New to listen to",
+            "items": [
+              "P25 Phase 2 calls on trunked systems, also recorded and in the call log. Experimental.",
+              "System Fusion (YSF) on ham repeaters, both kinds of voice. Experimental.",
+              "Motorola Capacity Plus, one site. Experimental.",
+              "Boats, aircraft messages and pagers, each with its own page under Tools. Experimental.",
+              "An FM radio page with presets and station names."
+            ]
+          },
+          {
+            "title": "Alerts",
+            "items": [
+              "Tools > Alerts keeps pages, P25 emergencies and weather alerts. Each kind has its own sound, color and time on the screen.",
+              "US weather radio: the radio understands the coded alerts on the NOAA channels. After the update, watches and warnings are on. Change it under Settings > Alerts.",
+              "A channel can stay quiet until its page comes. Pages sent as touch tones work too, and the radio can learn pager tones."
+            ]
+          },
+          {
+            "title": "Scanning and everyday use",
+            "items": [
+              "One scan over several zones, P25 trunked channels in a scan, and a spectrum page.",
+              "FM and air band channels can be recorded. Experimental.",
+              "Miles and feet, 10-codes, softer key sounds, a codeplug password, and a safe start after crashes."
+            ]
+          },
+          {
+            "title": "Fixed",
+            "items": [
+              "P25 trunking: calls announced while the radio is busy are no longer missed.",
+              "DMR: clear calls are no longer muted as encrypted, and a call on the other timeslot is no longer played.",
+              "FM: loud voices no longer close the squelch, and DCS opens sooner."
+            ]
+          },
+          {
+            "title": "CPS and app",
+            "items": [
+              "Build your own firmware: check what you want, and the Windows program makes it.",
+              "Search everything, edit with one click, right-click menus.",
+              "Open CHIRP files, and import DMR trunked systems from RadioReference.",
+              "Codeplugs of two radios can no longer get mixed."
+            ]
+          },
+          {
+            "title": "Changed or removed",
+            "items": [
+              "The radio's menus are in English and Spanish only. French and Italian stay in the CPS and the app.",
+              "The US cellular bands can no longer be tuned.",
+              "Settings > Talk & listen is now called Listening, and alert settings have their own page."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.7.0",
+        "lead": "La actualización más grande hasta ahora: más cosas que escuchar, una lista de avisos y un firmware que usted mismo compone.",
+        "groups": [
+          {
+            "title": "Nuevo para escuchar",
+            "items": [
+              "Llamadas P25 Phase 2 en sistemas troncalizados, también grabadas y en el registro de llamadas. Experimental.",
+              "System Fusion (YSF) en repetidores de radioaficionados, con sus dos tipos de voz. Experimental.",
+              "Motorola Capacity Plus, un solo sitio. Experimental.",
+              "Barcos, mensajes de aviones y buscapersonas, cada uno con su página en Herramientas. Experimental.",
+              "Una página de radio FM con emisoras guardadas y sus nombres."
+            ]
+          },
+          {
+            "title": "Avisos",
+            "items": [
+              "Herramientas > Avisos guarda las llamadas de tonos, las emergencias P25 y las alertas del tiempo. Cada tipo tiene su propio sonido, color y tiempo en la pantalla.",
+              "Radio del tiempo de EE. UU.: la radio entiende las alertas codificadas de los canales NOAA. Tras la actualización, las vigilancias y los avisos están activados. Cámbielo en Ajustes > Avisos.",
+              "Un canal puede quedar en silencio hasta que llegue su aviso de tonos. También sirven los avisos enviados con tonos DTMF, y la radio puede aprender tonos nuevos."
+            ]
+          },
+          {
+            "title": "Escaneo y uso diario",
+            "items": [
+              "Un solo escaneo de varias zonas, canales P25 troncalizados en el escaneo y una página de espectro.",
+              "Se pueden grabar canales FM y de banda aérea. Experimental.",
+              "Millas y pies, códigos 10, sonidos de teclas más suaves, una contraseña para el codeplug y un arranque seguro después de fallos."
+            ]
+          },
+          {
+            "title": "Corregido",
+            "items": [
+              "P25 troncalizado: ya no se pierden las llamadas anunciadas mientras la radio está ocupada.",
+              "DMR: las llamadas sin cifrar ya no se silencian como cifradas, y ya no se oye una llamada del otro timeslot.",
+              "FM: las voces fuertes ya no cierran el squelch, y el DCS se abre antes."
+            ]
+          },
+          {
+            "title": "CPS y aplicación",
+            "items": [
+              "Cree su propio firmware: marque lo que quiere y el programa de Windows lo hace.",
+              "Busque en todo, edite con un clic y use los menús del botón derecho.",
+              "Abra archivos de CHIRP e importe sistemas DMR troncalizados de RadioReference.",
+              "Los codeplugs de dos radios ya no se pueden mezclar."
+            ]
+          },
+          {
+            "title": "Cambiado o eliminado",
+            "items": [
+              "Los menús de la radio están solo en inglés y español. El francés y el italiano siguen en el CPS y en la aplicación.",
+              "Ya no se pueden sintonizar las bandas celulares de EE. UU.",
+              "Ajustes > Hablar y escuchar ahora se llama Escucha, y los avisos tienen su propia página de ajustes."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.7.0",
+        "lead": "Das bisher größte Update: mehr zum Hören, eine Alarmliste und eine Firmware, die Sie selbst zusammenstellen können.",
+        "groups": [
+          {
+            "title": "Neu zum Hören",
+            "items": [
+              "P25-Phase-2-Rufe in Bündelfunksystemen, auch aufgenommen und im Rufprotokoll. Experimentell.",
+              "System Fusion (YSF) auf Amateurfunk-Repeatern, beide Sprachformen. Experimentell.",
+              "Motorola Capacity Plus, ein Standort. Experimentell.",
+              "Schiffe, Flugzeugnachrichten und Pager, jeweils mit eigener Seite unter Tools. Experimentell.",
+              "Eine Seite für UKW-Radio mit Senderspeichern und Sendernamen."
+            ]
+          },
+          {
+            "title": "Alarme",
+            "items": [
+              "Tools > Alerts bewahrt Alarmierungen, P25-Notrufe und Wetterwarnungen auf. Jede Art hat eigenen Klang, eigene Farbe und eigene Anzeigedauer.",
+              "US-Wetterfunk: Das Funkgerät versteht die codierten Warnungen auf den NOAA-Kanälen. Nach dem Update sind Vorwarnungen und Warnungen eingeschaltet. Ändern Sie das unter Settings > Alerts.",
+              "Ein Kanal kann stumm bleiben, bis sein Alarm kommt. Alarmierungen mit Tonwahltönen gehen auch, und das Funkgerät kann Pagertöne lernen."
+            ]
+          },
+          {
+            "title": "Suchlauf und Alltag",
+            "items": [
+              "Ein Suchlauf über mehrere Zonen, P25-Bündelfunkkanäle im Suchlauf und eine Spektrum-Seite.",
+              "FM- und Flugfunkkanäle können aufgenommen werden. Experimentell.",
+              "Meilen und Fuß, 10-codes, sanftere Tastenklänge, ein Codeplug-Passwort und ein sicherer Start nach Abstürzen."
+            ]
+          },
+          {
+            "title": "Behoben",
+            "items": [
+              "P25-Bündelfunk: Rufe, die angekündigt werden, während das Funkgerät beschäftigt ist, werden nicht mehr verpasst.",
+              "DMR: Unverschlüsselte Rufe werden nicht mehr als verschlüsselt stummgeschaltet, und ein Ruf auf dem anderen Zeitschlitz wird nicht mehr wiedergegeben.",
+              "FM: Laute Stimmen schließen die Rauschsperre nicht mehr, und DCS öffnet früher."
+            ]
+          },
+          {
+            "title": "CPS und App",
+            "items": [
+              "Eigene Firmware erstellen: Haken Sie an, was Sie wollen, und das Windows-Programm erstellt sie.",
+              "Alles durchsuchen, mit einem Klick bearbeiten, Menüs per Rechtsklick.",
+              "CHIRP-Dateien öffnen und DMR-Bündelfunksysteme aus RadioReference importieren.",
+              "Codeplugs zweier Funkgeräte können nicht mehr vermischt werden."
+            ]
+          },
+          {
+            "title": "Geändert oder entfernt",
+            "items": [
+              "Die Menüs des Funkgeräts gibt es nur noch auf Englisch und Spanisch. Französisch und Italienisch bleiben in der CPS und der App.",
+              "Die US-Mobilfunkbänder können nicht mehr eingestellt werden.",
+              "Settings > Talk & listen heißt jetzt Listening, und die Alarmeinstellungen haben eine eigene Seite."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.7.0",
+        "lead": "Η μεγαλύτερη ενημέρωση ως τώρα: περισσότερα για να ακούσετε, μια λίστα ειδοποιήσεων και ένα firmware που μπορείτε να συνθέσετε εσείς.",
+        "groups": [
+          {
+            "title": "Νέα πράγματα για ακρόαση",
+            "items": [
+              "Κλήσεις P25 Phase 2 σε trunked συστήματα, που επίσης ηχογραφούνται και μπαίνουν στο αρχείο κλήσεων. Πειραματικό.",
+              "System Fusion (YSF) σε αναμεταδότες ραδιοερασιτεχνών, και με τα δύο είδη φωνής. Πειραματικό.",
+              "Motorola Capacity Plus, ένα site. Πειραματικό.",
+              "Σκάφη, μηνύματα αεροσκαφών και βομβητές, το καθένα με δική του σελίδα στο Tools. Πειραματικό.",
+              "Σελίδα ραδιοφώνου FM με προεπιλογές και ονόματα σταθμών."
+            ]
+          },
+          {
+            "title": "Ειδοποιήσεις",
+            "items": [
+              "Το Tools > Alerts κρατά κλήσεις τόνων, έκτακτες ανάγκες P25 και ειδοποιήσεις καιρού. Κάθε είδος έχει δικό του ήχο, χρώμα και χρόνο στην οθόνη.",
+              "Μετεωρολογικό ραδιόφωνο των ΗΠΑ: ο ασύρματος καταλαβαίνει τις κωδικοποιημένες ειδοποιήσεις στα κανάλια NOAA. Μετά την ενημέρωση, οι επιφυλακές και οι προειδοποιήσεις είναι ενεργές. Αλλάξτε το στο Settings > Alerts.",
+              "Ένα κανάλι μπορεί να μένει σιωπηλό ώσπου να έρθει η κλήση τόνων του. Λειτουργούν και κλήσεις με τόνους DTMF, και ο ασύρματος μπορεί να μάθει τόνους βομβητών."
+            ]
+          },
+          {
+            "title": "Σάρωση και καθημερινή χρήση",
+            "items": [
+              "Μία σάρωση σε πολλές ζώνες, trunked κανάλια P25 μέσα στη σάρωση και σελίδα φάσματος.",
+              "Τα κανάλια FM και αεροπορικής ζώνης μπορούν να ηχογραφούνται. Πειραματικό.",
+              "Μίλια και πόδια, κωδικοί 10, πιο απαλοί ήχοι πλήκτρων, κωδικός για το codeplug και ασφαλής εκκίνηση μετά από καταρρεύσεις."
+            ]
+          },
+          {
+            "title": "Διορθώσεις",
+            "items": [
+              "P25 trunking: οι κλήσεις που ανακοινώνονται όσο ο ασύρματος είναι απασχολημένος δεν χάνονται πια.",
+              "DMR: οι καθαρές κλήσεις δεν σιγάζονται πια σαν κρυπτογραφημένες, και μια κλήση στην άλλη χρονοθυρίδα δεν αναπαράγεται πια.",
+              "FM: οι δυνατές φωνές δεν κλείνουν πια το squelch, και το DCS ανοίγει πιο γρήγορα."
+            ]
+          },
+          {
+            "title": "CPS και εφαρμογή",
+            "items": [
+              "Φτιάξτε το δικό σας firmware: τσεκάρετε όσα θέλετε και το πρόγραμμα των Windows το δημιουργεί.",
+              "Αναζήτηση παντού, επεξεργασία με ένα κλικ, μενού με δεξί κλικ.",
+              "Άνοιγμα αρχείων CHIRP και εισαγωγή trunked συστημάτων DMR από το RadioReference.",
+              "Τα codeplug δύο ασυρμάτων δεν μπορούν πια να μπερδευτούν."
+            ]
+          },
+          {
+            "title": "Τι άλλαξε ή αφαιρέθηκε",
+            "items": [
+              "Τα μενού του ασυρμάτου είναι μόνο στα αγγλικά και τα ισπανικά. Τα γαλλικά και τα ιταλικά μένουν στο CPS και στην εφαρμογή.",
+              "Οι ζώνες κινητής τηλεφωνίας των ΗΠΑ δεν μπορούν πια να συντονιστούν.",
+              "Το Settings > Talk & listen ονομάζεται τώρα Listening, και οι ρυθμίσεις ειδοποιήσεων έχουν δική τους σελίδα."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.7.0",
+        "lead": "Ang pinakamalaking update sa ngayon: mas maraming mapapakinggan, listahan ng alert, at firmware na kayo mismo ang bubuo.",
+        "groups": [
+          {
+            "title": "Bagong mapapakinggan",
+            "items": [
+              "Mga P25 Phase 2 call sa mga trunked system, nire-record din at nasa call log. Sinusubukan pa.",
+              "System Fusion (YSF) sa mga ham repeater, parehong uri ng boses. Sinusubukan pa.",
+              "Motorola Capacity Plus, isang site. Sinusubukan pa.",
+              "Mga bangka, mensahe ng eroplano at pager, may kanya-kanyang page sa ilalim ng Tools. Sinusubukan pa.",
+              "Page ng FM radio na may mga preset at pangalan ng istasyon."
+            ]
+          },
+          {
+            "title": "Mga Alert",
+            "items": [
+              "Itinatabi ng Tools > Alerts ang mga page, P25 emergency at alert sa panahon. May sariling tunog, kulay at tagal sa screen ang bawat uri.",
+              "US weather radio: naiintindihan ng radyo ang mga naka-code na alert sa mga NOAA channel. Pagkatapos ng update, naka-on ang mga watch at warning. Baguhin ito sa ilalim ng Settings > Alerts.",
+              "Puwedeng manatiling tahimik ang channel hanggang dumating ang page nito. Gumagana rin ang mga page na ipinadala bilang touch tone, at kayang alamin ng radyo ang mga pager tone."
+            ]
+          },
+          {
+            "title": "Pag-scan at pang-araw-araw na gamit",
+            "items": [
+              "Iisang scan sa ilang zone, mga P25 trunked channel sa scan, at page ng spectrum.",
+              "Puwedeng i-record ang mga FM at air band channel. Sinusubukan pa.",
+              "Milya at talampakan, mga 10-code, mas malambot na tunog ng key, password ng codeplug, at ligtas na pagsisimula pagkatapos mag-crash."
+            ]
+          },
+          {
+            "title": "Mga naayos",
+            "items": [
+              "P25 trunking: hindi na nakakaligtaan ang mga call na inanunsyo habang abala ang radyo.",
+              "DMR: hindi na pinatatahimik bilang encrypted ang mga call na hindi naman encrypted, at hindi na tumutugtog ang call sa kabilang timeslot.",
+              "FM: hindi na isinasara ng malalakas na boses ang squelch, at mas mabilis bumukas ang DCS."
+            ]
+          },
+          {
+            "title": "CPS at app",
+            "items": [
+              "Gumawa ng sarili ninyong firmware: i-check ang gusto ninyo, at gagawin ito ng Windows program.",
+              "Hanapin ang lahat, mag-edit sa isang click, at mga right-click menu.",
+              "Magbukas ng mga CHIRP file, at mag-import ng mga DMR trunked system mula sa RadioReference.",
+              "Hindi na maaaring magkahalo ang mga codeplug ng dalawang radyo."
+            ]
+          },
+          {
+            "title": "Binago o inalis",
+            "items": [
+              "English at Spanish na lang ang mga menu ng radyo. Nananatili ang French at Italian sa CPS at sa app.",
+              "Hindi na maaaring i-tune ang mga US cellular band.",
+              "Listening na ang tawag sa dating Settings > Talk & listen, at may sariling page na ang mga setting ng alert."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Nouveautés de sm00Z v3.7.0",
+        "lead": "La plus grosse mise à jour à ce jour : plus de choses à écouter, une liste d'alertes et un firmware que vous pouvez composer vous-même.",
+        "groups": [
+          {
+            "title": "Nouveau à écouter",
+            "items": [
+              "Les appels P25 Phase 2 sur les systèmes avec trunking, aussi enregistrés et présents dans le journal des appels. Expérimental.",
+              "System Fusion (YSF) sur les relais radioamateurs, les deux types de voix. Expérimental.",
+              "Motorola Capacity Plus, un seul site. Expérimental.",
+              "Bateaux, messages des avions et pagers, chacun avec sa page sous Tools. Expérimental.",
+              "Une page radio FM avec des présélections et les noms des stations."
+            ]
+          },
+          {
+            "title": "Alertes",
+            "items": [
+              "Tools > Alerts garde les appels d'alerte, les urgences P25 et les alertes météo. Chaque type a son son, sa couleur et sa durée à l'écran.",
+              "Radio météo des États-Unis : la radio comprend les alertes codées des canaux NOAA. Après la mise à jour, les veilles et les avertissements sont activés. Changez cela sous Settings > Alerts.",
+              "Un canal peut rester silencieux jusqu'à l'arrivée de son appel. Les appels envoyés en tonalités DTMF fonctionnent aussi, et la radio peut apprendre les tonalités de pager."
+            ]
+          },
+          {
+            "title": "Balayage et usage quotidien",
+            "items": [
+              "Un seul balayage sur plusieurs zones, les canaux P25 avec trunking dans un balayage, et une page spectre.",
+              "Les canaux FM et aviation peuvent être enregistrés. Expérimental.",
+              "Miles et pieds, codes 10, sons de touches plus doux, un mot de passe pour le codeplug, et un démarrage sûr après des plantages."
+            ]
+          },
+          {
+            "title": "Corrigé",
+            "items": [
+              "Trunking P25 : les appels annoncés pendant que la radio est occupée ne sont plus manqués.",
+              "DMR : les appels en clair ne sont plus coupés comme s'ils étaient chiffrés, et un appel sur l'autre intervalle n'est plus joué.",
+              "FM : les voix fortes ne ferment plus le squelch, et le DCS s'ouvre plus vite."
+            ]
+          },
+          {
+            "title": "CPS et application",
+            "items": [
+              "Composez votre propre firmware : cochez ce que vous voulez, et le programme Windows le crée.",
+              "Recherche dans tout, modification en un clic, menus au clic droit.",
+              "Ouvrez les fichiers CHIRP, et importez les systèmes trunking DMR depuis RadioReference.",
+              "Les codeplugs de deux radios ne peuvent plus se mélanger."
+            ]
+          },
+          {
+            "title": "Modifié ou supprimé",
+            "items": [
+              "Les menus de la radio sont uniquement en anglais et en espagnol. Le français et l'italien restent dans le CPS et l'application.",
+              "La radio ne peut plus se régler sur les bandes de téléphonie mobile des États-Unis.",
+              "Settings > Talk & listen s'appelle maintenant Listening, et les réglages des alertes ont leur propre page."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.7.0",
+        "lead": "L'aggiornamento più grande finora: più cose da ascoltare, un elenco degli avvisi e un firmware che puoi comporre tu.",
+        "groups": [
+          {
+            "title": "Nuovo da ascoltare",
+            "items": [
+              "Chiamate P25 Phase 2 sui sistemi trunked, anche registrate e nel registro chiamate. Sperimentale.",
+              "System Fusion (YSF) sui ripetitori radioamatoriali, con entrambi i tipi di voce. Sperimentale.",
+              "Motorola Capacity Plus, un solo sito. Sperimentale.",
+              "Imbarcazioni, messaggi degli aerei e cercapersone, ognuno con la sua pagina sotto Tools. Sperimentale.",
+              "Una pagina per la radio FM con memorie e nomi delle stazioni."
+            ]
+          },
+          {
+            "title": "Avvisi",
+            "items": [
+              "Tools > Alerts conserva chiamate, emergenze P25 e avvisi meteo. Ogni tipo ha il suo suono, colore e tempo sullo schermo.",
+              "Radio meteo statunitense: la radio capisce gli avvisi in codice sui canali NOAA. Dopo l'aggiornamento, preallarmi e allarmi sono attivi. Si cambia in Settings > Alerts.",
+              "Un canale può restare muto finché non arriva la sua chiamata. Funzionano anche le chiamate inviate con toni DTMF, e la radio può apprendere i toni cercapersone."
+            ]
+          },
+          {
+            "title": "Scansione e uso di tutti i giorni",
+            "items": [
+              "Una sola scansione su più zone, canali P25 trunked nella scansione e una pagina con lo spettro.",
+              "I canali FM e di banda aerea si possono registrare. Sperimentale.",
+              "Miglia e piedi, 10-codes, suoni dei tasti più morbidi, una password per il codeplug e un avvio sicuro dopo un blocco."
+            ]
+          },
+          {
+            "title": "Correzioni",
+            "items": [
+              "Trunking P25: le chiamate annunciate mentre la radio è occupata non vanno più perse.",
+              "DMR: le chiamate in chiaro non vengono più silenziate come cifrate, e una chiamata sull'altro timeslot non viene più riprodotta.",
+              "FM: le voci forti non chiudono più lo squelch e il DCS si apre prima."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Crea il tuo firmware: spunta ciò che vuoi e il programma per Windows lo crea.",
+              "Cerca ovunque, modifica con un clic, menu con il tasto destro.",
+              "Apri i file di CHIRP e importa sistemi DMR trunked da RadioReference.",
+              "I codeplug di due radio non possono più mescolarsi."
+            ]
+          },
+          {
+            "title": "Cambiato o tolto",
+            "items": [
+              "I menu della radio sono solo in inglese e spagnolo. Francese e italiano restano nella CPS e nell'app.",
+              "Le bande cellulari statunitensi non si possono più sintonizzare.",
+              "Settings > Talk & listen ora si chiama Listening, e le impostazioni degli avvisi hanno una pagina propria."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.7.0",
+        "lead": "Kemas kini terbesar setakat ini: lebih banyak untuk didengar, senarai amaran, dan firmware yang boleh anda susun sendiri.",
+        "groups": [
+          {
+            "title": "Baharu untuk didengar",
+            "items": [
+              "Panggilan P25 Phase 2 pada sistem trunked, turut dirakam dan masuk dalam log panggilan. Eksperimen.",
+              "System Fusion (YSF) pada pengulang radio amatur, kedua-dua jenis suara. Eksperimen.",
+              "Motorola Capacity Plus, satu tapak. Eksperimen.",
+              "Bot, mesej pesawat dan pager, masing-masing dengan halaman sendiri di bawah Tools. Eksperimen.",
+              "Halaman radio FM dengan pratetap dan nama stesen."
+            ]
+          },
+          {
+            "title": "Amaran",
+            "items": [
+              "Tools > Alerts menyimpan panggilan pager, kecemasan P25 dan amaran cuaca. Setiap jenis mempunyai bunyi, warna dan tempoh di skrin sendiri.",
+              "Radio cuaca Amerika Syarikat: radio memahami amaran berkod pada saluran NOAA. Selepas kemas kini, peringatan dan amaran dihidupkan. Ubahnya di Settings > Alerts.",
+              "Saluran boleh kekal senyap sehingga panggilan pagernya tiba. Panggilan yang dihantar sebagai ton sentuh juga berfungsi, dan radio boleh mempelajari ton pager."
+            ]
+          },
+          {
+            "title": "Imbasan dan kegunaan harian",
+            "items": [
+              "Satu imbasan merentas beberapa zon, saluran trunked P25 dalam imbasan, dan halaman spektrum.",
+              "Saluran FM dan jalur udara boleh dirakam. Eksperimen.",
+              "Batu dan kaki, kod 10, bunyi kekunci yang lebih lembut, kata laluan codeplug, dan permulaan selamat selepas ranap."
+            ]
+          },
+          {
+            "title": "Dibaiki",
+            "items": [
+              "Trunking P25: panggilan yang diumumkan semasa radio sibuk tidak lagi terlepas.",
+              "DMR: panggilan biasa tidak lagi disenyapkan kerana disangka disulitkan, dan panggilan pada slot masa yang satu lagi tidak lagi dimainkan.",
+              "FM: suara yang kuat tidak lagi menutup squelch, dan DCS terbuka lebih cepat."
+            ]
+          },
+          {
+            "title": "CPS dan aplikasi",
+            "items": [
+              "Bina firmware anda sendiri: tandakan apa yang anda mahu, dan program Windows membuatnya.",
+              "Cari semuanya, sunting dengan satu klik, menu klik kanan.",
+              "Buka fail CHIRP, dan import sistem trunked DMR daripada RadioReference.",
+              "Codeplug dua radio tidak lagi boleh bercampur."
+            ]
+          },
+          {
+            "title": "Diubah atau dibuang",
+            "items": [
+              "Menu radio hanya dalam bahasa Inggeris dan Sepanyol. Bahasa Perancis dan Itali kekal dalam CPS dan aplikasi.",
+              "Jalur selular Amerika Syarikat tidak lagi boleh ditala.",
+              "Settings > Talk & listen kini dinamakan Listening, dan tetapan amaran mempunyai halaman sendiri."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.7.0",
+        "lead": "Największa jak dotąd aktualizacja: więcej do słuchania, lista alertów i oprogramowanie, które możesz złożyć samodzielnie.",
+        "groups": [
+          {
+            "title": "Nowe rzeczy do słuchania",
+            "items": [
+              "Połączenia P25 Phase 2 w systemach trankingowych, także nagrywane i w dzienniku połączeń. Eksperymentalne.",
+              "System Fusion (YSF) na przemiennikach krótkofalarskich, oba rodzaje głosu. Eksperymentalne.",
+              "Motorola Capacity Plus, jedna stacja. Eksperymentalne.",
+              "Statki, wiadomości z samolotów i pagery, każde z własną stroną w Tools. Eksperymentalne.",
+              "Strona radia FM z zapamiętanymi stacjami i ich nazwami."
+            ]
+          },
+          {
+            "title": "Alerty",
+            "items": [
+              "Tools > Alerts przechowuje wywołania, alarmy P25 i alerty pogodowe. Każdy rodzaj ma własny dźwięk, kolor i czas wyświetlania na ekranie.",
+              "Amerykańskie radio pogodowe: radio rozumie zakodowane alerty na kanałach NOAA. Po aktualizacji zapowiedzi zagrożeń i ostrzeżenia są włączone. Zmienisz to w Settings > Alerts.",
+              "Kanał może milczeć, dopóki nie przyjdzie jego wywołanie. Działają też wywołania wysyłane tonami DTMF, a radio może uczyć się tonów pagerów."
+            ]
+          },
+          {
+            "title": "Skanowanie i codzienne użycie",
+            "items": [
+              "Jedno skanowanie przez kilka stref, trankingowe kanały P25 w skanowaniu i strona widma.",
+              "Można nagrywać kanały FM i pasma lotniczego. Eksperymentalne.",
+              "Mile i stopy, 10-codes, łagodniejsze dźwięki klawiszy, hasło codeplugu i bezpieczny start po zawieszeniach."
+            ]
+          },
+          {
+            "title": "Poprawki",
+            "items": [
+              "Trunking P25: połączenia ogłaszane, gdy radio jest zajęte, nie są już gubione.",
+              "DMR: jawne połączenia nie są już wyciszane jako szyfrowane, a połączenie z drugiej szczeliny nie jest już odtwarzane.",
+              "FM: głośne głosy nie zamykają już blokady szumów, a DCS otwiera ją szybciej."
+            ]
+          },
+          {
+            "title": "CPS i aplikacja",
+            "items": [
+              "Zbuduj własne oprogramowanie: zaznacz, co chcesz, a program dla Windows je utworzy.",
+              "Wyszukiwanie wszystkiego, edycja jednym kliknięciem, menu pod prawym przyciskiem myszy.",
+              "Otwieranie plików CHIRP i import trankingowych systemów DMR z RadioReference.",
+              "Codeplugi dwóch radiotelefonów nie mogą się już pomieszać."
+            ]
+          },
+          {
+            "title": "Zmienione lub usunięte",
+            "items": [
+              "Menu radia są tylko po angielsku i hiszpańsku. Francuski i włoski zostają w CPS i aplikacji.",
+              "Nie można już stroić amerykańskich pasm komórkowych.",
+              "Settings > Talk & listen nazywa się teraz Listening, a ustawienia alertów mają własną stronę."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.7.0",
+        "lead": "A maior atualização até agora: mais coisas para ouvir, uma lista de alertas e um firmware que você mesmo pode montar.",
+        "groups": [
+          {
+            "title": "Novidades para ouvir",
+            "items": [
+              "Chamadas P25 Phase 2 em sistemas troncalizados, também gravadas e no registro de chamadas. Experimental.",
+              "System Fusion (YSF) em repetidores de radioamador, nos dois tipos de voz. Experimental.",
+              "Motorola Capacity Plus, um site. Experimental.",
+              "Barcos, mensagens de aeronaves e pagers, cada um com sua própria página em Tools. Experimental.",
+              "Uma página de rádio FM com memórias e nomes das estações."
+            ]
+          },
+          {
+            "title": "Alertas",
+            "items": [
+              "Tools > Alerts guarda acionamentos, emergências P25 e alertas de tempo. Cada tipo tem seu próprio som, cor e tempo na tela.",
+              "Rádio meteorológico dos EUA: o rádio entende os alertas codificados dos canais NOAA. Depois da atualização, os alertas e avisos ficam ligados. Mude isso em Settings > Alerts.",
+              "Um canal pode ficar mudo até chegar o acionamento dele. Acionamentos por tons DTMF também funcionam, e o rádio pode aprender tons de pager."
+            ]
+          },
+          {
+            "title": "Varredura e uso diário",
+            "items": [
+              "Uma só varredura em várias zonas, canais P25 troncalizados na varredura e uma página de espectro.",
+              "Canais FM e de banda aérea podem ser gravados. Experimental.",
+              "Milhas e pés, códigos 10, sons de tecla mais suaves, senha do codeplug e um início seguro depois de travamentos."
+            ]
+          },
+          {
+            "title": "Correções",
+            "items": [
+              "Trunking P25: chamadas anunciadas enquanto o rádio está ocupado não se perdem mais.",
+              "DMR: chamadas abertas não são mais silenciadas como se fossem criptografadas, e uma chamada no outro timeslot não é mais tocada.",
+              "FM: vozes altas não fecham mais o squelch, e o DCS abre mais cedo."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Monte seu próprio firmware: marque o que quer, e o programa para Windows o cria.",
+              "Procure qualquer coisa, edite com um clique e use menus com o botão direito.",
+              "Abra arquivos do CHIRP e importe sistemas DMR troncalizados do RadioReference.",
+              "Codeplugs de dois rádios não podem mais se misturar."
+            ]
+          },
+          {
+            "title": "Alterado ou removido",
+            "items": [
+              "Os menus do rádio estão só em inglês e espanhol. Francês e italiano continuam no CPS e no app.",
+              "As bandas de celular dos EUA não podem mais ser sintonizadas.",
+              "Settings > Talk & listen agora se chama Listening, e os ajustes de alertas têm página própria."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.7.0",
+        "lead": "Самое большое обновление на сегодня: больше возможностей для прослушивания, список оповещений и прошивка, которую можно собрать самому.",
+        "groups": [
+          {
+            "title": "Что ещё можно слушать",
+            "items": [
+              "Вызовы P25 Phase 2 в транкинговых системах, в том числе с записью и в журнале вызовов. Эксперимент.",
+              "System Fusion (YSF) на любительских ретрансляторах, оба вида голоса. Эксперимент.",
+              "Motorola Capacity Plus, один сайт. Эксперимент.",
+              "Суда, сообщения самолётов и пейджеры, у каждого своя страница в Tools. Эксперимент.",
+              "Страница FM-радио с памятью станций и их названиями."
+            ]
+          },
+          {
+            "title": "Оповещения",
+            "items": [
+              "Tools > Alerts хранит тоновые вызовы, экстренные вызовы P25 и оповещения о погоде. У каждого вида свой звук, цвет и время показа на экране.",
+              "Погодное радио США: рация понимает кодированные оповещения на каналах NOAA. После обновления включены оповещения об угрозах и предупреждения. Это меняется в Settings > Alerts.",
+              "Канал может молчать, пока не придёт его вызов. Вызовы тональным набором тоже работают, а рация может запоминать пейджерные тоны."
+            ]
+          },
+          {
+            "title": "Сканирование и повседневное использование",
+            "items": [
+              "Одно сканирование по нескольким зонам, транкинговые каналы P25 в сканировании и страница спектра.",
+              "Можно записывать каналы FM и авиадиапазона. Эксперимент.",
+              "Мили и футы, 10-коды, более мягкие звуки клавиш, пароль кодплага и безопасный запуск после сбоев."
+            ]
+          },
+          {
+            "title": "Исправлено",
+            "items": [
+              "Транкинг P25: вызовы, объявленные, пока рация занята, больше не пропускаются.",
+              "DMR: открытые вызовы больше не глушатся как зашифрованные, а вызов на другом таймслоте больше не играет.",
+              "FM: громкие голоса больше не закрывают шумоподавитель, а DCS открывается быстрее."
+            ]
+          },
+          {
+            "title": "CPS и приложение",
+            "items": [
+              "Соберите свою прошивку: отметьте, что нужно, и программа для Windows соберёт её.",
+              "Поиск по всему, правка одним щелчком, меню по правой кнопке мыши.",
+              "Открывайте файлы CHIRP и импортируйте транкинговые системы DMR из RadioReference.",
+              "Кодплаги двух раций больше не могут перепутаться."
+            ]
+          },
+          {
+            "title": "Изменено или убрано",
+            "items": [
+              "Меню рации теперь только на английском и испанском. Французский и итальянский остаются в CPS и приложении.",
+              "Диапазоны сотовой связи США больше нельзя настроить.",
+              "Settings > Talk & listen теперь называется Listening, а у настроек оповещений своя страница."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.7.0",
+        "lead": "Najveće ažuriranje dosad: više toga za slušanje, lista upozorenja i firmver koji možete sami sastaviti.",
+        "groups": [
+          {
+            "title": "Novo za slušanje",
+            "items": [
+              "P25 Phase 2 pozivi na trunking sistemima, uz snimanje i upis u dnevnik poziva. Eksperimentalno.",
+              "System Fusion (YSF) na radio-amaterskim repetitorima, obe vrste glasa. Eksperimentalno.",
+              "Motorola Capacity Plus, jedna lokacija. Eksperimentalno.",
+              "Brodovi, poruke aviona i pejdžeri, svako sa svojom stranicom pod Tools. Eksperimentalno.",
+              "Stranica FM radija s memorisanim stanicama i nazivima stanica."
+            ]
+          },
+          {
+            "title": "Upozorenja",
+            "items": [
+              "Tools > Alerts čuva dojave, P25 hitne slučajeve i vremenska upozorenja. Svaka vrsta ima svoj zvuk, boju i vreme na ekranu.",
+              "Američki vremenski radio: radio razume kodirana upozorenja na NOAA kanalima. Posle ažuriranja najave i upozorenja su uključeni. To menjate pod Settings > Alerts.",
+              "Kanal može da ćuti dok ne stigne njegova dojava. Rade i dojave poslate tonovima tastature, a radio može i da nauči pejdžerske tonove."
+            ]
+          },
+          {
+            "title": "Skeniranje i svakodnevna upotreba",
+            "items": [
+              "Jedno skeniranje preko više zona, P25 trunking kanali u skeniranju i stranica sa spektrom.",
+              "FM i avio kanali mogu da se snimaju. Eksperimentalno.",
+              "Milje i stope, 10-kodovi, blaži zvuci tastera, lozinka za codeplug i bezbedno pokretanje posle rušenja."
+            ]
+          },
+          {
+            "title": "Ispravljeno",
+            "items": [
+              "P25 trunking: pozivi objavljeni dok je radio zauzet više se ne propuštaju.",
+              "DMR: nešifrovani pozivi više se ne utišavaju kao šifrovani, a poziv na drugom vremenskom slotu više se ne pušta.",
+              "FM: glasni glasovi više ne zatvaraju skvelč, a DCS se otvara brže."
+            ]
+          },
+          {
+            "title": "CPS i aplikacija",
+            "items": [
+              "Napravite svoj firmver: označite šta želite, a Windows program ga pravi.",
+              "Pretraga svega, izmene jednim klikom, meniji na desni klik.",
+              "Otvaranje CHIRP datoteka i uvoz DMR trunking sistema sa RadioReference.",
+              "Codeplug-ovi dva radija više ne mogu da se pomešaju."
+            ]
+          },
+          {
+            "title": "Promenjeno ili uklonjeno",
+            "items": [
+              "Meniji radija su samo na engleskom i španskom. Francuski i italijanski ostaju u CPS-u i aplikaciji.",
+              "Američki opsezi mobilne telefonije više ne mogu da se podese.",
+              "Settings > Talk & listen sada se zove Listening, a podešavanja upozorenja imaju svoju stranicu."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "sm00Z-3.6.10",
       "date": "2026-12-27",
       "firmware": "sm00Z v3.6.10",

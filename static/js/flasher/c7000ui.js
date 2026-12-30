@@ -18,32 +18,32 @@
 import { lastBackup, noteBackup } from "./lastbackup.js?v=91cb78935d";
 import { h, t, notice, button, panel, progressBar, logBox, download, filePicker, localTime, partNames, date as dateOf } from "./dom.js?v=6342bea025";
 import { hex, sha256, sleep } from "./bytes.js?v=b13dcbcbc9";
-import { SerialStream, Link, CableError, probe, serialSupported, serialApi, knownRadioPort, grantedPorts } from "./link.js?v=85edcb0011";
-import { Stub, stubImages, univForBoard, StubError, DONE_LED, MEM, ROM_REPEAT, hasRomFlag } from "./stub.js?v=06fa9487aa";
-import * as c7 from "./c7000.js?v=f5763e9eea";
-import { openVendorFile, describe as describeVendorFile, analysisCandidate, whyNot } from "./vendorfile.js?v=cd68fb795a";
+import { SerialStream, Link, CableError, probe, serialSupported, serialApi, knownRadioPort, grantedPorts } from "./link.js?v=20c2d8d6ad";
+import { Stub, keepWriting, stubImages, univForBoard, StubError, DONE_LED, MEM, ROM_REPEAT, hasRomFlag } from "./stub.js?v=283276bb1b";
+import * as c7 from "./c7000.js?v=a7b2a3c1be";
+import { openVendorFile, describe as describeVendorFile, analysisCandidate, whyNot } from "./vendorfile.js?v=0dad750364";
 import { pickProblem } from "./explain.js?v=0c86cd940a";
-import { upgradeSlot } from "./c7000v1.js?v=fff8f9c51c";
+import { upgradeSlot } from "./c7000v1.js?v=6f3d5ef498";
 import { radioTop, hasNoScreen } from "./radiotop.js?v=271655485f";
 import { putBlob, getBlob } from "./codecsave.js?v=fd733d551d";
-import { makeBundle, describeFirmware, bundleName } from "./backup.js?v=6d26d58648";
+import { makeBundle, describeFirmware, bundleName } from "./backup.js?v=b01059bad8";
 import { register } from "./backends.js?v=baeaadb17d";
-import { makeStockRoutes, variantVerdict, noCodecNotice } from "./iapui.js?v=7652207141";
+import { makeStockRoutes, variantVerdict, noCodecNotice } from "./iapui.js?v=75c50253b7";
 import { confirmNoCodec } from "./nocodec.js?v=f701e033a5";
 import { versionText, writable } from "./variant.js?v=aaf5930a92";
-import { Usmart, stockVersion, stockName } from "./usmart.js?v=55f569787f";
+import { Usmart, stockVersion, stockName } from "./usmart.js?v=c68a512e91";
 import { Iap, checkInstallImage } from "./iap.js?v=d9431d6372";
 import { inApp, appInfo, appBusy } from "./phoneapp.js?v=c8dfc01679";
-import { BfLoader } from "./bfloader.js?v=03c02dd674";
-import { errorNotice, reportLine, reportButton } from "../report.js?v=f9658e4af1";
+import { BfLoader } from "./bfloader.js?v=2350f57ae1";
+import { errorNotice, reportLine, reportButton } from "../report.js?v=b6c9c1dc82";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { fromSerialInfo, isCh340 } from "./adapter.js?v=e1ea74631d";
+import { fromSerialInfo, isCh340, CABLES } from "./adapter.js?v=d8f3b5cc29";
 import * as first from "./firstinstall.js?v=910be86e72";
 import { inCps } from "../program.js?v=e6fda6b9c6";
-import * as crumbs from "./trail.js?v=39b1e606af";
+import * as crumbs from "./trail.js?v=2e5d116e3a";
 
 // USB-serial chips found in programming cables (tools/serial_loader.py USB_SERIAL), for the port chooser
-export const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B].map((usbVendorId) => ({ usbVendorId }));
+export { CABLES };
 const CH340 = 0x1A86;
 const ROM_WAIT = 180000;		// how long the page listens for the boot ROM per try
 const BOOT_MS = 9000;			// a soft reset to sm00Z Firmware answering its debug link (bench 2026-10-15: 8-9 s)
@@ -171,6 +171,16 @@ async function stale(c, { ask = false } = {}) {
 	return dead;
 }
 
+// sm00Z: what the session read from one radio, or was told about it. Another radio on the cable (its ID differs, or can't be
+// read) starts without all of it: checked, backed up and agreed to again
+const OF_ONE_RADIO = ["progmem", "q128", "slot", "slotBytes", "analysis", "decision", "backupSaved", "backupName", "backupSha", "backupPath", "calArea", "calFound",
+	"calMissing", "calCopies", "nandEcc", "first", "stockSure", "kindSeen", "repairOk", "autoRead", "autoNext", "autoWrite", "result"];
+function otherRadio(c, answered) {
+	diag.note("another radio on the cable, or one without an ID: checked from the start");
+	for (const k of OF_ONE_RADIO) c[k] = null;
+	if (!answered) c.rfoundry = null;	// (kept when it is this radio that just answered as sm00Z Firmware)
+}
+
 async function openCable(any = false) {
 	const c = session();
 	if (c.stream) return c.stream;
@@ -206,8 +216,21 @@ export function cableBanner(a = S().adapter) {
 // replaceChildren() would print a null part as "null"
 const fill = (el, ...parts) => el.replaceChildren(...parts.filter(Boolean));
 
+// sm00Z: the cable's port again after its device went away in the middle of a write (Stub.reconnect), without a chooser:
+// that port itself first, then the others with its USB ids, one for each try. Throws until one is back
+async function reopenCable(c) {
+	if (S().fakeC7) return (c.stream = S().fakeC7.stream);
+	c.cablePort ??= c.stream?.port;		// the radio's own, not another one a try opened
+	const like = (p) => ["usbVendorId", "usbProductId"].every((k) => p.getInfo()[k] === c.portInfo?.[k]);
+	const ports = (await grantedPorts(CABLES)).filter(like).sort((a, b) => (b === c.cablePort) - (a === c.cablePort));
+	if (!ports.length) throw new Error("the cable's port is not back yet");
+	c.reopens = (c.reopens ?? -1) + 1;
+	c.stream = await SerialStream.open(ports[c.reopens % ports.length]);
+	return c.stream;
+}
+
 // the chips a programming cable has: the boot ROM errors name the cable by it (never "radio USB")
-const USB_SERIAL = new Set(["FTDI", "CH340", "CP210x", "PL2303"]);
+const USB_SERIAL = new Set(["FTDI", "CH340", "CP210x", "PL2303", "AIOC"]);
 
 // A loader for the next way in. The session holds it only once it answered (connectPanel ready()): a stub made for a
 // boot ROM load that failed was taken for a running one, and the backup step then asked it seven times for every
@@ -215,7 +238,7 @@ const USB_SERIAL = new Set(["FTDI", "CH340", "CP210x", "PL2303"]);
 const mkStub = () => {
 	const c = session();
 	c.stub = null;
-	const stub = new Stub(c.stream, { log: (l) => c.log.add(l), cable: USB_SERIAL.has(S().adapter?.chip) ? S().adapter.chip : "" });
+	const stub = new Stub(c.stream, { log: (l) => c.log.add(l), cable: USB_SERIAL.has(S().adapter?.chip) ? S().adapter.chip : "", reopen: () => reopenCable(c) });
 	stub.size.progmem = progSize();
 	stub.size[dataMem()] = c7.dataMemSize(S().radio, dataMem(), MEM[dataMem()].size);
 	return stub;
@@ -324,6 +347,7 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 
 	// a stub from an earlier run, then sm00Z Firmware, then the boot ROM
 	const find = async () => {
+		c.answered = false;	// sm00Z: whether c.rfoundry is the answer of the radio on the cable now
 		show({ led: "off", screen: "any", note: t("flash.c7.visual.cable") }, h("p", { class: "muted c7-big" }, t("flash.c7.connect.looking")));
 		try {
 			const stub = mkStub();
@@ -335,6 +359,7 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 			const p = await probe(link);
 			if (p) {
 				c.rfoundry = p;
+				c.answered = true;
 				if (!S().board.debuglink_names.includes(p.board))
 					return cableStep({ text: t("flash.err.wrong_board", { board: p.board, name: S().board.name }) });
 				const offer = await Stub.n2ugsOffer(link);
@@ -357,6 +382,8 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 	// (the stub goes in through it), or nothing answers (update mode, or the first stage's power-on window for a sm00Z Firmware
 	// that does not answer)
 	const toIap = onUpdateMode && updateMode() && (() => {
+		if (c.seen) otherRadio(c, false);	// sm00Z: nothing says which radio it is in this mode
+		c.uid = null;
 		c.how = "iap";
 		onUpdateMode();
 	});
@@ -561,7 +588,8 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 	};
 
 	// The stub runs (st answered): the LED, both chips, which radio this is. From here the session holds it
-	const ready = async (how, st) => {
+	// still: the loader of an earlier step still runs, so it is the same radio
+	const ready = async (how, st, still = false) => {
 		// a wait or a load from a panel the user left ends here (show() draws nothing then, and the session may have
 		// dropped its cable)
 		if (gone() || !st || !c.stream) return;
@@ -575,11 +603,15 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 			await st.setupLed(led.red, led.green);
 			c.jedec = { progmem: await st.checkId("progmem"), [dataMem()]: await st.checkId(dataMem()) };
 			// sm00Z: which DM-32UV this is, for its backups (sm00Z Rescue)
+			const was = c.seen ? c.uid : undefined;
 			c.uid = boardId() === "dm32" ? await st.uniqueId("q128").catch(() => null) : null;
+			if (was !== undefined && !still && (!c.uid || c.uid !== was)) otherRadio(c, c.answered);
+			c.seen = true;
 			// sm00Z Firmware named the radio already; otherwise the bootloader's ID string does (48 KB, a few seconds). A radio
 			// whose loader has no ID string is the one the page was told
-			c.model = c.rfoundry || !C().boards[boardId()].bootloader_id ? boardId()
-				: c7.bootloaderModel(C(), c.progmem || (await st.dump("progmem", 0, C().app_start)));
+			// (read from the radio each time, never from what an earlier one left here)
+			if (!still || !c.model) c.model = c.rfoundry || !C().boards[boardId()].bootloader_id ? boardId()
+				: c7.bootloaderModel(C(), await st.dump("progmem", 0, C().app_start));
 			if (c.model && c.model !== boardId()) {
 				const other = Object.values(S().data.radios).find((r) => r.flash.board === c.model);
 				show({ led: "wait", screen }, notice(t("flash.c7.connect.wrong_radio", { name: S().radio.name, other: other?.name || c.model }), "bad"));
@@ -618,7 +650,7 @@ function connectPanel(onReady, { onUpdateMode = null, restart = false } = {}) {
 		// already connected (back from a later step): check the stub still answers
 		const st = c.stub;
 		c.leaveRead?.abort();	// Back from the check step while it reads: that read stops first
-		Promise.resolve(c.readDone).then(() => quiet(c)).then(() => st.attach()).then((ok) => (ok ? ready(t("flash.c7.connect.still"), st) : cableStep()), () => cableStep());
+		Promise.resolve(c.readDone).then(() => quiet(c)).then(() => st.attach()).then((ok) => (ok ? ready(t("flash.c7.connect.still"), st, true) : cableStep()), () => cableStep());
 	} else if (c.stream) find();	// the update task opened the cable and met sm00Z Firmware already (adoptCable)
 	else {
 		cableStep(c.dropped ? { text: t("flash.c7.connect.lost") } : null);
@@ -1447,12 +1479,16 @@ export function writeView() {
 		try {
 			await quiet(c);	// a size count still running (backupView) ends before the write uses the stub
 			if (!(await c.stub.attach())) throw new StubError(t("flash.c7.write.lost"));
-			const res = await installWrite(c.stub, C(), boardId(), start, data, (a, st) => {
-				map.set(a, st);
-				if (st === "todo") todo++;
-				if (st === "written") { done++; ctx.flashMark(started, "first_byte"); }
-				prog.set(done, todo, t("flash.c7.write.writing", { done, todo }));
-			});
+			const res = await keepWriting(c.stub, () => {
+				todo = done = 0;
+				prog.set(0, 1, t("flash.c7.write.link"));
+				return installWrite(c.stub, C(), boardId(), start, data, (a, st) => {
+					map.set(a, st);
+					if (st === "todo") todo++;
+					if (st === "written") { done++; ctx.flashMark(started, "first_byte"); }
+					if (st !== "same" && st !== "todo") prog.set(done, todo, t("flash.c7.write.writing", { done, todo }));
+				});
+			}, { onAgain: (n, max) => prog.set(done, todo || 1, t("flash.c7.write.again_by_itself", { n, max })) });
 			ctx.flashMark(started, "last_byte");
 			prog.set(1, 1, t("flash.c7.write.verified"));
 			c.log.add(`written ${res.written} sectors, ${res.same} unchanged, all verified by CRC`);
@@ -1617,8 +1653,8 @@ async function bringChannels(c, status, left) {
 	let m, tr, conv;
 	const from = c.calArea ? "backup" : "radio";
 	try {
-		m = await import("./migrate.js?v=d5614541fd");
-		const { CpsSerial } = await import("../codeplug/transport.js?v=21a5558aa3");
+		m = await import("./migrate.js?v=066b7564ef");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=aea23ee6b5");
 		tr = new CpsSerial(c.stream, { cable: true });
 		let stock = c.calArea;
 		if (!stock) {
@@ -1627,7 +1663,9 @@ async function bringChannels(c, status, left) {
 			if (!r.complete) throw new Error(`stock area read stopped at ${r.data.length}`);
 			stock = r.data;
 		}
-		conv = m.convertPagedStock(stock);
+		// sm00Z: a radio with a codeplug store takes more channels, zones and contacts than the open-firmware layout
+		const large = await tr.identify(Object.values(S().data.radios)).then(() => !!tr.store?.limits, () => false);
+		conv = m.convertPagedStock(stock, { large });
 	} catch (e) {
 		diag.error("flash/c7 channels read", e);
 		prog.el.remove();
@@ -1692,8 +1730,8 @@ async function moveToStore(c, status, left) {
 	if (S().task !== "update" || !S().radio.codeplug || !c.stream || S().fakeC7) return;
 	const box = h("div");
 	try {
-		const { CpsSerial } = await import("../codeplug/transport.js?v=21a5558aa3");
-		const { offerMove } = await import("./storemove.js?v=19f20a0248");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=aea23ee6b5");
+		const { offerMove } = await import("./storemove.js?v=e331a2ffbf");
 		const tr = new CpsSerial(c.stream, { cable: true });
 		tr.knownRadios = Object.values(S().data.radios);
 		await tr.identify(tr.knownRadios);
@@ -1849,20 +1887,23 @@ export function restoreView() {
 	}
 	diag.note("restore bundle", { progmem: true, vendor: !!vendor, parts: [...S().bundle.parts.keys()].join(",") });
 	// a radio that answers nothing else gets the backup through the vendor update mode
-	const fileKind = vendor && guarded() ? first.stockKind(pm).kind : null;
-	// Baofeng's file is for one kind of radio only: which one this is comes from its firmware, or from this computer's notes
+	const from = meta.radio.chip?.uid || null, own = !vendor && !!from && from === c.uid;
+	const doubt = guarded() && !own, sureOf = () => c.stockSure === S().bundle;
+	const fileKind = doubt ? first.stockKind(pm).kind || (vendor ? null : first.noted(from, notes())?.kind || null) : null;
+	// Baofeng's file is for one kind of radio only, and so is another radio's backup: which one this is comes from its firmware, or
+	// from this computer's notes
 	const sure = (why, then) => {
 		let yes = false;
-		const on = button(t("flash.nav.to_write"), () => { if (yes) { c.stockSure = true; then(); } }, { primary: true, disabled: true });
+		const on = button(t("flash.nav.to_write"), () => { if (yes) { c.stockSure = S().bundle; then(); } }, { primary: true, disabled: true });
 		S().forward(on);
-		return h("div", { class: "notice action", id: "stock-sure" }, h("p", {}, h("b", {}, t("flash.first.stock_ask_title"))), h("p", {}, why),
+		return h("div", { class: "notice action", id: "stock-sure" }, h("p", {}, h("b", {}, t(vendor ? "flash.first.stock_ask_title" : from && c.uid ? "flash.first.backup_other" : "flash.first.backup_unsure"))), why ? h("p", {}, why) : null,
 			h("label", { class: "toggle first-agree" }, h("input", { type: "checkbox", "data-agree": "stock", onchange: (e) => { yes = e.target.checked; on.disabled = !yes; } }),
 				h("span", {}, t("flash.first.stock_sure")), h("span")));
 	};
 	const askWhy = () => t(fileKind ? `flash.first.stock_ask_${fileKind}` : "flash.first.stock_ask_unknown");
-	if (vendor && guarded() && !c.stockSure) out.append(notice(t("flash.first.stock_backup_first"), "info"));
+	if (vendor && doubt && !sureOf()) out.append(notice(t("flash.first.stock_backup_first"), "info"));
 	if (c.how === "iap" && c.stream) {
-		if (vendor && guarded() && !c.stockSure) {
+		if (doubt && !sureOf()) {
 			out.append(sure(askWhy(), () => ctx.render()));
 			return out;
 		}
@@ -1893,18 +1934,22 @@ export function restoreView() {
 			await quiet(c);	// a size count still running (backupView) ends before the restore uses the stub
 			const model = c7.bootloaderModel(C(), pm);
 			if (model && model !== boardId()) throw new Error(t("flash.c7.restore.other_radio"));
-			let todo = 0, done = 0;
+			let todo = 0, done = 0, slotState;
 			// the codec's space, which a restore right after an install finds as the backup has it: the result says so
 			const [slot0, slot1] = C().boards[boardId()].slot;
-			const slotState = { todo: 0, same: 0 };
-			// a protected sector keeps what the radio has, whatever the backup holds
-			const res = await restoreWrite(c.stub, C(), boardId(), pm, (a, st) => {
-				map.set(a, st === "kept" ? "boot" : st);
-				if (a >= slot0 && a < slot1 && st in slotState) slotState[st]++;
-				if (st === "todo") todo++;
-				if (st === "written") { done++; ctx.flashMark(started, "first_byte"); }
-				prog.set(done, todo, t("flash.c7.write.writing", { done, todo }));
-			});
+			const res = await keepWriting(c.stub, () => {
+				todo = done = 0;
+				slotState = { todo: 0, same: 0 };
+				prog.set(0, 1, t("flash.c7.write.link"));
+				// a protected sector keeps what the radio has, whatever the backup holds
+				return restoreWrite(c.stub, C(), boardId(), pm, (a, st) => {
+					map.set(a, st === "kept" ? "boot" : st);
+					if (a >= slot0 && a < slot1 && st in slotState) slotState[st]++;
+					if (st === "todo") todo++;
+					if (st === "written") { done++; ctx.flashMark(started, "first_byte"); }
+					if (st !== "same" && st !== "todo") prog.set(done, todo, t("flash.c7.write.writing", { done, todo }));
+				});
+			}, { onAgain: (n, max) => prog.set(done, todo || 1, t("flash.c7.write.again_by_itself", { n, max })) });
 			ctx.flashMark(started, "last_byte");
 			prog.set(1, 1, t("flash.c7.write.verified"));
 			ctx.flashFinished(started);
@@ -1933,13 +1978,13 @@ export function restoreView() {
 		h("div", {}, cableBanner(), h("p", {}, romEntry(C(), boardId()) !== null ? t("flash.c7.restore.lead_rom")
 			: vendor ? t("flash.c7.restore.lead_vendor", { file: vendor }) : t("flash.c7.restore.lead")), prog.el, status, map.el), top.el)));
 	S().forward(go);
-	if (vendor && guarded() && !c.stockSure) {
+	if (doubt && !sureOf()) {
 		go.disabled = true;
 		(c.kindSeen ||= seeKind(c)).then((kind) => {
 			if (S().c7 !== c || !status.isConnected) return;
 			const fits = first.stockFits(kind, fileKind);
-			if (fits === "ok") { fill(status); go.disabled = false; return; }
-			if (fits === "ask") return fill(status, sure(askWhy(), () => ctx.render()));
+			if (fits === "ok" && vendor) { fill(status); go.disabled = false; return; }
+			if (fits !== "wrong") return fill(status, sure(fits === "ok" ? null : askWhy(), () => ctx.render()));
 			S().forward(button(t("flash.c7.restore.pick_file"), () => ctx.reset(), { primary: true }));
 			fill(status, h("div", { class: "notice bad", id: "stock-wrong" }, h("p", {}, h("b", {}, t("flash.first.stock_wrong_title"))), h("p", {}, t(`flash.first.stock_wrong_${kind}`)), h("p", {}, t("flash.first.stock_wrong_next"))));
 		}, (e) => { c.kindSeen = null; if (status.isConnected) fill(status, errorNotice(ctx.errorText(e)), retryHelp()); });

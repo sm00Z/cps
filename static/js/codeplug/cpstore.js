@@ -9,11 +9,11 @@
 
 import { crc32 } from "../flasher/bytes.js?v=b13dcbcbc9";
 import { CodeplugImage, EE, FL, isWide } from "./image.js?v=366cf1638f";
-import { decodeArea, dedupe, encodeArea, familyIndex, familyKey, KV_ADDR, KV_SIZE, KV_HDR, putArea } from "./kv.js?v=b27ad48704";
+import { decodeArea, dedupe, encodeArea, familyIndex, familyKey, KV_ADDR, KV_SIZE, KV_HDR, putArea } from "./kv.js?v=c63016a2a8";
 import {
 	channelAddr, channelUsed, CH_SIZE, contactAddr, CONTACT_SIZE, decodeContact, limitsOf, listStored, OLD_LIMITS, setChannelUsed,
 	setZoneUsed, storeList, zoneAddr, zoneLayout, zoneUsed, ZONE_RECORD,
-} from "./records.js?v=01092c7532";
+} from "./records.js?v=bd56aeb626";
 
 export const SECTOR = 4096;
 export const COPY_SECTORS = 512;	// one copy in the radio

@@ -12,6 +12,7 @@ const ask = (name) => async (...args) => {
 };
 const program = process.argv.find((a) => a.startsWith("--sm00z-program="))?.split("=")[1];
 contextBridge.exposeInMainWorld("sm00zProgram", program);
+ipcRenderer.on("download-done", (e, state) => window.postMessage({ sm00zDownload: state }, location.origin));
 if (location.pathname.startsWith("/rescue/app/")) contextBridge.exposeInMainWorld("rescue", { radios: ask("radios"), saveRadios: ask("save-radios"), library: ask("library"),
 	save: ask("save"), move: ask("move"), rename: ask("rename"), open: ask("open"), readBackup: ask("read-backup"), openFolder: ask("open-folder"),
 	chooseFolder: ask("choose-folder"), findBackups: ask("find-backups"), readFound: ask("read-found"), busy: ask("busy"), words: ask("words") });

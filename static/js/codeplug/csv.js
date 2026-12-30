@@ -6,14 +6,15 @@
 // their references cleared. A file may hold only some columns: the others keep their values. Problems come back as
 // {row, column, code, params}, and the page words them.
 
-import { unitHex } from "./mdcunits.js?v=43683ebd7c";
+import { unitHex } from "./mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "./mdctx.js?v=06f026cccc";
 import { parseFreq, parseTone, mhz } from "./fields.js?v=33f6aa5be1";
-import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN } from "./records.js?v=01092c7532";
-import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=3c89ba8560";
-import { setKind } from "./channelmodes.js?v=24452bacc0";
+import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN, recordable } from "./records.js?v=bd56aeb626";
+import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=3f12303f08";
+import { setKind } from "./channelmodes.js?v=4ded2715ff";
 import { dstarCallValid } from "./mode_dstar.js?v=be167b4ff5";
-import { kindName, retiredKind, RETIRED_KINDS } from "./modes.js?v=d15cce2821";
+import { kindName, kindRow, retiredKind, RETIRED_KINDS } from "./modes.js?v=e6021df9a1";
+import { YSF_KIND, DGID_MAX } from "./mode_ysf.js?v=e6bdc6858d";
 import { callOk } from "./mode_m17.js?v=26a460e50d";
 import { SCRAMBLER_KIND } from "./mode_nxdn.js?v=7492ae3cf5";
 
@@ -160,9 +161,9 @@ const MODES = { fm: "FM", dmr: "DMR", nxdn: "NXDN" };
 // A word a file may use for the mode, and the channel kind it means (0: a plain FM or DMR channel). Besides the
 // editor's own names these are the kind short names the editor itself exports (P25, P25T, T3, AM), so its own files
 // round-trip, and the stock CPS's Analog/Digital
-const MODE_WORDS = { fm: 0, dmr: 0, analog: 0, digital: 0, nxdn: 4, p25: 2, p25t: 3, t3: 1, am: 5, m17: 7, "d-star": 9, dstar: 9 };
+const MODE_WORDS = { fm: 0, dmr: 0, analog: 0, digital: 0, nxdn: 4, p25: 2, p25t: 3, t3: 1, am: 5, m17: 7, "d-star": 9, dstar: 9, ysf: 6, fusion: 6, "system fusion": 6, c4fm: 6 };
 const PLAIN_OF_WORD = { analog: "fm", digital: "dmr" };
-const MODE_ALLOWED = "FM, DMR, NXDN, NXDN Scrambler, P25, P25T, T3, AM, M17, D-STAR";
+const MODE_ALLOWED = "FM, DMR, NXDN, NXDN Scrambler, P25, P25T, T3, AM, M17, D-STAR, YSF";
 
 // A channel's mode, as a kind or a plain mode: a kind channel exports its kind's name (the base record stands in as
 // DMR, so MODES[mode] would read DMR for it), a plain one its mode. Setting it makes or unmakes the kind
@@ -197,6 +198,20 @@ const modeCol = {
 		const key = Object.keys(MODES).find((k) => MODES[k].toLowerCase() === v) ?? PLAIN_OF_WORD[v] ?? "dmr";
 		if (kind) setKind(m, r, kind);
 		else setKind(m, r, 0, key);
+	},
+};
+// sm00Z: the system a trunked channel belongs to, by name (or "#n"), among those of its type. Other channels have none: a
+// file from elsewhere may say something of its own there
+const fittingSystems = (r, m) => {
+	const type = r.kind ? kindRow(r.kind)?.module.systemType : null;
+	return type ? (m.systems ?? []).filter((s) => s.type === type) : null;
+};
+const systemCol = {
+	header: "System", aliases: ["Trunked System", "Trunk System"], key: "system",
+	get: (r, m) => (fittingSystems(r, m) ? refText(r.system, m.systems ?? []) : ""),
+	set: (r, s, m) => {
+		const fit = fittingSystems(r, m);
+		if (fit && s.trim()) r.system = findRef(s, fit);
 	},
 };
 const TYPES = Object.fromEntries(CALL_TYPES.map((k) => [k, k[0].toUpperCase() + k.slice(1)]));
@@ -429,6 +444,7 @@ export const TABLES = {
 			NUMBER(LIMITS.channels),
 			c("Name", "name", asName(LIMITS.name), undefined, ["Channel Name", "Channel"]),
 			modeCol,
+			systemCol,
 			c("RX Frequency (MHz)", "rxHz", asFreq(), (r) => mhz(r.rxHz), ["RX Frequency", "RX Freq", "Receive Frequency", "RX", "RX Frequency[MHz]"]),
 			c("TX Frequency (MHz)", "txHz", asFreq(), (r) => mhz(r.txHz), ["TX Frequency", "TX Freq", "Transmit Frequency", "TX", "TX Frequency[MHz]"]),
 			c("Power", "power", asWord(POWER, 0, 0, 10, { middle: 6 }), (r) => powerText(r.power), ["TX Power"]),
@@ -454,12 +470,29 @@ export const TABLES = {
 				if (!callOk(s)) throw new Bad("bad_value", { value: s, allowed: "A–Z, 0–9, / . - (1–9)" });
 				return s.toUpperCase();
 			}),
+			{ header: "YSF DG-ID", key: "rxDgid", aliases: ["DG-ID", "RX DG-ID"],
+				get: (r) => r.kind === YSF_KIND ? r.params?.rxDgid ?? 0 : "",
+				set: (r, s) => {
+					if (!s.trim()) return;
+					if (r.kind !== YSF_KIND) throw new Bad("bad_value", { value: s.trim(), allowed: "YSF" });
+					r.params = { ...r.params, rxDgid: asInt(0, DGID_MAX)(s) };
+				} },
 			{ header: "Accept Invalid CRC", key: "acceptBadCrc", aliases: [],
 				get: (r) => r.kind === 1 ? yesNo(r.acceptBadCrc) : "",
 				set: (r, s) => {
 					if (!s.trim()) return;
 					if (r.kind !== 1) throw new Bad("bad_value", { value: s, allowed: "T3" });
 					r.acceptBadCrc = asBool(s);
+				} },
+			{ header: "Hear Everything", key: "hearAll", aliases: [],	// sm00Z: a plain DMR channel's
+				get: (r) => r.mode === "dmr" && !r.kind ? yesNo(r.hearAll) : "",
+				set: (r, s) => {
+					if (s.trim()) r.hearAll = asBool(s);
+				} },
+			{ header: "Record Its Calls", key: "record", aliases: [],	// sm00Z: an FM or AM channel's
+				get: (r) => (recordable(r) ? yesNo(r.record) : ""),
+				set: (r, s) => {
+					if (s.trim()) r.record = asBool(s);
 				} },
 			dstarCol("D-STAR URCALL", "ur", ["URCALL"]),
 			dstarCol("D-STAR RPT1", "rpt1", ["RPT1"]),
@@ -488,11 +521,11 @@ export const TABLES = {
 				get: (r) => r.mode === "fm" && !r.kind ? yesNo(r.mdcDecode) : "",
 				set: (r, s) => { if (s.trim()) r.mdcDecode = asBool(s); } },
 			{ header: "RX Only", key: "rxOnly", aliases: ["Forbid TX"],
-				get: (r) => yesNo(r.kind === SCRAMBLER_KIND || ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, DSTAR_KIND].includes(r.kind) ? !r.tagTx : r.rxOnly)),
+				get: (r) => yesNo(r.kind === SCRAMBLER_KIND || ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, DSTAR_KIND, YSF_KIND].includes(r.kind) ? !r.tagTx : r.rxOnly)),
 				set: (r, s) => {
-					if ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, SCRAMBLER_KIND, DSTAR_KIND].includes(r.kind) && !s.trim()) return;
+					if ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, SCRAMBLER_KIND, DSTAR_KIND, YSF_KIND].includes(r.kind) && !s.trim()) return;
 					const rxOnly = asBool(s);
-					if ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, SCRAMBLER_KIND, DSTAR_KIND].includes(r.kind)) r.tagTx = !rxOnly;
+					if ([1, ...RETIRED_KINDS.map((k) => k.id), M17_KIND, SCRAMBLER_KIND, DSTAR_KIND, YSF_KIND].includes(r.kind)) r.tagTx = !rxOnly;
 					else r.rxOnly = rxOnly;
 				} },
 			{ header: "NXDN Scrambler Key ID", key: "scramblerKeyId", aliases: [],
@@ -625,7 +658,7 @@ export function importTable(m, text, table = detect(text)) {
 	const hasNumber = keys.has("number");
 	const old = m[table];
 	const taken = new Set();
-	const out = [];
+	const out = [], rowOf = new Map();	// rowOf: which row (from 1, the header's 0) each record came from
 	let added = 0, updated = 0;
 	for (let i = 1; i < rows.length; i++) {
 		const row = rows[i];
@@ -664,10 +697,18 @@ export function importTable(m, text, table = detect(text)) {
 		}
 		if (skip) continue;
 		if (table === "channels" && !work.kind) applyLowFm(m, work);
+		// sm00Z: a channel just made trunked has the first system that fits (setKind). Named one that isn't there it has none, and
+		// where the file names none and several fit, the report says which it got
+		if (table === "channels" && work.kind && (fresh || work.kind !== rec.kind)) {
+			const fit = fittingSystems(work, m) ?? [], named = (cell("system") ?? "").trim();
+			if (named && problems.some((p) => p.row === i + 1 && p.column === systemCol.header)) work.system = null;
+			else if (!named && fit.length > 1) problems.push({ row: i + 1, column: systemCol.header, code: "system_unsaid", params: { n: fit.length, name: work.system?.name ?? "" } });
+		}
 		Object.assign(rec, work);
 		if (fresh) added++;
 		else updated++;
 		out.push(rec);
+		rowOf.set(rec, i);
 	}
 	const gone = old.filter((x) => !taken.has(x));
 	remove(m, table, gone);
@@ -675,7 +716,7 @@ export function importTable(m, text, table = detect(text)) {
 	// rows the file numbered twice keep the first; the rest get free numbers
 	if (table !== "zones" && LIMITS[table]) assignNumbers(out, LIMITS[table]);
 	if (LIMITS[table] && out.length > LIMITS[table]) problems.push({ row: 0, column: "", code: "too_many", params: { max: LIMITS[table], count: out.length } });
-	return { table, added, updated, removed: gone.length, problems, unknown };
+	return { table, added, updated, removed: gone.length, problems, unknown, rowOf };
 }
 
 // Several tables (the .zip export): [{name, text}] in dependency order. Files that match no table are listed.

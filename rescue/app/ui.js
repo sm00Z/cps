@@ -4,16 +4,16 @@
 // folder and the list of known radios are the program's (main.js, through window.rescue from preload.js).
 // #sim (rescue/test/sim.js, not in the packaged program): a simulated radio, for the browser check.
 
-import { SerialStream } from "../../static/js/flasher/link.js?v=85edcb0011";
-import { Stub, StubError, ROM_REPEAT, SECTOR, stubImages } from "../../static/js/flasher/stub.js?v=06fa9487aa";
-import { usbSerialChip } from "../../static/js/flasher/adapter.js?v=e1ea74631d";
-import { serialApi } from "../../static/js/flasher/usbserial.js?v=3a79b5a2bd";
+import { SerialStream } from "../../static/js/flasher/link.js?v=20c2d8d6ad";
+import { Stub, StubError, ROM_REPEAT, SECTOR, stubImages } from "../../static/js/flasher/stub.js?v=283276bb1b";
+import { usbSerialChip } from "../../static/js/flasher/adapter.js?v=d8f3b5cc29";
+import { serialApi } from "../../static/js/flasher/usbserial.js?v=576cbf4bc4";
 import { inApp, mayWrite, appInfo, rescueHost } from "../../static/js/flasher/phoneapp.js?v=c8dfc01679";
 import { zip } from "../../static/js/flasher/zip.js?v=1a8b14e683";
 import { inCps, siteTop, recoveryWords } from "../../static/js/program.js?v=e6fda6b9c6";
 import { LANG, LANGS, t, choose } from "./words.js?v=5cea13341f";
 import * as L from "./library.js?v=27e7ea01bc";
-import * as R from "./rescue.js?v=e69dcc0b97";
+import * as R from "./rescue.js?v=c624deba2b";
 
 const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B].map((usbVendorId) => ({ usbVendorId }));
 const ROM_WAIT = 120000;

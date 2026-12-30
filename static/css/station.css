@@ -122,7 +122,7 @@ dialog.confirm { background: var(--surface); color: var(--text); border: 1px sol
 	--wb-sel: rgb(74 163 224 / 20%); --wb-sel-edge: #4aa3e0; --wb-mark-soft: rgb(74 163 224 / 22%);
 	--wb-shadow: 0 18px 40px -26px rgb(0 0 0 / 70%);
 	--m-fm: #6cb6ff; --m-am: #d9b26a; --m-dmr: #b39dfb; --m-p25: #3ec7b0; --m-nxdn: #f47fb6;
-	--m-dstar: #a3d65c; --m-m17: #ff8a65; --m-other: #a9bfce;
+	--m-dstar: #a3d65c; --m-m17: #ff8a65; --m-ysf: #ff8fa3; --m-other: #a9bfce;
 }
 :root[data-theme="light"] {
 	--wb-rail: #ffffff; --wb-sheet: #ffffff; --wb-raised: #eef5fa;
@@ -130,7 +130,7 @@ dialog.confirm { background: var(--surface); color: var(--text); border: 1px sol
 	--wb-sel: rgb(23 105 170 / 12%); --wb-sel-edge: #1769aa; --wb-mark-soft: rgb(23 105 170 / 16%);
 	--wb-shadow: 0 10px 26px -20px rgb(18 48 63 / 40%);
 	--m-fm: #1862ad; --m-am: #755412; --m-dmr: #5d40c4; --m-p25: #096a5b; --m-nxdn: #ab2a69;
-	--m-dstar: #426c12; --m-m17: #a63c19; --m-other: #4a6070;
+	--m-dstar: #426c12; --m-m17: #a63c19; --m-ysf: #a8213f; --m-other: #4a6070;
 }
 
 /* The page around it: a one-line title, the editor takes the rest of the window */
@@ -196,6 +196,22 @@ dialog.confirm { background: var(--surface); color: var(--text); border: 1px sol
 .ed-menu-list .btn { background: transparent; border-color: transparent; justify-content: flex-start; }
 .ed-menu-list .btn:hover { background: var(--wb-hover); }
 
+/* The search (editor/searchpart.js) */
+.ed-search { position: relative; flex: 1 1 15rem; max-width: 26rem; }
+.ed-find { width: 100%; min-height: 34px; padding: .3rem .8rem; border-radius: 9px; border: 1px solid var(--wb-line); background: var(--wb-raised); color: var(--text); font: inherit; font-size: .88rem; }
+.ed-found { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max(100%, 27rem); max-width: 92vw; max-height: min(70vh, 38rem); overflow: auto; padding: 6px;
+	background: var(--wb-sheet); border: 1px solid var(--wb-line-2); border-radius: 12px; box-shadow: 0 20px 40px -16px rgb(0 0 0 / 55%); }
+.ed-found[hidden] { display: none; }
+.ed-found-kind { padding: 8px 10px 3px; font-size: .74rem; font-weight: 500; color: var(--faint); }
+.ed-found-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ed-found-line:hover { background: var(--wb-hover); }
+.ed-found-line[aria-selected="true"] { background: var(--wb-sel); }
+.ed-found-note { color: var(--muted); font-size: .84rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-found-name { flex: none; max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-found-more { margin: 2px 10px 6px; }
+@keyframes ed-here { 0%, 60% { background-color: var(--wb-mark-soft); outline-color: var(--accent); } 100% { outline-color: transparent; } }
+.ed-here { outline: 2px solid transparent; outline-offset: 2px; border-radius: 8px; animation: ed-here 2.5s ease-out; }
+
 /* The rail */
 .ed-rail { background: var(--wb-rail); border: 1px solid var(--wb-line); border-radius: 14px; overflow: auto; padding: 8px; }
 .ed-tabs { display: flex; flex-direction: column; gap: 1px; padding: 0; background: none; border: 0; border-radius: 0; position: static; max-height: none; overflow: visible; }
@@ -228,6 +244,12 @@ dialog.confirm { background: var(--surface); color: var(--text); border: 1px sol
 
 /* The grid's own bar: actions left, the filter right */
 .ed-bar { margin-bottom: 12px; gap: 10px; }
+/* A table's page: only the rows scroll, the buttons stay in sight */
+@media (min-width: 960px) {
+	.ed-view:has(> .grid-wrap) { display: flex; flex-direction: column; }
+	.ed-view:has(> .grid-wrap) > * { flex: none; }
+	.ed-view > .grid-wrap { flex: 0 1 auto; max-height: none; }
+}
 .ed-actions { gap: 4px; }
 .ed-actions .btn { background: transparent; border-color: transparent; color: var(--muted); }
 .ed-actions .btn:hover { background: var(--wb-hover); color: var(--text); }
@@ -255,7 +277,23 @@ table.grid td[data-key="name"] { color: var(--text); font-weight: 500; }
 table.grid td.c-ro { color: var(--faint); }
 table.grid td.c-na { background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--wb-line) 55%, transparent) 7px 8px); cursor: not-allowed; }
 table.grid td:focus { outline: 2px solid var(--wb-sel-edge); outline-offset: -2px; border-radius: 4px; }
-table.grid td.editing input, table.grid td.editing select { height: 34px; border-radius: 6px; }
+table.grid td.editing input, table.grid td.editing select { height: 34px; border-radius: 0; border: 0; box-shadow: none; outline: none; }
+table.grid tbody td.editing { outline: 3px solid var(--accent); outline-offset: -3px; background: var(--wb-sheet); border-radius: 5px; }
+/* what a click changes shows it under the mouse */
+table.grid tbody td.c-edit { cursor: text; }
+table.grid tbody td.c-pick, table.grid tbody td.c-bool.c-edit { cursor: pointer; }
+table.grid tbody tr td.c-edit:hover:not(.editing) { background: var(--wb-sel); box-shadow: 0 0 0 1px var(--wb-sel-edge) inset; }
+table.grid tbody td.c-pick:hover:not(.editing)::after { content: "\25BE"; margin-inline-start: .4rem; color: var(--muted); }
+table.grid td.c-ro:not(.c-na) { cursor: default; }
+.grid-tick { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1.5px solid var(--faint); border-radius: 4px; font-size: .8rem; line-height: 1; vertical-align: middle; }
+.grid-tick.is-on { background: var(--accent); border-color: var(--accent); color: var(--wb-sheet); }
+.grid-hint { margin: 0 0 .5rem; min-height: 1.4em; }
+.grid-menu { position: fixed; z-index: 60; min-width: 11rem; padding: 5px; background: var(--wb-raised); border: 1px solid var(--wb-line-2); border-radius: 9px; box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+.grid-menu button { display: block; width: 100%; padding: .45rem .8rem; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: .9rem; text-align: start; cursor: pointer; }
+.grid-menu button:hover:not(:disabled), .grid-menu button:focus-visible { background: var(--wb-sel); outline: none; }
+.grid-menu button:disabled { color: var(--faint); cursor: default; }
+.grid-menu-first { position: relative; margin-top: 9px; }
+.grid-menu-first::before { content: ""; position: absolute; inset: -5px 0 auto; border-top: 1px solid var(--wb-line-2); }
 .grid-check input, .form-check input[type="checkbox"], .editor input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
 .grid-open .btn-quiet { color: var(--faint); min-height: 28px; padding: 0 6px; }
 .grid-open .btn-quiet:hover { color: var(--accent); }
@@ -276,6 +314,7 @@ table.grid td.editing input, table.grid td.editing select { height: 34px; border
 .mode-tag[data-mode="nxdn"] { --m: var(--m-nxdn); }
 .mode-tag[data-mode="dstar"] { --m: var(--m-dstar); }
 .mode-tag[data-mode="m17"] { --m: var(--m-m17); }
+.mode-tag[data-mode="ysf"] { --m: var(--m-ysf); }
 
 /* Forms: filled fields, quiet labels, sentence-case group heads */
 .editor input[type="text"], .editor input[type="number"], .editor input[type="search"], .editor input[type="password"], .editor select, .editor textarea,
@@ -341,6 +380,8 @@ dialog.confirm h2 { font-family: var(--font-sans); font-size: 1.2rem; font-weigh
 	.ed-tabs [role="tab"][aria-selected="true"]::before { left: 10px; right: 10px; top: auto; bottom: -6px; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
 	.ed-view { overflow: visible; }
 	.grid-wrap { max-height: 70vh; }
+	.page-codeplug .site-header { position: static; }	/* (its place at the top is the buttons') */
+	.ed-bar:has(~ .grid-wrap) { position: sticky; top: 0; z-index: 3; background: var(--wb-sheet); padding-block: 8px; }
 	.ed-group + .ed-group { padding-left: 0; margin-left: 0; border-left: 0; }
 	.ed-file { max-width: 60vw; }
 }
@@ -407,6 +448,13 @@ dialog.confirm h2 { font-family: var(--font-sans); font-size: 1.2rem; font-weigh
 /* W2WFP: the RadioReference import's paste box */
 .w2-rr-paste { width: 100%; min-width: min(640px, 80vw); font: 12px/1.35 ui-monospace, Consolas, monospace; white-space: pre; }
 
+.w2-rr-cats p { margin: 0.4rem 0 0.2rem; }
+.w2-rr-cats .linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.w2-rr-cat-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.15rem 1rem; max-height: 12rem; overflow: auto;
+	border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.6rem; }
+.rr-dmr-rows input[type=number] { width: 6rem; }
+.rr-dmr-rows td { vertical-align: middle; }
+.rr-dmr .table-wrap { max-height: 16rem; overflow: auto; }
 .w2-rr-sys p { margin: 0.2rem 0; }
 
 .w2-rr-sys p.notice { margin: 0.4rem 0; }
@@ -521,6 +569,23 @@ dialog.fire-chart { width: min(46rem, 94vw); }
 .rs-part details.rs-group { margin: .5rem 0; }
 .rs-part details.rs-group > summary { cursor: pointer; padding: .25rem 0; }
 .rs-part .rs-set label::after { content: " \u2022"; color: var(--accent, #f5a623); }
+.asnd { min-width: 0; }
+.asnd-steps { width: auto; border-collapse: collapse; }
+.asnd-steps th { font-weight: 400; font-size: .86em; color: var(--muted); text-align: left; padding: 0 6px 2px 0; }
+.asnd-steps td { padding: 2px 6px 2px 0; }
+.asnd-steps input { width: 5.6rem; }
+.code-list { width: 100%; max-width: 30rem; }
+.learned-list { list-style: none; padding: 0; margin: .6rem 0; }
+.learned { padding: .6rem 0; border-top: 1px solid var(--line, #8884); }
+.learned p { margin: .2rem 0; }
+.learned-do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: .4rem; }
+.learned-name { width: 9rem; }
+.scan-set-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 4px 14px; margin: .6rem 0; }
+.asnd-steps.wx-places td { vertical-align: middle; }
+.asnd-steps.wx-places input { width: 12rem; }
+#wx-code { width: 6.5rem; }
+.asnd-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.asnd-tools select { width: auto; max-width: 100%; }
 
 /* sm00Z: the Recordings page */
 .calls-table { max-height: 36rem; }

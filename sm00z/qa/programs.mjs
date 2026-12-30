@@ -11,11 +11,13 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+// never on the screen of the person at the computer: a hidden one (xvfb-run) or nothing
+if (!process.env.XAUTHORITY?.includes("xvfb-run")) { console.log("run it with xvfb-run -a"); process.exit(2); }
 const [which, out] = process.argv.slice(2), root = path.resolve(import.meta.dirname, "../..");
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "sm00z-program-")), docs = path.join(home, "Documents"), older = path.join(home, "Older");
 for (const d of [docs, older, path.join(home, "Downloads"), path.join(home, ".config")]) fs.mkdirSync(d, { recursive: true });
 fs.writeFileSync(path.join(home, ".config", "user-dirs.dirs"), 'XDG_DOCUMENTS_DIR="$HOME/Documents"\nXDG_DOWNLOAD_DIR="$HOME/Downloads"\n');
-const app = await _electron.launch({ executablePath: path.join(root, "electron/node_modules/electron/dist/electron"), args: ["--no-sandbox", process.env.PROGRAM || path.join(root, which === "cps" ? "electron" : "rescue")],
+const app = await _electron.launch({ executablePath: path.join(root, "electron/node_modules/electron/dist/electron"), args: ["--no-sandbox", "--ozone-platform=x11", process.env.PROGRAM || path.join(root, which === "cps" ? "electron" : "rescue")],
 	env: { ...process.env, HOME: home, XDG_CONFIG_HOME: path.join(home, ".config") } });
 const page = await app.firstWindow(), issues = [];
 page.on("pageerror", (e) => issues.push(e.message));
@@ -34,10 +36,40 @@ const quiet = async () => { await page.waitForTimeout(800); await page.evaluate(
 const ES = JSON.parse(fs.readFileSync(path.join(root, "sm00z/texts/es.json")));
 const asked = () => app.evaluate(() => globalThis.asked);
 await page.waitForLoadState("networkidle");
+// the right-click menu of a text box, in either program: what it offers, without opening it
+const rightClick = async (box) => {
+	await app.evaluate(({ Menu }) => { globalThis.menus = []; globalThis.build ||= Menu.buildFromTemplate; Menu.buildFromTemplate = (x) => { globalThis.menus.push(x.map((i) => i.role || i.type)); return { popup() {} }; }; });
+	await box.click({ button: "right" }); await page.waitForTimeout(400);
+	const got = await app.evaluate(({ Menu }) => { Menu.buildFromTemplate = globalThis.build; return globalThis.menus; });
+	return got;
+};
+{
+	await quiet();
+	await page.evaluate(() => { const i = document.createElement("input"); i.id = "qa-text"; i.value = "text"; i.style.cssText = "position:fixed;left:40px;top:40px;z-index:99999"; document.body.append(i); });
+	assert.deepEqual(await rightClick(page.locator("#qa-text")), [["cut", "copy", "paste", "separator", "selectAll"]], "a text box's menu");
+	await page.evaluate(() => document.getElementById("qa-text").remove());
+}
 const made_as = JSON.parse(fs.readFileSync(path.join(root, "data/build.json"))), title = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getTitle());
 assert.equal(title, `${which === "cps" ? "sm00Z CPS - Scanner Version" : "sm00Z Rescue"}, v${made_as.version}${made_as.build ? ` build ${made_as.build}` : ""}`);
 if (which === "cps") {
 	assert.equal(await page.evaluate(() => window.rescue), undefined, "the editor's page gets none of the files");
+	// Save First: a save window closed without saving replaces nothing; a saved file lets it go on
+	{
+		await page.goto(new URL("/codeplug/index.html#sim", page.url()).href, { waitUntil: "networkidle" }); await quiet();
+		const bar = (t) => page.locator(".ed-toolbar button", { hasText: t }).first(), dialogs = page.locator("dialog[open]");
+		const how = (end, to) => app.evaluate(({ session }, [end, to]) => { session.defaultSession.once("will-download", (e, item) => { if (end === "cancel") item.cancel(); else item.setSavePath(to); }); }, [end, to]);
+		await page.locator(".ed-actions button", { hasText: /^Add/ }).click(); await page.waitForTimeout(400); await quiet();
+		await how("cancel"); await bar("Read from Radio").click(); await dialogs.getByText("Save First").click(); await sees("The codeplug was not saved. Your changes are still here.");
+		assert.equal(await page.locator('[data-tab="channels"] .ed-count').innerText(), "1", "nothing replaced");
+		const kept = path.join(home, "Downloads", "kept.bin");
+		await how("save", kept); await bar("Read from Radio").click(); await dialogs.getByText("Save First").click(); await sees(/^Read from the/);
+		assert.ok(fs.statSync(kept).size > 1000, "the file is there"); await shot("saved-first");
+		// the table's Paste reaches the clipboard
+		await page.locator(".ed-actions button", { hasText: /^Add/ }).click(); await page.waitForTimeout(400); await quiet();
+		await app.evaluate(({ clipboard }) => clipboard.writeText("Pasted")); const cell = page.locator('table.grid tr[data-i="0"] td[data-key="name"]');
+		await cell.click({ button: "right" }); await page.locator(".grid-menu button", { hasText: "Paste" }).click(); await page.waitForTimeout(400);
+		assert.equal(await cell.innerText(), "Pasted"); await shot("pasted");
+	}
 	for (const at of ["flash/index.html", "guides/index.html", "index.html", "codeplug/index.html"]) {
 		await page.goto(new URL(`/${at}`, page.url()).href, { waitUntil: "networkidle" });
 		assert.equal(await page.locator("#site-nav .nav-recovery").count(), 1, at);

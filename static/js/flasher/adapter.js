@@ -6,8 +6,17 @@
 
 export const CH340_VID = 0x1A86;
 
-// USB vendor id -> the USB-serial chip family the programming cables use
-const CHIPS = new Map([[0x0403, "FTDI"], [CH340_VID, "CH340"], [0x10C4, "CP210x"], [0x067B, "PL2303"]]);
+// USB vendor id -> the USB-serial chip family the programming cables use. RT Systems (2100) puts FTDI chips in its
+// cables under its own vendor id: Windows binds them to FTDI's driver
+const CHIPS = new Map([[0x0403, "FTDI"], [CH340_VID, "CH340"], [0x10C4, "CP210x"], [0x067B, "PL2303"], [0x2100, "FTDI"]]);
+// The AIOC cable, by its product id too: 1209 is shared by many small projects
+const AIOC = { usbVendorId: 0x1209, usbProductId: 0x7388 };
+// What a port chooser offers as programming cables: one list for every page (electron/main.js and the Android app's
+// usb_serial_cables.xml have their own; sm00z/qa/cables.mjs compares them)
+export const CABLES = [...[...CHIPS.keys()].map((usbVendorId) => ({ usbVendorId })), AIOC];
+const isAioc = (vid, pid) => vid === AIOC.usbVendorId && pid === AIOC.usbProductId;
+// Whether a vendor id's cables speak FTDI's protocol (usbserial.js drives them itself), under FTDI's own id or not
+export const isFtdi = (vid) => CHIPS.get(vid) === "FTDI";
 // the radio's own USB serial port (sm00Z Firmware, the stub and the open-firmware CPS all enumerate with it)
 const RADIO_USB = { vid: 0x1FC9, pid: 0x0094 };
 
@@ -15,6 +24,7 @@ const id16 = (n) => (Number.isInteger(n) && n >= 0 && n <= 0xFFFF ? n : null);
 
 function chipOf(vid, pid) {
 	if (vid === RADIO_USB.vid && pid === RADIO_USB.pid) return "radio USB";
+	if (isAioc(vid, pid)) return "AIOC";
 	return CHIPS.get(vid) || (vid === null ? "" : "other");
 }
 
@@ -35,7 +45,7 @@ export function fromUsbDevice(dev) {
 export const isCh340 = (a) => a?.vid === CH340_VID;
 
 // A Web Serial port's getInfo() names one of the programming cables' USB-serial chips
-export const usbSerialChip = (info) => CHIPS.has(id16(info?.usbVendorId));
+export const usbSerialChip = (info) => CHIPS.has(id16(info?.usbVendorId)) || isAioc(info?.usbVendorId, info?.usbProductId);
 
 // One short line: "1a86:7523 CH340"
 export function describe(a) {

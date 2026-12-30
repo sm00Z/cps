@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // What the Recovery page may ask of the program it runs in, sm00Z Rescue (main.js) or sm00Z CPS (electron/main.js): the
 // files (files.js), the file dialogs, keeping the computer awake, and asking before a window with a job running closes.
-const { app, dialog, ipcMain, powerSaveBlocker, shell } = require("electron");
+const { app, dialog, ipcMain, Menu, powerSaveBlocker, shell } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const { createFiles } = require("./files.js");
@@ -104,6 +104,12 @@ function register({ win, origin }) {
 	// The page says it shouldn't be left (beforeunload): closing the window, a link, or going back. Electron asks nothing
 	// by itself then, it just stays
 	return function guard(w, name) {
+		// the right-click menu of a text box, and Copy for text marked on a page
+		w.webContents.on("context-menu", (e, p) => {
+			const can = p.editFlags, items = p.isEditable ? [{ role: "cut", enabled: can.canCut }, { role: "copy", enabled: can.canCopy }, { role: "paste", enabled: can.canPaste },
+				{ type: "separator" }, { role: "selectAll", enabled: can.canSelectAll }] : p.selectionText.trim() ? [{ role: "copy" }] : [];
+			if (items.length) Menu.buildFromTemplate(items).popup({ window: w });
+		});
 		w.webContents.on("will-prevent-unload", (e) => {
 			const job = working || "job";
 			const stop = dialog.showMessageBoxSync(w, { type: "warning", title: words.working.replace("{name}", name), buttons: [words.keep_going, words.leave], defaultId: 0, cancelId: 0, noLink: true,

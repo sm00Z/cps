@@ -41,10 +41,10 @@ if (want("rules")) {
 	console.log("ok   rules");
 }
 
-const base = "http://127.0.0.1:47325", UID = "00112233445566778899aabbccddeeff";
+const base = process.env.QA_BASE || "http://127.0.0.1:47325", UID = "00112233445566778899aabbccddeeff";
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 let failed = 0;
-async function run(name, hash, steps, { note = null, platform = null, cps = null } = {}) {
+async function run(name, hash, steps, { note = null, platform = null, cps = null, uid = UID } = {}) {
 	if (!want(name)) return;
 	const ctx = await browser.newContext({ viewport: { width: 1100, height: 1000 }, acceptDownloads: true });
 	const page = await ctx.newPage(), issues = [];
@@ -61,7 +61,7 @@ async function run(name, hash, steps, { note = null, platform = null, cps = null
 	}
 	// the simulated radio has an ID, answers fast, and is in reach of this check
 	await page.route("**/flasher/fakec7000.js*", async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text())
-		.replace('q128: { jedec: "c84018", uid: null }', `q128: { jedec: "852018", uid: "${UID}" }`).replace("this.open = false;", "this.open = false; globalThis.__radio = this;") }); });
+		.replace('q128: { jedec: "c84018", uid: null }', `q128: { jedec: "852018", uid: ${JSON.stringify(uid)} }`).replace("this.open = false;", "this.open = false; globalThis.__radio = this;") }); });
 	await page.route("**/flasher/app.js*", async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text())
 		.replace("speed: 8, stubEntry", "speed: 300, stubEntry").replace("S.backupParts = [];\n\tconst m =", `S.backupParts = [];\n\t${note ? `S.simNotes = { v: { "sm00z-radio-kinds": ${JSON.stringify(JSON.stringify({ [UID]: note }))} }, getItem(k) { return this.v[k] ?? null; }, setItem(k, x) { this.v[k] = x; } };` : ""}\n\tconst m =`) }); });
 	await page.goto(`${base}/flash/${hash}`, { waitUntil: "networkidle" });
@@ -118,6 +118,7 @@ async function run(name, hash, steps, { note = null, platform = null, cps = null
 	};
 	try {
 		await steps(t);
+		assert.doesNotMatch(await t.text().catch(() => ""), /\b(flash|first)\.\w+\.\w+/, "a text's key instead of the text");
 		assert.deepEqual(issues, []);
 		console.log(`ok   ${name}`);
 	} catch (e) {
@@ -127,6 +128,8 @@ async function run(name, hash, steps, { note = null, platform = null, cps = null
 	}
 	await ctx.close();
 }
+let copyDone;	// a backup of the classic radio, for the runs that restore it on another
+const copyOfClassic = new Promise((r) => { copyDone = r; });
 const three = async (t) => { for (const k of ["tx", "warranty", "law"]) { assert.equal(await t.next().isEnabled(), false); await t.tick(k); } };
 
 await Promise.all([
@@ -211,6 +214,48 @@ await Promise.all([
 		await t.toCheck(true); await t.read();
 		await t.has({ stock: "#first-file", newer: "#first-newer", unknown: "#first-stop" }[m]); await t.same();
 	})),
+	// the radio changed for another one after the check: everything again, the backup too
+	run("swapped", "#sim=dm32-stock", async (t) => {
+		await t.toCheck();
+		const zip = await t.read(), first = t.file;
+		copyDone(zip);
+		await t.has("#first-file"); await t.pick(zip); await t.page.waitForFunction(() => !document.querySelector("#first-file"));
+		await t.next().click(); await three(t);
+		await t.page.evaluate(() => { const r = window.__radio; r.powerOff(); r.ids.q128.uid = "ffeeddccbbaa99887766554433221100"; });
+		for (let i = 0; i < 4 && !/^Connect/.test(await t.page.locator("#flasher h2").first().innerText()); i++) { await t.page.locator(".nav-back button").first().click(); await t.page.waitForTimeout(300); }
+		await t.page.evaluate(() => window.__radio.powerOn());
+		for (let i = 0; i < 100 && !(await t.page.getByRole("button", { name: "Back Up and Verify" }).count()) && !/First, a backup|Back up and check/i.test(await t.page.locator("#flasher h2").first().innerText()); i++) {
+			const off = t.page.getByRole("button", { name: /Radio Is Off/ });
+			if (await off.count()) { await t.page.evaluate(() => window.__radio.powerOff()); await off.click(); await t.page.waitForTimeout(400); await t.page.evaluate(() => window.__radio.powerOn()); }
+			else {	// (never the button of the step it leads to, which may be drawn by now)
+				const on = t.page.locator(".nav-forward button").filter({ hasNotText: "Back Up" }).last();
+				if (await on.count()) await on.click({ timeout: 1000 }).catch(() => {});
+			}
+			await t.page.waitForTimeout(200);
+		}
+		await t.page.waitForTimeout(500); await t.shot("again");
+		assert.doesNotMatch(await t.text(), new RegExp(first.slice(0, 30)), "the other radio's backup isn't named");
+		assert.ok(await t.page.getByRole("button", { name: "Back Up and Verify" }).isEnabled(), "a backup of this one is asked for");
+		await t.same();
+	}),
+	...[["restore-own", UID, "", 0], ["restore-other", "ffeeddccbbaa99887766554433221100", "", 2], ["restore-noid", null, "", 2], ["restore-wrong", "ffeeddccbbaa99887766554433221100", "newer", 1]].map(([name, uid, kind, what]) =>
+		run(name, `#sim=dm32${kind && `-${kind}`}`, async (t) => {	// a backup of the classic radio, on that radio and on others
+			const zip = want("swapped") ? await copyOfClassic : assert.fail("needs the run swapped");
+			await t.page.locator("button.choice", { hasText: "Restore" }).first().click();
+			await t.pick(zip, "Mine.zip", "input[type=file]");
+			await t.page.waitForTimeout(500);
+			const end = async () => await t.page.locator("#stock-wrong, #stock-sure").count() || (await t.next().count() && (await t.next().innerText().catch(() => "")) === "Restore" && await t.next().isEnabled());
+			for (let i = 0; i < 100 && !await end(); i++) {
+				const b = t.next(), off = t.page.getByRole("button", { name: /Radio Is Off/ });
+				if (await off.count()) { await t.page.evaluate(() => window.__radio.powerOff()); await off.click(); await t.page.waitForTimeout(400); await t.page.evaluate(() => window.__radio.powerOn()); }
+				else if (await b.count() && await b.isEnabled() && !/^Restore$/.test(await b.innerText())) await b.click({ timeout: 1000 }).catch(() => {});
+				await t.page.waitForTimeout(200);
+			}
+			await t.shot("asked"); await t.same();
+			assert.deepEqual([await t.page.locator("#stock-wrong").count(), await t.page.locator("#stock-sure").count()], [what === 1 ? 1 : 0, what === 2 ? 1 : 0]);
+			if (what === 2) { assert.equal(await t.next().isEnabled(), false); await t.tick("stock"); await t.next().click(); await t.page.waitForTimeout(300); assert.equal(await t.next().isEnabled(), true); }
+			if (what === 1) assert.doesNotMatch(await t.next().innerText(), /^Restore$/);
+		}, { uid })),
 	run("cps", "#sim=dm32-stock", async (t) => {
 		await t.toCheck();
 		await t.page.getByRole("button", { name: "Back Up and Verify" }).click();

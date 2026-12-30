@@ -4,7 +4,7 @@
 // CRC-32 and moved as LZ4 streams. transport.js uses it when the radio lists CPS_FAST; the open-firmware CPS stays the
 // way for everything else. Addresses are image addresses, as in transport.js: the radio adds its base.
 
-import { frame, parseFrames } from "../flasher/link.js?v=85edcb0011";
+import { frame, parseFrames } from "../flasher/link.js?v=20c2d8d6ad";
 import { decodeBlock, encodeBlock } from "../flasher/lz4.js?v=047bf2e6c1";
 import { concat, crc32, le32, sleep, u16le, u32le } from "../flasher/bytes.js?v=b13dcbcbc9";
 import { note } from "../diag.js?v=6bc65dfa33";
@@ -12,6 +12,8 @@ import { note } from "../diag.js?v=6bc65dfa33";
 export const BLOCK = 4096;
 const CMD = 0x1C;
 const OP = { INFO: 0, SUMS: 1, READ: 2, BEGIN: 3, BLOCK: 4, DATA: 5, END: 6, COMMIT: 7, STATUS: 8, ABORT: 9 };
+const REFUSED = 7;	// dl_frame.h DL_ST_REFUSED
+const LOOKS = new Set([OP.INFO, OP.SUMS, OP.READ, OP.STATUS]);	// change nothing: a lost answer is asked for again
 export const REASON = { RANGE: 1, STORAGE: 2, NO_STAGING: 3, STAGE_FULL: 4, STAGE_BUSY: 5, STATE: 6, CRC: 7, STREAM: 8, FLASH: 9, STORE: 10 };
 // sm00Z: sector n of the radio's codeplug store (cps-fast.md 13) is the block STORE_AT + n x 4 KB
 export const STORE_AT = 0x40000000;
@@ -34,6 +36,7 @@ export class FastError extends Error {
 
 const u16 = (n) => [n & 0xFF, (n >> 8) & 0xFF];
 const isBlank = (b) => b.every((x) => x === 0xFF);
+const lostAnswer = (e) => e instanceof FastError && e.status === "no answer";
 
 export class FastLink {
 	// link: the debug link client (flasher/link.js Link): its stream, sequence counter and wait
@@ -69,7 +72,7 @@ export class FastLink {
 	// commit running) is waited out for a few seconds
 	async op(what, payload, { timeout } = {}) {
 		const until = Date.now() + 5000;
-		for (;;) {
+		for (let lost = 0, asked = false; ;) {
 			this.s.clear();
 			const seq = this.next();
 			const guarded = this.readPin && [OP.INFO, OP.SUMS, OP.READ].includes(payload[0]);
@@ -84,10 +87,15 @@ export class FastLink {
 			// a radio that went away while it was asked (unplugged, restarted) is a lost connection, as a write to it
 			// would say (link.js SerialStream.write), not a radio that won't answer
 			if (!r && this.s.lost) throw new DOMException("The device has been lost.", "NetworkError");
+			if (!r && LOOKS.has(payload[0]) && lost++ < 1 && what !== "info") continue;	// info: older firmware never answers it
 			if (!r) throw new FastError(what, "no answer");
 			if (r.status === 3 && Date.now() < until) {
 				await sleep(20);
 				continue;
+			}
+			if (r.status === REFUSED && !r.reason && this.relock && !asked) {	// sm00Z: the codeplug password ran out (transport.js)
+				asked = true;
+				if (await this.relock()) continue;
 			}
 			if (r.status !== 0) throw new FastError(what, r.status, r.reason);
 			return r.data;
@@ -151,30 +159,42 @@ export class FastLink {
 		throw new FastError("read", "changing", 0);
 	}
 
+	// A lost answer may mean the session opened, and a second BEGIN would be refused: end it and open it again
 	async begin(staged) {
-		const d = await this.op("begin", [OP.BEGIN, Number(staged)]);	// 2: the store
+		let d;
+		try {
+			d = await this.op("begin", [OP.BEGIN, Number(staged)]);	// 2: the store
+		} catch (e) {
+			if (!lostAnswer(e)) throw e;
+			note("fast write: BEGIN answer lost, session ended and opened again");
+			await this.abort();
+			d = await this.op("begin", [OP.BEGIN, Number(staged)]);
+		}
 		return u16le(d, 0);
 	}
 
 	// One block: BLOCK, its stream in DATA windows of 8, then END. A window that goes wrong sends the block again,
 	// one DATA at a time (3.6)
 	async write(addr, bytes) {
-		const crc = crc32(bytes);
-		if (isBlank(bytes)) {
-			await this.op("block", [OP.BLOCK, ...le32(addr), FORMAT_BLANK, 0, 0, ...le32(crc)]);
-			await this.op("end", [OP.END], { timeout: 5000 });
-			return 0;
+		const crc = crc32(bytes), blank = isBlank(bytes), stream = blank ? new Uint8Array(0) : encodeBlock(bytes);
+		for (let window = WINDOW, lost = 0; ;) {
+			try {
+				await this.op("block", [OP.BLOCK, ...le32(addr), blank ? FORMAT_BLANK : FORMAT_LZ4, ...u16(stream.length), ...le32(crc)]);
+				if (!blank && !(await this.data(stream, window))) {
+					if (window === 1) throw new FastError("data", "refused", REASON.STREAM);
+					note("fast write: window failed, block sent again one DATA at a time", { addr });
+					window = 1;
+					continue;
+				}
+				// END writes the flash: a sector erase can take 400 ms, two of them in direct mode
+				await this.op("end", [OP.END], { timeout: 5000 });
+				return stream.length;
+			} catch (e) {
+				// END after a lost answer is refused (3.4): the block is sent again
+				if (!lostAnswer(e) || lost++ >= 2) throw e;
+				note(`fast write: ${e.what.toUpperCase()} answer lost, block sent again`, { addr });
+			}
 		}
-		const stream = encodeBlock(bytes);
-		for (let window = WINDOW; ; window = 1) {
-			await this.op("block", [OP.BLOCK, ...le32(addr), FORMAT_LZ4, ...u16(stream.length), ...le32(crc)]);
-			if (await this.data(stream, window)) break;
-			if (window === 1) throw new FastError("data", "refused", REASON.STREAM);
-			note("fast write: window failed, block sent again one DATA at a time", { addr });
-		}
-		// END writes the flash: a sector erase can take 400 ms, two of them in direct mode
-		await this.op("end", [OP.END], { timeout: 5000 });
-		return stream.length;
 	}
 
 	// The stream's DATA requests, window at a time; false when an answer is missing or refused
@@ -199,8 +219,21 @@ export class FastLink {
 		return true;
 	}
 
+	// A lost answer: STATUS tells whether the COMMIT came (committing, done or failed) or the session still waits for it
 	async commit() {
-		await this.op("commit", [OP.COMMIT], { timeout: 5000 });
+		for (let lost = 0; ;) {
+			try {
+				await this.op("commit", [OP.COMMIT], { timeout: 5000 });
+				return;
+			} catch (e) {
+				if (!lostAnswer(e) || lost++ >= 2) throw e;
+			}
+			const st = await this.status();
+			if (st.state === 3 || st.state === 4) return;
+			if (st.state === 5) throw new FastError("commit", 7, st.reason);
+			if (st.state !== 1) throw new FastError("commit", "no answer");
+			note("fast write: COMMIT answer lost before it came, sent again");
+		}
 	}
 
 	async status() {

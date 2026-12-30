@@ -8,11 +8,11 @@
 //   that the channel names in its tag);
 // - a conversion of codeplugs made with the older naming ("<list>+" continuations, "Priority 1/2/3" lists).
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=01092c7532";
-import { needsStore, remove, assignNumbers } from "../codeplug/model.js?v=3c89ba8560";
-import { listMax, recordsUsed, FOLLOW_MAX } from "../codeplug/longlists.js?v=4f463e3163";
-import { LISTS_MAX as SCAN_LISTS } from "../codeplug/scanlists.js?v=0017646335";
-import { MODE_LIMITS } from "../codeplug/channelmodes.js?v=24452bacc0";
+import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { needsStore, remove, assignNumbers } from "../codeplug/model.js?v=3f12303f08";
+import { listMax, recordsUsed, FOLLOW_MAX } from "../codeplug/longlists.js?v=a23a4892f2";
+import { LISTS_MAX as SCAN_LISTS } from "../codeplug/scanlists.js?v=d7fbc3d13d";
+import { MODE_LIMITS } from "../codeplug/channelmodes.js?v=4ded2715ff";
 import { P25T_MORE_MAX, P25_POLICY_CLASS, P25_POLICY_PER, P25_POLICY_LOCKOUT } from "../codeplug/mode_p25.js?v=5e84355141";
 
 const KIND_P25T = 3, SYSTYPE_P25T = 3;

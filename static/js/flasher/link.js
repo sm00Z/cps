@@ -8,8 +8,8 @@
 
 import { be32, concat, le32, sleep, u16be, u16le, u32le, toHex } from "./bytes.js?v=b13dcbcbc9";
 import { wire, note } from "../diag.js?v=6bc65dfa33";
-import { serialApi, usbSerialNeeded, UsbSerialPort } from "./usbserial.js?v=3a79b5a2bd";
-import { usbSerialChip } from "./adapter.js?v=e1ea74631d";
+import { serialApi, usbSerialNeeded, UsbSerialPort } from "./usbserial.js?v=576cbf4bc4";
+import { usbSerialChip } from "./adapter.js?v=d8f3b5cc29";
 
 import { nativeSerial } from "./nativeserial.js?v=1f5cd66580";
 export { serialApi };
@@ -325,6 +325,8 @@ export async function sendsData(port, baudRate = 115200) {
 // Between the tries of a codeplug read, in ms: about 13 s of silence in all before it gives up
 const CPS_RETRY_WAIT = [300, 1000, 2000, 3000];
 
+const LATE_DRAIN_MS = 10000, PROBE_DRAIN_MS = 1500;	// how long a late answer to a codeplug read, or to a probe, is waited out
+
 export class Link {
 	constructor(stream, { timeout = 1500 } = {}) {
 		this.s = stream;
@@ -430,8 +432,15 @@ export class Link {
 	async readMem(addr, size) {
 		const out = new Uint8Array(size);
 		for (let done = 0; done < size;) {
-			const n = Math.min(1000, size - done);
-			const r = await this.request(CMD.READ_MEM, concat(le32(addr + done), new Uint8Array([n & 0xFF, n >> 8])));
+			const n = Math.min(1000, size - done), ask = concat(le32(addr + done), new Uint8Array([n & 0xFF, n >> 8]));
+			let r;
+			for (let i = 1; !r; i++) {	// a read changes nothing: a piece whose reply was lost is asked for again
+				try {
+					r = await this.request(CMD.READ_MEM, ask);
+				} catch (e) {
+					if (e.status !== undefined || i >= 3) throw e;
+				}
+			}
 			if (r.length !== 4 + n || u32le(r, 0) !== addr + done) throw new LinkError(`READ_MEM answer does not match 0x${(addr + done).toString(16)}`);
 			out.set(r.subarray(4), done);
 			done += n;
@@ -444,25 +453,42 @@ export class Link {
 	// R area addr len: the reply is "R" + length (BE) + data, or "-" when refused. A read changes nothing, so one
 	// that went unanswered or came back short is asked again, after the rest of a broken reply has drained. The waits
 	// grow: a radio busy for a few seconds (a memory chip erase) must not end a minute-long backup halfway
+	// A reply names no address, so one that may still come for an earlier request has to be over before the next request
 	async cpsRead(area, addr, len, tries = 5) {
+		const most = area === 9 ? 2045 : len;	// the radio info comes in its own length
+		const drain = tries === 1 ? PROBE_DRAIN_MS : LATE_DRAIN_MS;	// one try: a check whether the port answers at all
 		for (let i = 0; i < tries; i++) {
 			if (i) await sleep(CPS_RETRY_WAIT[Math.min(i, CPS_RETRY_WAIT.length) - 1]);
 			this.s.clear();
 			await this.s.write(concat(new Uint8Array([0x52, area]), be32(addr), new Uint8Array([len >> 8, len & 0xFF])));
 			const got = await this.waitFor((buf) => {
 				if (buf.length && buf[0] === 0x2D) return null;
-				if (buf.length >= 3 && buf[0] === 0x52 && buf.length >= 3 + u16be(buf, 1)) return buf.slice(3, 3 + u16be(buf, 1));
+				if (buf.length >= 3 && buf[0] === 0x52 && u16be(buf, 1) <= most && buf.length >= 3 + u16be(buf, 1)) return buf.slice(3, 3 + u16be(buf, 1));
 				return undefined;
 			});
 			this.s.clear();
 			wire(`R ${area} 0x${addr.toString(16)} ${len}: ${got === undefined ? "no answer" : got === null ? "refused" : `${got.length} bytes`}`);
 			if (got !== undefined) {
 				// a radio that went quiet and came back: the trail keeps it, for the report of a later failure
-				if (i) note("codeplug read answered after retries", { addr: `0x${addr.toString(16)}`, tries: i + 1 });
+				if (i) {
+					note("codeplug read answered after retries", { addr: `0x${addr.toString(16)}`, tries: i + 1 });
+					await this.quiet(300, drain);	// the radio may answer the earlier tries too
+				}
 				return got;	// null: refused (out of range, not offered)
 			}
 		}
+		await this.quiet(300, drain);	// an answer that comes after the last try is not the next read's
 		throw new LinkError(`no answer to a codeplug read at 0x${addr.toString(16)}`);
+	}
+
+	// Waits until nothing has come for ms, limit at most
+	async quiet(ms = 300, limit = LATE_DRAIN_MS) {
+		const until = Date.now() + limit;
+		do {
+			this.s.clear();
+			await sleep(ms);
+		} while (this.s.buf.length && Date.now() < until);
+		this.s.clear();
 	}
 
 	// The memory chip's size in bytes from the CPS radio info (flashBytes), null when the radio doesn't say

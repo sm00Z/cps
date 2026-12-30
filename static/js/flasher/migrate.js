@@ -8,14 +8,15 @@
 // sm00Z Firmware's codeplug (codeplug/stock_baofeng.js): the install converts the read its check step took and writes it
 // through the codeplug interface (writeConverted).
 
-import { CODEPLUG_SPAN } from "./backup.js?v=6d26d58648";
-import { codeplugSectors } from "./restore.js?v=ca18eae985";
-import { classify } from "../codeplug/detect.js?v=f5e41dcde6";
-import { STOCK, detectStock, importStock } from "../codeplug/stock_tyt.js?v=db65b128a6";
-import { empty, encodeOld as encode, decode } from "../codeplug/model.js?v=3c89ba8560";
-import { CodeplugImage } from "../codeplug/image.js?v=366cf1638f";
-import { writeRanges, VFOS } from "../codeplug/transport.js?v=21a5558aa3";
-import { DM32_STOCK, detectStock as detectPaged, importStock as importPaged } from "../codeplug/stock_baofeng.js?v=684e715ca5";
+import { CODEPLUG_SPAN } from "./backup.js?v=b01059bad8";
+import { codeplugSectors } from "./restore.js?v=411b879342";
+import { classify } from "../codeplug/detect.js?v=cd76741552";
+import { STOCK, detectStock, importStock } from "../codeplug/stock_tyt.js?v=9974c7f8ab";
+import { empty, encodeOld as encode, encode as encodeLarge, decode } from "../codeplug/model.js?v=3f12303f08";
+import { CodeplugImage, isWide } from "../codeplug/image.js?v=366cf1638f";
+import { writeRanges, VFOS } from "../codeplug/transport.js?v=aea23ee6b5";
+import { LIMITS, OLD_LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { DM32_STOCK, detectStock as detectPaged, importStock as importPaged } from "../codeplug/stock_baofeng.js?v=036995edb8";
 
 // The stock family a memory chip read holds, or null (a sm00Z Firmware codeplug, a blank one, or one not read here)
 export function stockLayoutOf(bytes) {
@@ -64,7 +65,7 @@ export function convertStock(bytes, layout) {
 
 // What a sm00Z Firmware codeplug image holds, counted the way convertStock counts
 export function imageCounts(bytes) {
-	const m = decode(CodeplugImage.from(bytes.subarray(0, CODEPLUG_SPAN)));
+	const m = decode(CodeplugImage.from(isWide(bytes) ? bytes : bytes.subarray(0, CODEPLUG_SPAN)));
 	return { channels: m.channels.length, contacts: m.contacts.length, rxLists: m.rxLists.length, zones: m.zones.length };
 }
 
@@ -100,12 +101,12 @@ export function checkMigration(sectors, readBack, want) {
 
 // The stock codeplug in an HR_C7000 radio's data flash read (the install's check step reads it before the write, and
 // sm00Z Firmware never writes there): {image, counts, notes} as convertStock gives them, or null when it holds none this
-// page reads
-export function convertPagedStock(bytes) {
+// page reads. large (sm00Z): for a radio with a codeplug store, which holds more than the open-firmware layout does
+export function convertPagedStock(bytes, { large = false } = {}) {
 	if (!bytes || detectPaged(bytes) !== DM32_STOCK) return null;
 	const m = empty();
-	const { counts, notes } = importPaged(m, bytes);
-	return { image: encode(m), counts, notes };
+	const { counts, notes } = importPaged(m, bytes, { limits: large ? LIMITS : OLD_LIMITS });
+	return { image: (large ? encodeLarge : encode)(m), counts, notes };
 }
 
 const countsOf = (img) => {
@@ -128,7 +129,7 @@ export async function writeConverted(tr, radios, conv, { ask = async () => true,
 	const have = await tr.read({ iddb: false, progress: (d, n) => progress("reading", d, n) });
 	const now = countsOf(have);
 	if (now?.channels && !(await ask(now))) return { written: false, ok: false, have: now };
-	const want = CodeplugImage.from(conv.image.bytes.slice(0, CODEPLUG_SPAN));
+	const want = isWide(conv.image.bytes) ? conv.image.clone() : CodeplugImage.from(conv.image.bytes.slice(0, CODEPLUG_SPAN));
 	want.bytes.set(have.bytes.subarray(VFOS[0], VFOS[1]), VFOS[0]);
 	const res = await tr.write(want, have, { progress: (d, n) => progress("writing", d, n) });
 	await tr.verify(want, res.plan, { progress: (d, n) => progress("checking", d, n) });

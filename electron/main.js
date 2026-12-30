@@ -23,9 +23,11 @@ const crypto = require("crypto");
 const RESCUE = path.join(__dirname, fs.existsSync(path.join(__dirname, "rescue")) ? "rescue" : "../rescue");
 const rescue = require(path.join(RESCUE, "host.js"));
 const { createUpdates, BIGGEST } = require("./updates.js");
+const { createBuilderServer, place } = require("./builder/server.js");
 
 const RADIO = { vid: 0x1FC9, pid: 0x0094 };		// the N2UGS firmware's own USB serial port (flasher/link.js N2UGS_USB)
-const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B];	// FTDI, CH340, CP210x, Prolific programming cables
+// Programming cables: FTDI, CH340, CP210x, Prolific, RT Systems, and the AIOC by its product id too (static/js/flasher/adapter.js CABLES)
+const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B, 0x2100], AIOC = { vid: 0x1209, pid: 0x7388 };
 const SERIAL_MODE = "http://12.255.255.254/api/usb?mode=serial";
 const PORT_WAIT_MS = 8000;
 
@@ -109,6 +111,12 @@ async function update(req, res) {
 	} catch { answer(400, {}); }
 }
 
+// sm00Z: firmware with one's own choice of features, built here (builder/, static/js/flasher/ownbuild.js). The kit and
+// the packed compiler lie beside the program's archive; what is unpacked and built goes with the settings
+const PARTS = [path.join(process.resourcesPath, "builder"), path.join(__dirname, "builder/parts")].find((d) => fs.existsSync(d)) || __dirname;
+let builder = null;
+const build = (req, res) => (builder ||= createBuilderServer({ kit: path.join(PARTS, "kit.json.gz"), compilerFile: path.join(PARTS, "compiler.br"), data: place([path.join(app.getPath("userData"), "builder"), process.env.ProgramData && path.join(process.env.ProgramData, "sm00Z", "builder"), path.join(app.getPath("temp"), "sm00z-builder")]) }))(req, res);
+
 function serve(req, res) {
 	let p;
 	try {
@@ -120,6 +128,7 @@ function serve(req, res) {
 	if (p === "/sm00z-radios.json") return void radios(req, res);
 	if (p === "/sm00z-backup") return void backup(req, res);
 	if (p === "/sm00z-update") return void update(req, res);
+	if (p.startsWith("/sm00z-builder/")) return void build(req, res);
 	// no service worker: the program's files are its own and change only with the program
 	if (p === "/sw.js") return void res.writeHead(404).end();
 	let file = path.normalize(path.join(SITE, p));
@@ -149,7 +158,7 @@ const ours = (url) => origin && url.startsWith(origin + "/");
 // Electron gives the IDs as decimal strings (some versions hex): either way, a number
 const id = (v) => (typeof v === "number" ? v : /^[0-9]+$/.test(String(v ?? "")) ? parseInt(v, 10) : parseInt(String(v ?? ""), 16) || 0);
 const isRadio = (p) => id(p.vendorId) === RADIO.vid && id(p.productId) === RADIO.pid;
-const isCable = (p) => CABLES.includes(id(p.vendorId));
+const isCable = (p) => CABLES.includes(id(p.vendorId)) || (id(p.vendorId) === AIOC.vid && id(p.productId) === AIOC.pid);
 const label = (p) => `${p.displayName || p.portName || "Serial port"}${p.portName && p.displayName ? ` (${p.portName})` : ""}` +
 	(isRadio(p) ? " — radio" : isCable(p) ? " — programming cable" : "");
 
@@ -180,7 +189,10 @@ if (!app.requestSingleInstanceLock()) {
 
 function start() {
 	const ses = session.defaultSession;
-	ses.setPermissionCheckHandler((wc, permission) => ["serial", "usb", "hid"].includes(permission) || permission === "clipboard-sanitized-write");
+	ses.setPermissionCheckHandler((wc, permission) => ["serial", "usb", "hid"].includes(permission) || permission === "clipboard-sanitized-write" ||
+		permission === "clipboard-read" && !!wc?.getURL().startsWith(`${origin}/`));	// Paste in a table's menu, on our own pages
+	// a page that saves a file learns whether it was: the person can cancel the save window (static/js/editor/app.js saveFile)
+	ses.on("will-download", (e, item, wc) => item.once("done", (e2, state) => { if (!wc.isDestroyed()) wc.send("download-done", state); }));
 	ses.setDevicePermissionHandler((d) => ["serial", "usb", "hid"].includes(d.deviceType));
 
 	// The page asked for a port (navigator.serial.requestPort)

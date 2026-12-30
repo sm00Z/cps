@@ -5,7 +5,7 @@
 // room are refused as the radio refuses them (cps-protocol.md 2.3). For the tests and the page's #sim mode.
 
 import { concat } from "../flasher/bytes.js?v=b13dcbcbc9";
-import { frame, parseFrames } from "../flasher/link.js?v=85edcb0011";
+import { frame, parseFrames } from "../flasher/link.js?v=20c2d8d6ad";
 
 export class FakeCpsRadio {
 	// foreign: the settings region still holds another firmware's data until a STORAGE CLAIM (settings-store.md 5).
@@ -109,7 +109,7 @@ export class FakeCpsRadio {
 		this.made ??= Array.from({ length: 60 }, (_, i) => ({ id: i + 1, frames: 150 + ((i * 37) % 600), codec: i % 6 === 4 ? 2 : 1, dst: i % 6 === 4 ? 5001 : [1001, 1011, 201, 1021][i % 4],	// (the example codeplug's)
 			src: 1000 + (i % 7), flags: i % 11 === 3 ? 2 : 0, time: 1798036200 + i * 397 }));
 		const ref = (c) => [...le(c.id, 4), ...new Array(16).fill(0)];
-		const data = (c) => [...le(c.time, 4), ...le(c.dst, 4), ...le(c.src, 4), 1, 0, ...le(c.frames, 2), c.codec, c.flags, 0, 1, 7, 0, 0xE4, 0];
+		const data = (c) => [...le(c.time, 4), ...le(c.dst, 4), ...le(c.src, 4), 1, 0, ...le(c.frames, 2), c.codec, c.flags, 0, ...(c.codec === 2 ? [0xFF, 0xFF] : [1, 7]), 0, 0xE4, 0];	// (a DMR call has no P25 site)
 		const id = (o) => q[o] | (q[o + 1] << 8), at = (o) => this.made.findIndex((c) => c.id === id(o));
 		const ok = (...b) => new Uint8Array([0, ...b]), gone = new Uint8Array([4]);
 		if (q[0] === 32) return ok(1, 3, ...le(1318, 2), ...le(this.made.filter((c) => c.flags & 8).length, 2), 0, 0, ...le(0, 4), ...le(1, 4), ...le(60, 4), ...le(60, 4),
@@ -133,8 +133,19 @@ export class FakeCpsRadio {
 			this.playing.left -= n;
 			return ok(this.playing.left ? 1 : 2, 0, n, ...new Array(n).fill([0, 0, 40, 0, ...new Array(80).fill(0x3B)]).flat());
 		}
+		if (q[0] === 38) {	// the debugging log, with TRACE_LOG: a site's announcements, a call followed and left
+			this.traced ??= Array.from({ length: 90 }, (_, i) => i + 1);
+			const kinds = [[2, 0, [...le(1798036200, 4), 0, 0]], [16, 97, [0, 0, 0x04, 0x10, 0x07, 0x03, 0xE9, 0, 0x03, 0xE8, 0x93, 0x02]], [18, 0, [...le(155010000, 4), ...le(1001, 4), 1]],
+				[21, 95, [0x93, 0x02, 40, 0, 5, ...le(3300, 4)]], [20, 0, [...le(1001, 2), 0]], [22, 0, [...le(1200, 4), ...le(3, 4)]]];
+			const top = id(1) || this.traced.length, some = Array.from({ length: Math.min(q[5], top, this.traced.length) }, (_, i) => top - i);
+			return ok(some.length, ...some.flatMap((e) => {
+				const [kind, level, d] = kinds[(e - 1) % 6];
+				return [...le(e, 4), ...le(3000 + ((e - 1) % 6) * 200 + Math.floor((e - 1) / 6) * 5000, 4), kind, level, ...d, ...new Array(18 - d.length).fill(0xFF)];
+			}));
+		}
 		const i = at(2);
 		if (q[1] === 3) return ok();
+		if (q[1] === 4) return (this.traced = []), ok();
 		if (i < 0) return gone;
 		if (q[1] === 2) this.made.splice(i, 1);
 		else this.made[i].flags = (this.made[i].flags & ~8) | (q[1] === 1 ? 8 : 0);

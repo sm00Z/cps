@@ -6,7 +6,7 @@
 // was left out. The mapping was learned from qdmr's manual and from files qdmr writes and reads, never its source.
 
 import { parse, stringify, flow, Tag } from "./yaml.js?v=31fa7d6af5";
-import { OLD_LIMITS } from "./records.js?v=01092c7532";
+import { OLD_LIMITS } from "./records.js?v=bd56aeb626";
 import { parseTone } from "./fields.js?v=33f6aa5be1";
 
 export class QdmrError extends Error {

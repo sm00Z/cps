@@ -1,0 +1,21 @@
+System Name:	ValleyNet
+Location:	Mesa
+County:	Cedar
+System Type:	Project 25 Phase II
+System Voice:	APCO-25 Common Air Interface Exclusive
+System ID:	Sysid: 1A2 WACN: BEE07
+Last Updated:	July 1, 2026
+RFSS	Site	NAC	Name	County	Freqs
+1 (1)	001 (1)	1A1	Cedar	Cedar	851.0125c	852.1125c	853.5
+1 (1)	002 (2)	1A1	Mesa	Mesa	851.2125c	852.3125
+Cedar Fire
+DEC	Mode	Alpha Tag	Description	Tag
+101	D	Cdr Fire Disp	Dispatch	Fire Dispatch
+102	T	Cdr Fire Tac	Tactical	Fire-Tac
+Harbor Police
+DEC	Mode	Alpha Tag	Description	Tag
+201	DE	Hbr PD Enc	Encrypted	Law Tac
+202	D	Hbr PD Disp	Dispatch	Law Dispatch
+Mesa Schools
+DEC	Mode	Alpha Tag	Description	Tag
+301	D	Mesa Bus	Buses	Schools

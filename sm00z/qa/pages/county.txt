@@ -1,0 +1,7 @@
+Cedar County Fire
+Frequency	License	Type	Tone	Alpha Tag	Description	Mode	Tag
+154.13000		RM	100.0 PL	Cdr Fire	Dispatch	FMN	Fire Dispatch
+154.28000		M		Cdr Fire Tac	Tactical	FMN	Fire-Tac
+Harbor Works
+Frequency	License	Type	Tone	Alpha Tag	Description	Mode	Tag
+453.20000		RM	5 CC	Hbr Works	Streets	DMR	Public Works

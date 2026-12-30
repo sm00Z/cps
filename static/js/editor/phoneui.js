@@ -5,7 +5,7 @@
 // phone's Back. The pages' data and actions are the same as on a computer, where nothing here runs.
 import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
 import { h, t, button } from "../flasher/dom.js?v=6342bea025";
-import { Grid, modeFamily } from "./grid.js?v=6895408f78";
+import { Grid, modeFamily } from "./grid.js?v=f5f58f2bb0";
 import { icon } from "../phone/shell.js?v=710f9ebe9c";
 
 const ICONS = { add: "M12 5v14M5 12h14", more: "M5 12h.01M12 12h.01M19 12h.01", back: "back", on: "M5 12l5 5 9-10", go: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6 6 18" };
@@ -304,7 +304,7 @@ export function channelChips(g, m, state, redraw) {
 	if (state.kind && !count.has(state.kind)) state.kind = null;
 	const inZone = state.zone && new Set(state.zone.channels);
 	g.only = state.kind || inZone ? (r) => (!state.kind || kind(r) === state.kind) && (!inZone || inZone.has(r)) : null;
-	const names = { fm: "FM", am: "AM", dmr: "DMR", p25: "P25", nxdn: "NXDN", dstar: "D-STAR", m17: "M17", other: t("editor.phone.other") };
+	const names = { fm: "FM", am: "AM", dmr: "DMR", p25: "P25", nxdn: "NXDN", dstar: "D-STAR", m17: "M17", ysf: "YSF", other: t("editor.phone.other") };
 	return [chip(t("editor.phone.all", { n: m.channels.length }), !state.kind && !inZone, () => { state.kind = state.zone = null; redraw(); }),
 		...[...count.keys()].map((k) => chip(names[k], state.kind === k, () => { state.kind = state.kind === k ? null : k; redraw(); })),
 		m.zones.length ? chip(state.zone ? t("editor.phone.zone_is", { name: state.zone.name }) : `${t("editor.phone.zone")} \u203a`, !!state.zone, () => pickOne(t("editor.phone.channels_of"), [[null, t("editor.phone.every_zone")], ...m.zones.map((z) => [z, z.name, t("editor.phone.channels", { n: z.channels.length })])],

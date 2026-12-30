@@ -72,6 +72,10 @@ for (let i = 0; i < 40; i++) {
 	setKind(m, m.channels[i * 7], 3);
 	m.channels[i * 7].system = m.systems[i % 3];
 }
+for (let i = 0; i < 5; i++) {
+	setKind(m, m.channels[i * 7 + 1], 6);	// System Fusion
+	m.channels[i * 7 + 1].params.rxDgid = i * 24;
+}
 m.rxLists.push({ name: "One", contacts: m.contacts.slice(0, 32) }, { name: "Empty", contacts: [] });
 m.zones.push({ name: "A", channels: m.channels.slice(0, 80) }, { name: "B", channels: m.channels.slice(80, 90) });
 m.scanLists.push(newScanList({ name: "Scan", channels: m.channels.slice(0, 20) }));

@@ -5,6 +5,7 @@
 // reading channels past the first block (#31). Run from the repository root:
 //
 //     node tools/check_edits.mjs
+import "./nodom.mjs";
 import { exportTable, importTable, detect } from "../static/js/codeplug/csv.js?v=c16ffd9bbf";
 import { empty, encode, decode, newChannel } from "../static/js/codeplug/model.js?v=89bf988ad1";
 import { importStock, detectStock, PAGE } from "../static/js/codeplug/stock_baofeng.js?v=c16ffd9bbf";

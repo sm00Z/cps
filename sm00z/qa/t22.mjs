@@ -66,6 +66,7 @@ for (const [part, name] of [[0.5, null], [1, "Channel 4000"], [0, "Channel 1"]])
 	}
 }
 await page.locator(".grid td[data-key=name]").first().click();
+await page.keyboard.press("Escape");	// (a click opens the field: Page Down moves in the table once it is closed)
 for (let i = 0; i < 20; i++) await page.keyboard.press("PageDown");
 await seen("PageDown 20 times", "Channel 301");
 await wrap.evaluate((e) => { e.scrollTop = e.scrollHeight; });

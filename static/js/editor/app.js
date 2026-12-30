@@ -5,58 +5,71 @@
 // written back to the radio. Everything runs in the page; the codeplug never leaves it unless the user puts it in a
 // bug report (report.js). The working codeplug is kept in this browser (IndexedDB) so a reload doesn't lose edits.
 
-import { firstTab, firstBanner, lostChannels } from "./firstpart.js?v=68bec37f5a";	// sm00Z: a new listener's first channels
-import { openRrImport } from "./rrpart.js?v=40883fe532";
-import { w2RadioPart } from "./w2radio.js?v=29c179378a";
-import { personalityTab } from "./kpg.js?v=5f8df5996b";
-import { scanTab, scanShowRow } from "./scan.js?v=36da8452a0";
-import { talkgroupsTab } from "./talkgroups.js?v=a4518c0f83";
-import { listMax } from "../codeplug/longlists.js?v=4f463e3163";	// scanner fork: how long an RX list may be
-import { radioSettingsPart } from "./radiosetpart.js?v=0df9198d81";	// scanner fork: the radio's own settings
-import { prioritiesTab, followedTab, roomTab, vfoAutoRow, clockRow, sitesRows } from "./scannerpart.js?v=c48dfe4c04";	// scanner fork
-import { isTalkgroup } from "../codeplug/contactfolders.js?v=7461d90dec";
+import { firstTab, firstBanner, lostChannels } from "./firstpart.js?v=9d22c20d83";	// sm00Z: a new listener's first channels
+import { openRrImport } from "./rrpart.js?v=49f86f475e";
+import { w2RadioPart } from "./w2radio.js?v=3d9a70854b";
+import { personalityTab } from "./kpg.js?v=3b01d4e367";
+import { scanTab, scanShowRow, showScanList } from "./scan.js?v=dd9b20dc9d";
+import { talkgroupsTab, showTalkgroup } from "./talkgroups.js?v=a28f368bbf";
+import { listMax } from "../codeplug/longlists.js?v=a23a4892f2";	// scanner fork: how long an RX list may be
+import { radioSettingsPart } from "./radiosetpart.js?v=42e92942d6";	// scanner fork: the radio's own settings
+import { weatherPart } from "./weatherpart.js?v=a662e31deb";	// sm00Z
+import { tenCodesPart } from "./tencodespart.js?v=a54047c089";	// sm00Z
+import { learnedPart } from "./learnedpart.js?v=fb65236ae3";	// sm00Z
+import { pagersPart } from "./pagerspart.js?v=8367797682";	// sm00Z
+import { scanSetsPart } from "./scansetspart.js?v=5e34b7dff4";	// sm00Z
+import { alertSoundsPart } from "./alertsoundpart.js?v=0175e2c0f2";	// sm00Z
+import { prioritiesTab, followedTab, roomTab, vfoAutoRow, clockRow, sitesRows } from "./scannerpart.js?v=b00764a5d8";	// scanner fork
+import { mhz } from "../codeplug/fields.js?v=33f6aa5be1";
+import { isTalkgroup } from "../codeplug/contactfolders.js?v=173ada235e";
 import { supportAfterSuccess } from "../support.js?v=10ba9525e4";
+import { searchPart, rowsOf, point } from "./searchpart.js?v=3883d17696";	// sm00Z
+import { openWork } from "./workwindow.js?v=3b8e64e6c3";	// sm00Z
 import { h, t, ROOT, HOME, button, notice, download, progressBar, num as fmtNum, date as fmtDate } from "../flasher/dom.js?v=6342bea025";
+import { CABLES } from "../flasher/adapter.js?v=d8f3b5cc29";
 import { equal } from "../flasher/bytes.js?v=b13dcbcbc9";
-import { SM00Z_FEATURES } from "./firmwarefeatures.js";
-import { SerialStream, serialSupported, serialApi, N2UGS_USB, browserErrorKey, knownRadioPort } from "../flasher/link.js?v=85edcb0011";
+import { SM00Z_FEATURES, SM00Z_RX_BANDS } from "./firmwarefeatures.js?v=0e1d570886";
+import { afterPress } from "./press.js?v=a01ed26db0";
+import { SerialStream, serialSupported, serialApi, N2UGS_USB, browserErrorKey, knownRadioPort } from "../flasher/link.js?v=20c2d8d6ad";
 import { CodeplugImage, IDDB_HEADER, EDITOR_REGIONS } from "../codeplug/image.js?v=366cf1638f";
-import { decode, encode, empty, remove, validate, newChannel, newContact, numberAll, assignNumbers } from "../codeplug/model.js?v=3c89ba8560";
-import { LIMITS, decodeGeneral } from "../codeplug/records.js?v=01092c7532";
-import { BOOT_IMAGE_EDGE, packBootImage } from "../codeplug/bootimage.js?v=b2089592ac";
-import { CpsSerial, TransportError, estimate, keepIdentity, IDENTITY, iddbRanges, idDbEnd } from "../codeplug/transport.js?v=21a5558aa3";
-import { FastError } from "../codeplug/fastlink.js?v=32dd815bee";
-import { areaForWrite, familyKey, KEYS, RECORD_KEYS, SIG_STEPS, SIG_HZ_MAX, SIG_HZ_UNIT, SIG_MS_MAX, recordValid, sameRecord } from "../codeplug/kv.js?v=b27ad48704";
-import { toSerial, CLICK_WAIT_MS } from "../flasher/netmode.js?v=9d00354e14";
+import { decode, encode, empty, remove, validate, newChannel, newContact, numberAll, assignNumbers } from "../codeplug/model.js?v=3f12303f08";
+import { LIMITS, decodeGeneral } from "../codeplug/records.js?v=bd56aeb626";
+import { BOOT_IMAGE_EDGE, packBootImage } from "../codeplug/bootimage.js?v=8bd06d98bd";
+import { CpsSerial, TransportError, estimate, keepIdentity, IDENTITY, iddbRanges, idDbEnd } from "../codeplug/transport.js?v=aea23ee6b5";
+import { FastError } from "../codeplug/fastlink.js?v=436ec02dd0";
+import { areaForWrite, familyKey, KEYS, RECORD_KEYS, SIG_STEPS, SIG_HZ_MAX, SIG_HZ_UNIT, SIG_MS_MAX, recordValid, sameRecord } from "../codeplug/kv.js?v=c63016a2a8";
+import { toSerial, CLICK_WAIT_MS } from "../flasher/netmode.js?v=54b8f23975";
 import { convert as convertDb, readHeader as dbHeader } from "../codeplug/iddb.js?v=05d11c802c";
-import { convertIddb, iddbEnd } from "../codeplug/sources/output.js?v=26d9023aae";
-import { FakeCpsRadio } from "../codeplug/fakecps.js?v=912b41b530";
-import { Grid } from "./grid.js?v=6895408f78";
-import { History } from "./undo.js?v=15572a7b77";
-import { unitHex, mdcIddbChanged } from "../codeplug/mdcunits.js?v=43683ebd7c";
+import { convertIddb, iddbEnd } from "../codeplug/sources/output.js?v=a4128980b5";
+import { FakeCpsRadio } from "../codeplug/fakecps.js?v=035d268180";
+import { Grid } from "./grid.js?v=f5f58f2bb0";
+import { runs } from "../codeplug/radiofeatures.js?v=781ddbee54";	// sm00Z
+import { missingParts, withoutMissing, missingChoice, MISSING_CHOICES } from "../codeplug/missing.js?v=b71e246e09";	// sm00Z
+import { changedOnRadio, originOf, sameRadio } from "./origin.js?v=0431b9f54b";	// sm00Z
+import { History } from "./undo.js?v=e3fcc0be3b";
+import { unitHex, mdcIddbChanged } from "../codeplug/mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "../codeplug/mdctx.js?v=06f026cccc";
-import { FIRE_MAX, QC2_GROUPS, newFireTone, playFire } from "../codeplug/firetones.js?v=11eb6fc6cd";
-import { ID_RANGE_MAX, newIdRange } from "../codeplug/idranges.js?v=ad5d518378";
-import { bulkColumns, columns, channelForm, formDialog, membersDialog, refLabel, parseAreaKey } from "./views.js?v=dd7a48ccfc";
-import { systemsTab, systemsShown, modeSettingsPart, keyringPart } from "./modesview.js?v=cf872a99a2";
-import { drawBootPreview, BOOT_PREVIEW_WIDTH, BOOT_PREVIEW_HEIGHT } from "./bootpreview.js?v=d0b14d5702";
-import { syncModes, withoutSecrets } from "../codeplug/channelmodes.js?v=24452bacc0";
-import { openFile, saveBytes, secretFreeBytes, stockAesAreaForWrite, datedName, FileError, imageFrom, saveDraft, loadDraft, clearDraft } from "./files.js?v=b091d9b810";
+import { FIRE_MAX, QC2_GROUPS, newFireTone, playFire } from "../codeplug/firetones.js?v=b7bf0bf196";
+import { ID_RANGE_MAX, newIdRange } from "../codeplug/idranges.js?v=a17e2a06ea";
+import { bulkColumns, columns, channelForm, formDialog, kindShown, membersDialog, refLabel, parseAreaKey } from "./views.js?v=bbd43f65c0";
+import { systemsTab, systemsShown, modeSettingsPart, keyringPart } from "./modesview.js?v=aa1b0804fb";
+import { drawBootPreview, BOOT_PREVIEW_WIDTH, BOOT_PREVIEW_HEIGHT } from "./bootpreview.js?v=0bf865b3c9";
+import { syncModes, withoutSecrets } from "../codeplug/channelmodes.js?v=4ded2715ff";
+import { openFile, saveBytes, secretFreeBytes, stockAesAreaForWrite, datedName, FileError, imageFrom, saveDraft, loadDraft, clearDraft } from "./files.js?v=df35224d1e";
 import { extensions } from "./extensions.js?v=f1b127df20";
-import "./parts.js?v=110dc490b0";
+import "./parts.js?v=3f92bf6909";
 import { aprsMapTab } from "./aprsmappart.js?v=6fa1033ca0";
-import { recordTab } from "./recordpart.js?v=68aa4cac9b";	// sm00Z
-import { callsTab } from "./callspart.js?v=1ec0e827a1";	// sm00Z
-import { Calls, taken } from "../codeplug/calls.js?v=cb9444e742";
+import { recordTab } from "./recordpart.js?v=0fe9fccade";	// sm00Z
+import { callsTab } from "./callspart.js?v=dd344ecdf6";	// sm00Z
+import { Calls, taken } from "../codeplug/calls.js?v=e342b20626";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { initReporting, reportedLine } from "../report.js?v=f9658e4af1";
+import { initReporting, reportedLine } from "../report.js?v=b6c9c1dc82";
 import { updateFor } from "../flasher/version.js?v=978f1ddd1a";
 
-const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B].map((usbVendorId) => ({ usbVendorId }));
 // The rail's groups (sm00Z CPS); every tab in TABS sits in one
 // sm00Z: Radio is a group of its own pages, as the radio's Settings menu groups them; what the Scanner tab held went
 // where it belongs (Radio, Trunking, Check)
-const RADIO_SUBS = ["rSound", "rDisplay", "rKeys", "rListen", "rScan", "rPower", "rLocation", "rStart"];
+const RADIO_SUBS = ["rSound", "rDisplay", "rKeys", "rListen", "rAlerts", "rScan", "rPower", "rLocation", "rStart"];
 const TAB_GROUPS = [
 	["", ["first"]],
 	["radio", RADIO_SUBS],
@@ -77,6 +90,7 @@ const TAB_ICONS = {
 	rDisplay: "M3 5h18v12H3zM8 21h8M12 17v4",
 	rKeys: "M4 7h16v10H4zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M7 13.5h10",
 	rListen: "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z",
+	rAlerts: "M18 9a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9M10 20a2.2 2.2 0 0 0 4 0",
 	rScan: "M12 12l6.5-4.5M21 12a9 9 0 1 1-9-9M16.5 12A4.5 4.5 0 1 1 12 7.5",
 	rPower: "M3 8h15v8H3zM18 10.5h2v3h-2M6 10.5v3M9 10.5v3",
 	rLocation: "M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
@@ -128,11 +142,14 @@ function tabIcon(k) {
 
 // The map is built from the internet, which the app has no access to; callers' names (both kinds) the phone doesn't write to the radio
 const NOT_IN_APP = ["aprsMap", "iddb", "mdcUnits"];
+// sm00Z: the pages of parts a radio's owner can leave out of its firmware: gone with them, unless they hold something
+const TAB_NEEDS = { w2scan: "SCAN", talkgroups: "DMR", contacts: "DMR", idRanges: "DMR", rxLists: "DMR", iddb: "DMR", mdcUnits: "MDC1200", fireTones: "FIRE_TONES",
+	aprs: "APRS", aprsMap: "APRS_MAP", followed: "P25_TRUNK|DMR_TRUNK", priorities: "P25_TRUNK|DMR_TRUNK", record: "CALL_RECORD", calls: "CALL_RECORD" };
 const TABS = ["first", ...RADIO_SUBS, "channels", "zones", "w2scan", "w2pers", "talkgroups", "contacts", "idRanges", "rxLists", "mdcUnits", "iddb", "fireTones", "aprs", "aprsMap", "systems", "followed", "priorities", "record", "calls", "problems", "room"];
 const TABLE_MAX = { channels: LIMITS.channels, zones: LIMITS.zones, contacts: LIMITS.contacts, rxLists: LIMITS.rxLists, dtmfContacts: LIMITS.dtmfContacts, aprs: LIMITS.aprs, fireTones: FIRE_MAX, idRanges: ID_RANGE_MAX, mdcUnits: 65536 * 68 };	// MDC units: the ID database's, not contact slots
 
-import { setBar, sheet, wide, RowList, channelChips, searchBox, phoneMembers, pickMany } from "./phoneui.js?v=5489c75cb5";	// sm00Z: the Android app
-import { phoneTalkgroups, leaveTalkgroups } from "./phonetg.js?v=8bbdf6f411";
+import { setBar, sheet, wide, RowList, channelChips, searchBox, phoneMembers, pickMany } from "./phoneui.js?v=5b27f39624";	// sm00Z: the Android app
+import { phoneTalkgroups, leaveTalkgroups } from "./phonetg.js?v=8923881667";
 import { inApp, appInfo, mayWrite, appBusy, takeFile } from "../flasher/phoneapp.js?v=c8dfc01679";
 
 const S = {
@@ -159,10 +176,12 @@ const messages = h("div", { class: "ed-messages", "aria-live": "polite" });
 
 // --- Model changes ---
 
-function load(model, name, { fromRadio = false, stockAes = false } = {}) {
+function load(model, name, { fromRadio = false, stockAes = false, origin = null } = {}) {
 	S.model = model;
 	S.stockAes = stockAes;
+	S.stockBase = stockAes ? model.base?.clone() ?? null : null;	// sm00Z: what an imported codeplug's own changes are told by, on any radio
 	S.fromRadio = fromRadio;
+	S.origin = origin;	// sm00Z: the radio it came from (origin.js)
 	S.fileName = name;
 	S.history.reset();
 	S.dirty = false;
@@ -174,15 +193,18 @@ function load(model, name, { fromRadio = false, stockAes = false } = {}) {
 }
 
 // Run fn as one undoable change
-function change(label, fn) {
+// back (sm00Z): fn may have changed something before it returned false: that is taken back
+function change(label, fn, { back = false } = {}) {
 	messages.querySelector(".app-undo")?.remove();	// (its Undo would take back this change instead)
 	S.history.record(S.model, label);
 	const r = fn();
 	if (r === false) {
-		S.history.cancel();
+		if (back) S.history.rollback(S.model);
+		else S.history.cancel();
 		return false;
 	}
 	S.dirty = true;
+	S.edits = (S.edits || 0) + 1;
 	refresh();
 	draftSoon();
 	return true;
@@ -222,7 +244,59 @@ function say(text, kind = "info", { report = null, offerSupport = false } = {}) 
 // --- Rendering ---
 
 function problems() {
-	return validate(S.model, { bands: S.conn?.radio?.bands_hz || null, features: features(), large: !S.conn?.radio || !!S.conn.transport?.store?.limits });
+	return validate(S.model, { bands: S.conn?.radio?.bands_hz || SM00Z_RX_BANDS, features: features(), large: !S.conn?.radio || !!S.conn.transport?.store?.limits })
+		.filter((x) => x.code !== "mode_not_in_radio");	// sm00Z: told together (missingBox), not once for each channel
+}
+
+// --- The search (sm00Z, searchpart.js) ---
+
+// The pages whose settings and sections are searched by what they draw; the tables' records are searched themselves
+const FORM_PAGES = [...RADIO_SUBS, "followed", "priorities", "record"];
+let onPages = ["channels"];	// the pages the rail shows now
+function searchSources() {
+	const m = S.model, pages = onPages, title = (k) => t(`editor.tab.${k}`), groupOf = (k) => TAB_GROUPS.find(([, ks]) => ks.includes(k))?.[0];
+	const zonesOf = new Map();
+	for (const z of m.zones) for (const c of z.channels) zonesOf.has(c) ? zonesOf.get(c).push(z.name) : zonesOf.set(c, [z.name]);
+	const page = (k, then = null) => () => { show(k); if (then) setTimeout(() => then(view), 0); };
+	const row = (k, r) => page(k, () => {
+		const g = S.grid?.table === k ? S.grid.g : null;
+		if (!g) return;
+		if (!g.view.includes(r)) {	// the page's own filter hides it
+			S.filter[k] = "";
+			view.querySelector(".ed-filter").value = "";
+			g.setFilter("");
+		}
+		g.focusRow(r);
+		point(document.activeElement?.closest("tr"));
+	});
+	const table = (k, note, more) => ({ kind: k, items: () => (pages.includes(k) ? m[k].map((r) => ({ name: r.name || String(r.id ?? r.number ?? ""), note: note(r), more: more?.(r), open: row(k, r) })) : []) });
+	const tone = (x) => (x == null || x === "" ? "" : typeof x === "object" ? Object.values(x).join(" ") : String(x));
+	return [
+		{ kind: "pages", items: () => pages.map((k) => ({ name: title(k), note: groupOf(k) ? t(`editor.group.${groupOf(k)}`) : "", open: page(k) })) },
+		{ kind: "settings", items: () => [
+			...FORM_PAGES.filter((k) => pages.includes(k)).flatMap((k) => {
+				const at = RADIO_SUBS.includes(k) ? radioSubTab(k) : (k === "followed" ? followedTab : k === "priorities" ? prioritiesTab : recordTab)(kpgCtx());
+				return rowsOf(at, title(k)).map((x) => ({ ...x, open: page(k, (v) => {
+					const el = x.find(v);
+					point(el, el?.querySelector("input, select, textarea, button"));
+				}) }));
+			}),
+			...["channels", "zones", "contacts", "rxLists"].filter((k) => pages.includes(k)).flatMap((k) => columns(k, m, t, { features: features() }).filter((c) => c.key !== "number" && c.key !== "name")
+				.map((c) => ({ name: c.label, note: title(k), open: page(k, (v) => point([...v.querySelectorAll("thead th")].find((x) => x.textContent.trim().startsWith(c.label)))) }))),
+		] },
+		table("channels", (r) => [mhz(r.rxHz), r.system?.name, ...(zonesOf.get(r) ?? []).slice(0, 2)].filter(Boolean).join(" · "), (r) => `${r.number} ${tone(r.rxTone)} ${(zonesOf.get(r) ?? []).join(" ")} ${r.mode}`),
+		table("zones", (r) => t("editor.search.channels_n", { n: r.channels.length })),
+		{ kind: "talkgroups", items: () => m.contacts.filter(isTalkgroup).map((c) => ({ name: c.name, note: [c.id, c.folder?.name, c.trunk?.name].filter(Boolean).join(" · "), open: () => {
+			showTalkgroup(c);
+			page("talkgroups", (v) => point(v.querySelector(".w2-tree-row.w2-sel")))();
+		} })) },
+		{ kind: "contacts", items: () => m.contacts.filter((c) => !isTalkgroup(c)).map((c) => ({ name: c.name, note: String(c.id ?? ""), open: row("contacts", c) })) },
+		{ kind: "systems", items: () => (pages.includes("systems") ? m.systems ?? [] : []).map((s) => ({ name: s.name, note: t("editor.search.system_n", { n: m.channels.filter((c) => c.system === s).length }),
+			open: page("systems", (v) => point(v.querySelector(`[data-system="${s.number}"]`))) })) },
+		{ kind: "scan", items: () => (m.scanLists ?? []).map((l, i) => ({ name: l.name, note: "", open: () => { showScanList(i); show("w2scan"); } })) },
+		table("rxLists", () => ""), table("fireTones", (r) => r.dtmf || [r.a, r.b].filter(Boolean).join(" / ")),
+		table("mdcUnits", (r) => String(r.id ?? "")), table("idRanges", (r) => ""),
+	];
 }
 
 // The connected radio's firmware features (its probe), which say the channel modes it runs; null without a radio
@@ -230,7 +304,39 @@ function features() {
 	return S.conn ? S.conn.probe?.features ?? "" : SM00Z_FEATURES;
 }
 
+// sm00Z: what the codeplug holds that the radio's firmware can't use (missing.js)
+const missing = () => missingParts(S.model, features());
+const missingWhat = (p) => t(`editor.missing.what_${p.id}`, { n: p.n, mode: kindShown(p.kind, t) });
+// A page's part is shown where the firmware has it, and while the codeplug holds something for it
+const partShown = (feature, ...keys) => !features() || runs(features(), feature) || keys.some((k) => S.model.general[k]);
+// Under the Pages table: the pager tones the radio learned. It holds typed names, so it is drawn again only when they change
+function learnedBox(tab) {
+	if (tab !== "fireTones") return null;
+	const el = h("div", {});
+	let drawn = "";
+	const redraw = () => {
+		const l = S.model.learnedTones ?? [], now = JSON.stringify(l.map((x) => ({ ...x, channel: S.model.channels.includes(x.channel) ? x.channel.name : "" })));
+		if (now === drawn) return;
+		drawn = now;
+		el.replaceChildren(...(l.length || partShown("TONE_LEARN") ? [learnedPart({ S, h, t, change, button, say })] : []));
+	};
+	redraw();
+	return { el, redraw };
+}
+// ... and says so when the firmware doesn't
+function markMissing(tab) {
+	const here = missing().filter((p) => p.tab === tab);
+	view.querySelector(".missing-note")?.remove();
+	if (!here.length) return;
+	view.prepend(h("div", { class: "notice warn missing-note" }, h("p", {}, t("editor.missing.here", { what: here.map(missingWhat).join(", ") })),
+		h("p", {}, button(t("editor.missing.more"), () => show("problems"), { quiet: true }))));
+}
+
 function refresh() {
+	afterPress(redrawAll);	// sm00Z: not between a press and its click, which would lose the click
+}
+
+function redrawAll() {
 	const p = problems();
 	const errors = p.filter((x) => x.level === "error").length;
 	renderToolbar(errors);
@@ -241,13 +347,14 @@ function refresh() {
 		idRanges: (S.model.idRanges ??= []).length,
 		mdcUnits: (S.model.mdcUnits ??= []).length,
 		systems: S.model.systems?.length || 0, w2scan: S.model.scanLists?.length || 0, w2pers: S.model.w2systems?.length || 0,
-		talkgroups: S.model.contacts.filter(isTalkgroup).length, iddb: S.model.iddb?.count || 0, problems: p.length,
+		talkgroups: S.model.contacts.filter(isTalkgroup).length, iddb: S.model.iddb?.count || 0, problems: p.length + missing().length,
 	};
 	// the Systems tab only where a mode that has systems is offered, or the codeplug has systems
 	// The rail (sm00Z CPS): the tabs in groups, each with its icon and count
 	// Personalities only when the codeplug has some (a transmitting radio's); the trunking pages where there are systems
 	const shown = TABS.filter((k) => ((k !== "systems" && k !== "followed" && k !== "priorities") || systemsShown(S.model, features())) &&
-		(k !== "first" || S.tab === "first" || !counts.channels) && (k !== "w2pers" || counts.w2pers > 0) && !(k === "calls" && !mayWrite("recordings")) && !(inApp && NOT_IN_APP.includes(k)));
+		(k !== "first" || S.tab === "first" || !counts.channels) && (k !== "w2pers" || counts.w2pers > 0) && (S.tab === k || counts[k] > 0 || !TAB_NEEDS[k] || !features() || runs(features(), TAB_NEEDS[k])) && !(k === "calls" && !mayWrite("recordings")) && !(inApp && NOT_IN_APP.includes(k)));
+	onPages = shown;	// the search
 	const items = [];
 	for (const [group, keys] of TAB_GROUPS) {
 		const here = keys.filter((k) => shown.includes(k));
@@ -269,7 +376,22 @@ function refresh() {
 		h("span", { class: `ed-state ${S.dirty ? "is-dirty" : "is-saved"}` }, S.dirty ? t("editor.status.unsaved") : t("editor.status.saved")),
 		conn ? h("span", { class: "ed-conn" }, conn) : "");
 	if (inApp) phoneBar();
+	const back = S.tab === drawnTab ? listPlaces() : null;
+	drawnTab = S.tab;
 	renderView(p);
+	back?.();
+}
+
+// sm00Z: the lists of a page that scroll by themselves stay where they were when the page is drawn again: a box checked far
+// down a list doesn't bring its top back. Told apart by their classes, and their order among the same ones
+let drawnTab = null;
+function listPlaces() {
+	const lists = () => {
+		const n = {};
+		return [...view.querySelectorAll(".ed-scanner-table, .ed-scanner-pick, .table-wrap")].map((el) => [`${el.className} ${n[el.className] = (n[el.className] ?? 0) + 1}`, el]);
+	};
+	const was = new Map(lists().filter(([, el]) => el.scrollTop || el.scrollLeft).map(([k, el]) => [k, [el.scrollLeft, el.scrollTop]]));
+	return () => { if (was.size) for (const [k, el] of lists()) if (was.has(k)) [el.scrollLeft, el.scrollTop] = was.get(k); };
 }
 
 function show(tab) {
@@ -287,7 +409,7 @@ function renderToolbar(errors) {
 	save.addEventListener("click", (e) => {
 		if (e.target.closest(".ed-menu-list button")) save.open = false;
 	});
-	const input = h("input", { type: "file", accept: ".bin,.data,.zip,.yaml,.yml,.csv,.txt", hidden: true, onchange: async () => {
+	const input = h("input", { type: "file", accept: ".bin,.data,.zip,.yaml,.yml,.csv,.txt,.img", hidden: true, onchange: async () => {
 		const f = input.files?.[0];
 		input.value = "";
 		if (f) await openPicked(f.name, new Uint8Array(await f.arrayBuffer()));
@@ -307,25 +429,31 @@ function renderToolbar(errors) {
 }
 
 function renderView(p) {
+	drawView(p);
+	if (S.tab !== "problems") markMissing(S.tab);	// sm00Z
+}
+
+function drawView(p) {
 	const tab = S.tab;
 	if (RADIO_SUBS.includes(tab)) return view.replaceChildren(radioSubTab(tab));
 	// RadioWorks (W2WFP) screens: scan lists, KPG-style personalities, talkgroups with folders and RadioReference import
 	if (tab === "first") return view.replaceChildren(firstTab({ api: api(), read: readRadio, write: mayWrite("codeplug") ? writeRadio : null, openFile: openPicked, fromRadio: S.fromRadio }));	// sm00Z
 	if (tab === "w2scan") return view.replaceChildren(scanTab(kpgCtx()));
 	if (tab === "w2pers") return view.replaceChildren(personalityTab(kpgCtx()));
+	const importer = () => h("div", { class: "w2-btns" }, button(t("editor.w2c.import_tg"), () => openRrImport(api()), { quiet: true }));
 	const talkgroups = () => [
-		h("div", { class: "w2-btns" }, button(t("editor.w2c.import_tg"), () => openRrImport(api()), { quiet: true })),
+		importer(),
 		talkgroupsTab(kpgCtx(), "tg")];
 	if (tab === "talkgroups") return view.replaceChildren(...(inApp ? [phoneTalkgroups({ ...kpgCtx(), removed }, { bar: phoneBar(), undoItems, tree: () => h("div", {}, ...talkgroups()) })] : talkgroups()));
 	if (tab === "iddb") return view.replaceChildren(extensions.iddbTab(api()));
 	if (tab === "aprsMap") return view.replaceChildren(aprsMapTab(api()));	// N2UGS
-	if (tab === "systems") return view.replaceChildren(systemsTab(api(), features()));
+	if (tab === "systems") return view.replaceChildren(importer(), systemsTab(api(), features()));
 	if (tab === "followed") return view.replaceChildren(followedTab(kpgCtx()));	// sm00Z
 	if (tab === "record") return view.replaceChildren(recordTab(kpgCtx()));	// sm00Z
 	if (tab === "calls") return view.replaceChildren(callsTab(api()));	// sm00Z
 	if (tab === "room") return view.replaceChildren(roomTab(kpgCtx()));	// sm00Z
 	if (tab === "priorities") return view.replaceChildren(prioritiesTab(kpgCtx()));	// scanner fork
-	if (tab === "problems") return view.replaceChildren(problemsTab(p));
+	if (tab === "problems") return view.replaceChildren(missingBox(), ...(p.length || !missing().length ? [problemsTab(p)] : []));
 	if (inApp) return phoneTable(tab);
 	const banner = tab === "channels" && !S.model.channels.length;
 	// a table: keep the grid (focus, sort, selection) when only its rows changed
@@ -346,7 +474,24 @@ function renderView(p) {
 		},
 		onSelect: () => S.grid?.update(),
 		onOpen: tab === "channels" || tab === "zones" || tab === "rxLists" ? (r) => openRecord(tab, r) : null,
+		onNote: (text, bad = false) => {	// why a cell can't be changed, or what was wrong with a value
+			hint.textContent = text;
+			hint.classList.toggle("ed-err", bad);
+			clearTimeout(hintTimer);
+			hintTimer = setTimeout(() => { hint.textContent = t("editor.grid.hint"); hint.classList.remove("ed-err"); }, 7000);
+		},
+		rowMenu: (r) => {
+			const rows = g.selected.has(r) ? g.selection() : [r], n = rows.length, full = S.model[tab].length >= TABLE_MAX[tab];
+			return [
+				g.onOpen ? [t("editor.grid.edit_row"), () => openRecord(tab, r)] : null,
+				[n > 1 ? `${t("editor.duplicate")} (${n})` : t("editor.duplicate"), () => duplicate(tab, g, rows), full],
+				[n > 1 ? `${t("editor.delete")} (${n})` : t("editor.delete"), () => del(tab, g, rows)],
+			].filter(Boolean);
+		},
 	});
+	const hint = h("p", { class: "small muted grid-hint", "aria-live": "polite" }, t("editor.grid.hint"));
+	let hintTimer = null;
+	g.redraw = () => refresh();	// (what waits for a click to end draws the whole page)
 	g.filter = S.filter[tab] || "";
 	g.render();
 	const filter = h("input", { type: "search", class: "ed-filter", placeholder: t("editor.filter"), "aria-label": t("editor.filter"), value: g.filter,
@@ -355,10 +500,11 @@ function renderView(p) {
 			g.setFilter(e.target.value);
 		} });
 	const actions = h("div", { class: "ed-actions" });
-	const update = () => actions.replaceChildren(...tableActions(tab, g));
+	const learned = learnedBox(tab);
+	const update = () => { actions.replaceChildren(...tableActions(tab, g)); learned?.redraw(); };
 	S.grid = { table: tab, g, update };
 	update();
-	view.replaceChildren(...(banner ? [firstBanner(api())] : []), h("div", { class: "ed-bar" }, actions, filter), g.el);
+	view.replaceChildren(...(banner ? [firstBanner(api())] : []), h("div", { class: "ed-bar" }, actions, filter), hint, g.el, ...(learned ? [learned.el] : []));
 }
 
 function tableActions(tab, g) {
@@ -377,8 +523,8 @@ function tableActions(tab, g) {
 	if (tab === "mdcUnits") return out;	// no renumbering: a unit is known by its ID
 	if (tab === "fireTones") {
 		const one = g.targets().length === 1 ? g.targets()[0] : null;
-		out.push(button(t("editor.fire.play"), () => playFire(one), { disabled: !one || !(one.a > 0), quiet: true }),
-			button(t("editor.fire.chart"), () => toneChart(g), { disabled: !one, quiet: true }));
+		out.push(button(t("editor.fire.play"), () => playFire(one), { disabled: !one || !(one.a > 0 || one.dtmf), quiet: true }),
+			button(t("editor.fire.chart"), () => toneChart(g), { disabled: !one || !!one.dtmf, quiet: true }));
 		return out;
 	}
 	if (numbered) out.push(button(t("editor.renumber"), () => renumber(tab), { quiet: true }));
@@ -472,8 +618,7 @@ function addRecord(tab, g) {
 	else if (tab === "zones" || tab === "rxLists") openRecord(tab, r);
 }
 
-function duplicate(tab, g) {
-	const src = g.targets();
+function duplicate(tab, g, src = g.targets()) {
 	const room = TABLE_MAX[tab] - S.model[tab].length;
 	change(t("editor.undo.duplicate"), () => {
 		for (const r of src.slice(0, room)) {
@@ -485,8 +630,7 @@ function duplicate(tab, g) {
 	});
 }
 
-function del(tab, g) {
-	const items = g.targets();
+function del(tab, g, items = g.targets()) {
 	if (!items.length) return;
 	const go = () => change(t("editor.undo.delete"), () => remove(S.model, tab, items));
 	if (items.length === 1) return go();
@@ -560,9 +704,9 @@ function bulkSet(tab, g) {
 		change(t("editor.undo.edit"), () => {
 			for (const r of rows) {
 				err = c.set(r, v);
-				if (err) return false;
+				if (err) return false;	// (all or none: the rows before this one go back)
 			}
-		});
+		}, { back: true });
 		if (err) {
 			errs.hidden = false;
 			errs.textContent = err;
@@ -744,7 +888,7 @@ function radioTab() {
 		h("div", { class: "ed-radio-form w2-radio" },
 			section(t("editor.w2.section"),
 				field("pttDelay", t("editor.w2.ptt_delay"), 4, t("editor.w2.ptt_delay_help"), areaKey("pttDelay"))),
-			...w2RadioPart({ g, S, t, h, change, field })),
+			...w2RadioPart({ g, S, t, h, change, field, has: (f) => runs(feats, f) })),
 	];
 	if (S.conn) {
 		const p = S.conn.probe;
@@ -782,7 +926,7 @@ function radioTab() {
 // sm00Z: one of the Radio pages. The settings are made as one form (radioTab) and each row goes to the page it belongs
 // on; transmit settings, which a receive-only radio has no use for, go nowhere. A row this map doesn't know stays on
 // Start screen & name, so nothing is ever lost from view
-const RS_PAGE = { Sound: "rSound", Display: "rDisplay", Listening: "rListen", Scanning: "rScan", Power: "rPower", Location: "rLocation", Keys: "rKeys" };
+const RS_PAGE = { Sound: "rSound", Display: "rDisplay", Listening: "rListen", Alerts: "rAlerts", Scanning: "rScan", Power: "rPower", Location: "rLocation", Keys: "rKeys" };
 const ROW_PAGE = {
 	"g-callEndTone": "rSound", "g-batteryTone": "rSound", "g-eqRx": "rSound",
 	"g-homeLayout": "rDisplay", "g-tgShow": "rDisplay", "g-nightColor": "rDisplay", "g-nightLevel": "rDisplay",
@@ -811,8 +955,8 @@ function radioSubTab(sub) {
 	}
 	const ctx = kpgCtx();
 	const extra = [];
-	if (sub === "rListen") extra.unshift(vfoAutoRow(ctx), ...sitesRows(ctx));
-	if (sub === "rScan") extra.push(scanShowRow(ctx));
+	if (sub === "rListen") extra.unshift(partShown("VFO_AUTO") ? vfoAutoRow(ctx) : null, ...sitesRows(ctx).filter((_, i) => partShown(["P25_ZONE_FOLLOW", "P25_SITES"][i])));
+	if (sub === "rScan" && partShown("SCAN")) extra.push(scanShowRow(ctx));
 	if (sub === "rLocation") extra.push(clockRow(ctx));
 	const page = [h("h2", {}, t(`editor.tab.${sub}`)), h("p", { class: "small muted" }, t(`editor.rset.intro.${sub}`))];
 	if (sub === "rKeys") {
@@ -825,10 +969,17 @@ function radioSubTab(sub) {
 		if (keys) page.push(keys.previousElementSibling?.tagName === "P" ? keys.previousElementSibling : null, keys);
 	}
 	page.push(h("div", { class: "ed-radio-form" }, h("div", { class: "form-grid" }, ...extra, ...rows)));
+	if (sub === "rAlerts" && partShown("ALERTS", "alertSounds")) page.push(alertSoundsPart({ g: S.model.general, S, h, t, change }));	// sm00Z
+	if (sub === "rAlerts" && partShown("WEATHER", "weatherPlaces")) page.push(weatherPart({ g: S.model.general, S, h, t, change }));	// sm00Z
+	if (sub === "rListen" && partShown("TEN_CODES", "tenCodes", "localCodes")) page.push(tenCodesPart({ g: S.model.general, S, h, t, change, button, download }));	// sm00Z
+	if (sub === "rAlerts" && partShown("PAGERS_OWN", "pagers")) page.push(pagersPart({ g: S.model.general, S, h, t, change }));	// sm00Z
+	if (sub === "rScan" && partShown("SCAN_ZONES", "scanSets")) page.push(scanSetsPart({ S, h, t, change }));	// sm00Z
 	if (sub === "rStart") {
 		const note = full.querySelector(".form-note");
 		if (note) page.push(note);
 	}
+	if (sub === "rStart" && (features() ?? "CODEPLUG_LOCK").split(/[,\s]+/).includes("CODEPLUG_LOCK")) page.push(h("section", { id: "g-lock" },	// sm00Z
+		h("h3", {}, t("editor.lock.section")), h("p", { class: "small muted" }, t("editor.lock.help")), h("p", { class: "small muted" }, t("editor.lock.limits"))));
 	if (!rows.length && !extra.length && sub !== "rKeys") page.push(h("p", { class: "muted" }, t("editor.rset.nothing")));
 	if (S.conn && sub === "rStart") {
 		const p = S.conn.probe;
@@ -954,6 +1105,19 @@ async function playSignalingTone(tone, row) {
 
 // --- Problems tab ---
 
+// sm00Z: what the radio's firmware can't use, and what a write does with it: the setting the write window points to
+function missingBox() {
+	const parts = missing(), now = missingChoice();
+	const sel = h("select", { id: "missing-choice", onchange: () => { missingChoice(sel.value); refresh(); } },
+		...MISSING_CHOICES.map((c) => h("option", { value: c }, t(`editor.missing.set_${c}`))));
+	sel.value = now;
+	return h("section", { id: "missing" }, h("h3", {}, t("editor.missing.title")),
+		parts.length ? h("div", { class: "notice warn" }, h("p", {}, t(S.conn ? "editor.missing.radio" : "editor.missing.release")),
+			h("ul", {}, ...parts.map((p) => h("li", {}, missingWhat(p), " ", button(t("editor.problems.show"), () => show(p.tab), { quiet: true })))),
+			h("p", { class: "small" }, t("editor.missing.kept"))) : h("p", { class: "muted" }, t(S.conn ? "editor.missing.none" : "editor.missing.none_release")),
+		h("p", { class: "missing-set" }, h("label", { for: "missing-choice" }, t("editor.missing.setting")), " ", sel), h("p", { class: "small muted" }, t("editor.missing.setting_help")));
+}
+
 function problemsTab(p) {
 	if (!p.length) return notice(t("editor.problems.none"), "ok");
 	const rows = p.map((x) => {
@@ -1007,9 +1171,33 @@ function chooseStockAes(plan) {
 	});
 }
 
+// Something is about to take the place of the codeplug being edited (what: open, read, new). Without unsaved changes it
+// just goes on; with them: save first, discard them, or cancel. True to go on
+async function mayReplace(what, name = "") {
+	document.querySelector("td.editing :is(input, select)")?.blur();	// a cell still being typed in is a change too
+	if (!S.dirty) return true;
+	const pick = await new Promise((resolve) => {
+		let r = "cancel";
+		const d = dialog(t("editor.unsaved.title"), [h("p", {}, t(`editor.unsaved.${what}`, { name }))], t("editor.unsaved.save"),
+			(close) => { r = "save"; close(); }, () => resolve(r));
+		d.querySelector(".confirm-actions").insertBefore(button(t("editor.unsaved.discard"), () => { r = "discard"; d.close(); }, { danger: true }),
+			d.querySelector(".confirm-actions").lastChild);
+	});
+	if (pick !== "save") return pick === "discard";
+	const saved = await saveFile();
+	if (saved === false) return false;	// (said by saveFile)
+	if (saved === true) return true;
+	// a browser doesn't tell a page whether a download was kept
+	return new Promise((resolve) => {
+		let ok = false;
+		dialog(t("editor.unsaved.check_title"), [h("p", {}, t("editor.unsaved.check"))], t("editor.unsaved.continue"), (close) => { ok = true; close(); }, () => resolve(ok));
+	});
+}
+
 async function openPicked(name, bytes) {
 	try {
 		const f = await openFile(name, bytes);
+		if ((f.kind === "image" || f.kind === "converted") && !(await mayReplace("open", name))) return;
 		if (f.kind === "image") {
 			load(decode(f.image), name.replace(/\.[^.]+$/, ""));
 			say(t("editor.opened", { name }), "ok");
@@ -1044,16 +1232,40 @@ async function openPicked(name, bytes) {
 	}
 }
 
-function saveFile() {
+// Into a file, and whether it is there: true, false (not saved: errors in the codeplug, or the person canceled), or
+// null where that can't be known (a browser's download)
+async function saveFile() {
 	const errors = problems().filter((p) => p.level === "error");
-	if (errors.length) return say(t("editor.err.fix_first", { n: errors.length }), "bad");
-	const img = encode(S.model);
+	if (errors.length) {
+		say(t("editor.err.fix_first", { n: errors.length }), "bad");
+		return false;
+	}
+	const img = encode(S.model), model = S.model, step = S.edits;
 	withoutSecrets(img.bytes);
-	download(`${datedName(S.fileName)}.bin`, saveBytes(img));
+	const name = `${datedName(S.fileName)}.bin`;
+	let saved = null;
+	if (window.sm00zProgram === "cps") {
+		// the program says how the save ended (electron/main.js)
+		saved = await new Promise((resolve) => {
+			const heard = (e) => {
+				if (e.source !== window || !e.data?.sm00zDownload) return;
+				window.removeEventListener("message", heard);
+				resolve(e.data.sm00zDownload === "completed");
+			};
+			window.addEventListener("message", heard);
+			download(name, saveBytes(img));
+		});
+	} else if (inApp) saved = await download(name, saveBytes(img)).then(() => true, () => false);
+	else download(name, saveBytes(img));
+	if (saved === false) {
+		if (!inApp) say(t("editor.unsaved.not_saved"), "warn");
+		return false;
+	}
 	say(t("support.saved"), "ok", { offerSupport: true });
-	S.dirty = false;
+	if (S.model === model && S.edits === step) S.dirty = false;	// (nothing changed while the save window was open)
 	refresh();
 	draftSoon();
+	return saved;
 }
 
 function newCodeplug() {
@@ -1061,8 +1273,7 @@ function newCodeplug() {
 		load(empty(), "codeplug");
 		clearDraft();
 	};
-	if (S.dirty) confirmDialog(t("editor.new_confirm"), t("editor.new"), go);
-	else go();
+	mayReplace("new").then((ok) => ok && go());
 }
 
 // --- Radio ---
@@ -1074,7 +1285,12 @@ async function connect() {
 		diag.note("radio connection lost: connecting again");
 		await dropConnection();
 	}
-	if (S.conn) return S.conn;
+	if (S.conn) {
+		work?.breakWith(() => S.conn?.transport.close());
+		work?.step(t("editor.work.ask"));
+		return S.conn;
+	}
+	work?.step(t("editor.work.look"));
 	let stream, cable = false;
 	if (S.sim) {
 		// #sim-compact: firmware that reads a format C ID database; &release=vYY.M: a radio that runs that release;
@@ -1084,7 +1300,7 @@ async function connect() {
 			// #sim-map (N2UGS): firmware with the APRS Map, and the flash up to the image's end where it lives
 			...(hash.startsWith("#sim-map") || hash.startsWith("#sim-calls") ? { base: 0x700000, end: 0xF00000 } : {}),
 			// #sim-modes: firmware that runs every channel mode the editor knows (modes.js)
-			features: hash.startsWith("#sim-calls") ? "FM,DMR,P25,P25_TRUNK,SIG_TONES,APRS_MAP,CALL_RECORD" : hash.startsWith("#sim-compact") ? "FM,DMR,SPLASH_COLOR,IDDB_COMPACT,SIG_TONES" : hash.startsWith("#sim-map") ? "FM,DMR,SIG_TONES,APRS_MAP" : hash.startsWith("#sim-modes") ? "FM,DMR,SPLASH_COLOR,DMR_TRUNK,P25,P25_TRUNK,NXDN,SIG_TONES" : "FM,DMR,SPLASH_COLOR,SIG_TONES", release: hash.match(/[#&]release=([\w.]+)/)?.[1],
+			features: hash.match(/&features=([A-Z0-9_,]+)/)?.[1] ?? (hash.startsWith("#sim-calls") ? "FM,DMR,P25,P25_TRUNK,SIG_TONES,APRS_MAP,CALL_RECORD" : hash.startsWith("#sim-compact") ? "FM,DMR,SPLASH_COLOR,IDDB_COMPACT,SIG_TONES" : hash.startsWith("#sim-map") ? "FM,DMR,SIG_TONES,APRS_MAP" : hash.startsWith("#sim-modes") ? "FM,DMR,SPLASH_COLOR,DMR_TRUNK,P25,P25_TRUNK,NXDN,SIG_TONES" : "FM,DMR,SPLASH_COLOR,SIG_TONES"), release: hash.match(/[#&]release=([\w.]+)/)?.[1],
 			gitTime: Number(hash.match(/[#&]git_time=(\d+)/)?.[1]) || 0 });
 		stream = S.fake.stream();
 	} else {
@@ -1096,7 +1312,9 @@ async function connect() {
 		await toSerial({ http: false, ms: CLICK_WAIT_MS });
 		const known = await knownRadioPort([N2UGS_USB, ...CABLES]);
 		let port = known?.port;
+		still();
 		if (!port) {
+			work?.step(t("editor.work.choose"), { person: true });
 			try {
 				port = await serialApi().requestPort({ filters: [N2UGS_USB, ...CABLES] });
 			} catch (e) {
@@ -1120,10 +1338,14 @@ async function connect() {
 		const info = port.getInfo?.() || {};
 		cable = !(info.usbVendorId === N2UGS_USB.usbVendorId && info.usbProductId === N2UGS_USB.usbProductId);
 		diag.note(known ? "port known" : "port chosen", { cable, ...info });
+		work?.step(t("editor.work.open"));
 		stream = known?.stream || await SerialStream.open(port);
 	}
 	const tr = new CpsSerial(stream, { cable });
+	work?.breakWith(() => tr.close());
+	work?.step(t("editor.work.ask"));
 	try {
+		still();
 		const { radio, probe } = await tr.identify(S.radios);
 		diag.note("radio found", { radio: radio.id, board: probe.board, git: probe.git, features: probe.features });
 		// dbKnown: the radio's ID database is the model's (read or written since the model was loaded)
@@ -1158,6 +1380,12 @@ function radioError(e) {
 
 // A failure with a radio: into the log and the console with what was being done, then shown with the way to report it
 async function fail(stage, e) {
+	if (work?.stopped) {	// whatever broke, it was the Cancel button
+		diag.note("canceled", { stage });
+		await dropConnection();
+		const wrote = stage === "write codeplug" || stage === "verify codeplug" || stage === "finish write";
+		return say(t(wrote ? "editor.radio_err.stopped" : "editor.work.canceled"), wrote ? "bad" : "info");
+	}
 	const rec = diag.error(stage, e);
 	await dropConnection();
 	const msg = radioError(e);
@@ -1189,7 +1417,21 @@ async function ensureStorage(c) {
 	return true;
 }
 
+// Canceled between two steps
+function still() {
+	if (work?.stopped) throw new TransportError("stopped");
+}
+
 async function withProgress(title, fn) {
+	if (work) {
+		still();
+		const w = work;
+		try {
+			return await fn(w.progress(title), w.signal);
+		} finally {
+			w.step(t("editor.work.finish"));
+		}
+	}
 	const bar = progressBar();
 	const ctrl = new AbortController();
 	const d = dialog(title, [bar.el], null, null, () => ctrl.abort(), { cancel: t("editor.stop") });
@@ -1204,14 +1446,18 @@ async function withProgress(title, fn) {
 // started a second connection to the same port: it failed with "The port is already open", and its failure dropped
 // the first connection too
 let radioBusy = false;
-async function exclusive(fn) {
+let work = null;	// sm00Z: the action's window (workwindow.js), there from the click
+async function exclusive(fn, title = t("editor.work.title")) {
 	if (radioBusy) return diag.note("radio busy: click ignored");
 	radioBusy = true;
+	work = openWork(title);
 	appBusy(t("app.busy.codeplug"));	// the Android app stays awake
 	try {
 		return await fn();
 	} finally {
 		radioBusy = false;
+		work.close();
+		work = null;
 		appBusy(null);
 	}
 }
@@ -1273,7 +1519,48 @@ async function sameCodeplug(c, img) {
 	return EDITOR_REGIONS.every(([a, b]) => equal(at(now, a, b), at(img, a, b)));
 }
 
+// sm00Z: the codeplug password, asked for when the radio wants one for this: 1 to read, 2 to write. Our writes compare with
+// the radio first, so they need both. Asked again when it is wrong; false: Cancel
+async function authorize(c, what) {
+	for (let wrong = false; c.transport.lock & what; wrong = true) {
+		const digits = await askDigits(wrong);
+		if (!digits) return false;
+		work?.step(t("editor.work.ask"));
+		try {
+			await c.transport.unlock(digits);
+			await onLine(c);
+		} catch (e) {
+			if (!(e instanceof TransportError && e.code === "password_refused")) throw e;
+		} finally {
+			digits.fill(0);
+		}
+	}
+	if (what !== 1 && c.transport.probe.version?.programming_locked === "1") throw new TransportError("programming_locked");
+	return true;
+}
+
+function askDigits(wrong) {
+	return new Promise((resolve) => {
+		let digits = null;
+		const input = h("input", { id: "cp-password", type: "password", inputmode: "numeric", maxlength: "6", autocomplete: "off", pattern: "[0-9]{6}", required: true });
+		const d = dialog(t("editor.lock.title"), [wrong ? h("p", { class: "notice bad", id: "cp-password-wrong" }, t("editor.lock.wrong")) : null,
+			h("p", {}, t("editor.lock.text")), h("div", { class: "form-row" }, h("label", { for: "cp-password" }, t("editor.lock.label")), input), h("p", { class: "small muted" }, t("editor.lock.forgot"))].filter(Boolean),
+			t("editor.lock.go"), (close) => {
+				if (!input.reportValidity()) return;
+				digits = new TextEncoder().encode(input.value);
+				input.value = "";
+				close();
+			}, () => { input.value = ""; resolve(digits); });
+		input.addEventListener("keydown", (e) => {
+			if (e.key === "Enter") { e.preventDefault(); d.querySelector(".confirm-actions button:last-child").click(); }
+		});
+		input.focus();
+	});
+}
+
 async function authorizeRead(c) {
+	if (c.transport.lockable || c.transport.lock) return authorize(c, 1);
+	// firmware before the codeplug password: a PIN with each read
 	if (c.transport.probe.version?.cps_read_pin !== "1") return true;
 	const pin = await new Promise((resolve) => {
 		let digits = null;
@@ -1340,7 +1627,7 @@ function readSkippedIddb() {
 }
 
 async function readRadio() {
-	const go = () => exclusive(async () => {
+	const go = () => exclusive(async () => {	// Read from Radio
 		try {
 			const c = await connect();
 			if (!c) return;
@@ -1356,9 +1643,24 @@ async function readRadio() {
 			const seconds = cached ? 0 : Math.ceil(dbBytes / rate);
 			const readDb = false && dbBytes > 0 && (seconds < IDDB_ASK || await askIddb(c, db, dbBytes, seconds));	// scanner fork: no ID database
 			const t0 = performance.now(), moved = c.transport.moved;
+			let same = false;
 			// the header just read serves as the cache for its own block on a first read
-			const img = await withProgress(t("editor.reading", { radio: c.radio.name }), (bar, signal) =>
-				c.transport.read({ iddb: readDb, signal, cache: c.image || head, progress: (n, total) => bar.set(n, total) }));
+			const img = await withProgress(t("editor.reading", { radio: c.radio.name }), async (bar, signal) => {
+				// sm00Z: a second read asks what changed and fetches only that. Said, or the window is gone before it shows anything
+				const again = !!c.image, from = performance.now();
+				if (again) bar.set(0, 1, t("editor.progress.check"));
+				const r = await c.transport.read({ iddb: readDb, signal, cache: c.image || head, progress: (n, total) => bar.set(n, total, again ? t("editor.progress.check") : "") });
+				// (by what was read: the slower link fetches everything each time)
+				same = again && c.transport.regions.every(([a, b]) => {
+					const x = r.bytes.subarray(a, b), y = c.image.bytes.subarray(a, b);
+					return x.length === y.length && x.every((v, i) => v === y[i]);
+				});
+				if (again) {
+					bar.set(1, 1, t(same ? "editor.progress.same" : "editor.progress.changed"));
+					await new Promise((done) => setTimeout(done, Math.max(1200, 1800 - (performance.now() - from))));
+				}
+				return r;
+			});
 			// how fast this radio and cable read, for the next estimate (a read from the cache says nothing): by the bytes
 			// that crossed the link, not the progress, which also counts blank blocks the fast protocol skips. A read of a
 			// few blocks is mostly round trips: too few to tell
@@ -1370,11 +1672,11 @@ async function readRadio() {
 				// the model without the database (its header erased): a write leaves the radio's as it is
 				img.bytes.fill(0xFF, IDDB_HEADER[0], IDDB_HEADER[1]);
 			}
-			load(decode(img), `${c.radio.id}-codeplug`, { fromRadio: true });
+			load(decode(img), `${c.radio.id}-codeplug`, { fromRadio: true, origin: originOf(c.uid, img, c.image) });
 			c.dbKnown = !db || readDb;
 			S.iddbSkipped = null;	// scanner fork: the database isn't the editor's
 			if (S.iddbSkipped) refresh();
-			say(t("editor.read_done", { radio: c.radio.name, channels: S.model.channels.length, contacts: S.model.contacts.length }), "ok", { offerSupport: true });
+			say(t(same ? "editor.read_same" : "editor.read_done", { radio: c.radio.name, channels: S.model.channels.length, contacts: S.model.contacts.length }), "ok", { offerSupport: true });
 			// the database's format against what this radio's firmware reads (iddb-compact.md 6)
 			const fmt = S.model.iddb?.format;
 			if (fmt === "C" && !c.transport.compact) {
@@ -1392,8 +1694,7 @@ async function readRadio() {
 			S.conn?.transport.endProtectedRead();
 		}
 	});
-	if (S.dirty) confirmDialog(t("editor.read_confirm"), t("editor.read"), go);
-	else go();
+	return mayReplace("read").then((ok) => ok && go());
 }
 
 // Features a newer release may add that change what the editor can do with the radio, with what each gains
@@ -1437,7 +1738,7 @@ async function offerUpdate(c) {
 }
 
 function writeRadio() {
-	return exclusive(planWrite);
+	return exclusive(planWrite, t("editor.write"));
 }
 
 async function planWrite() {
@@ -1451,19 +1752,30 @@ async function planWrite() {
 		const c = await connect();
 		if (!c) return;
 		await c.transport.identify(S.radios);
-		if (c.transport.probe.version?.programming_locked === "1") throw new TransportError("programming_locked");
+		if (!await authorize(c, 3)) return;
 		if (phoneWrite() && !c.transport.store) return say(t("editor.phone.write_old"), "warn");
 		stage = "prepare radio";
 		if (!await ensureStorage(c)) return;
 		stage = "encode codeplug";
 		const file = encode(S.model);
 		stage = "check radio";
+		work?.step(t("editor.work.ask"));
 		await onLine(c);
-		if (!c.image) {
-			stage = "read before write";
-			c.image = await withProgress(t("editor.comparing", { radio: c.radio.name }), (bar, signal) =>
-				c.transport.read({ iddb: false, signal, progress: (n, total) => bar.set(n, total) }));
+		// sm00Z: read again even while the same radio stays connected: its own menus may have changed it since (the fast protocol
+		// fetches only the blocks that differ)
+		stage = "read before write";
+		const had = c.image;
+		c.image = await withProgress(t("editor.comparing", { radio: c.radio.name }), (bar, signal) =>
+			c.transport.read({ iddb: false, signal, cache: had, progress: (n, total) => bar.set(n, total) }));
+		// (the ID database read before stays known as long as its header is the same)
+		if (had && dbHeader(had.bytes) && JSON.stringify(dbHeader(had.bytes)) === JSON.stringify(dbHeader(c.image.bytes))) {
+			for (const [a, b] of iddbRanges(had)) {
+				c.image.ensure(b);
+				c.image.bytes.set(had.bytes.subarray(a, Math.min(b, had.bytes.length)), a);
+			}
 		}
+		// sm00Z: only to the radio it came from is a codeplug an edit of what is there; to any other it goes whole
+		const mine = sameRadio(S.origin, c.uid, c.image), changed = mine ? changedOnRadio(S.origin, c.image) : null;
 		// the ID database goes when it was edited, or when this radio's may differ: a file or draft opened since, or
 		// another radio on the cable. The fast protocol then sends only its blocks that differ
 		const wantsIddb = S.iddbChanged || (!!dbHeader(file.bytes) && !c.dbKnown) || mdcIddbChanged(S.model);	// N2UGS: MDC unit names live there
@@ -1472,19 +1784,20 @@ async function planWrite() {
 		let older = null;
 		if (iddb && dbHeader(file.bytes)?.format === "C" && !c.transport.compact) older = convertDb(file, "N", { end: Math.min(c.transport.end, iddbEnd(c.radio)) });	// N2UGS: below the APRS Map
 		stage = "plan write";
+		still();
+		work?.step(t("editor.work.compare"));
 		// the same codeplug with this radio's own name, ID and boot text kept, and what each would send
 		// (compared byte for byte: two plans can send the same number of bytes. The second is planned only when there
 		// is something to keep: each plan is a pass over every block's CRC)
-		if (S.stockAes) {
-			const problem = stockAesAreaForWrite(file.bytes, c.image.bytes, S.model.base?.bytes);
-			if (problem) return say(t(`editor.stock_aes.${problem.code}`, { id: problem.id }), "bad");
-		} else {
+		const whole = file.clone();	// (before the radio's own settings are merged in)
+		const area = (file) => {
+			if (S.stockAes) return stockAesAreaForWrite(file.bytes, c.image.bytes, (mine ? S.origin.base : S.stockBase)?.bytes);
 			// An opened file is not a snapshot of the target radio. Its live standalone mode tags must travel with its channel records.
-			const forceKeys = S.fromRadio ? [] : S.model.channels.filter((ch) => ch.kind && ch.number && ch.system == null)
+			const forceKeys = mine ? [] : S.model.channels.filter((ch) => ch.kind && ch.number && ch.system == null)
 				.map((ch) => familyKey("tag", ch.number - 1));
 			// (N2UGS fork) and so is its settings area: a file goes with its own keys (trunk systems, the MDC zone table),
 			// not the radio's. Only a codeplug read from this radio merges onto the radio's area
-			const merge = () => areaForWrite(file.bytes, c.image.bytes, S.fromRadio ? S.model.base?.bytes : null, { forceKeys });
+			const merge = () => areaForWrite(file.bytes, c.image.bytes, mine ? S.origin.base.bytes : null, { forceKeys });
 			try {
 				merge();
 			} catch (e) {	// sm00Z: with the radio's own keys it is past the open-firmware layout's 4 KB
@@ -1492,23 +1805,38 @@ async function planWrite() {
 				file.widen();
 				merge();
 			}
-		}
-		const kept = keepIdentity(file, c.image);
-		const differs = IDENTITY.some(([a, b]) => kept.bytes.subarray(a, b).some((x, i) => x !== file.bytes[a + i]));
-		const plans = { file: await c.transport.plan(file, c.image, { iddb }) };
-		plans.kept = differs ? await c.transport.plan(kept, c.image, { iddb }) : plans.file;
+			return null;
+		};
+		const variant = async (file, iddb) => {
+			const problem = area(file);
+			if (problem) return { problem };
+			const kept = keepIdentity(file, c.image);
+			const differs = IDENTITY.some(([a, b]) => kept.bytes.subarray(a, b).some((x, i) => x !== file.bytes[a + i]));
+			const plan = await c.transport.plan(file, c.image, { iddb });
+			return { iddb, differs, file: { want: file, ...plan }, kept: differs ? { want: kept, ...await c.transport.plan(kept, c.image, { iddb }) } : { want: file, ...plan } };
+		};
+		// sm00Z: what this radio's firmware can't use goes along or stays off the radio: the owner says (missing.js)
+		const feats = c.transport.probe.features, parts = missingParts(S.model, feats);
+		const all = await variant(file, iddb);
+		if (all.problem) return say(t(`editor.stock_aes.${all.problem.code}`, { id: all.problem.id }), "bad");
+		// (the names of DMR IDs are of no use to a radio without DMR)
+		const less = parts.length ? await variant(withoutMissing(whole, feats), iddb && parts.every((p) => p.feature !== "DMR")) : null;
+		if (less?.problem) return say(t(`editor.stock_aes.${less.problem.code}`, { id: less.problem.id }), "bad");
+		const differs = all.differs;
+		let leave = !less ? false : { leave: true, write: false }[missingChoice()] ?? null;	// null: not said yet
 		let keep = keepPref() && differs;
-		const choice = () => (keep ? { want: kept, ...plans.kept } : { want: file, ...plans.file });
-		diag.note("write plan", { bytes: choice().bytes, sectors: choice().plan.length, iddb, keep });
+		const choice = () => { const v = leave ? less : all; return { ...(keep ? v.kept : v.file), iddb: v.iddb }; };
+		diag.note("write plan", { bytes: choice().bytes, sectors: choice().plan.length, iddb: choice().iddb, keep, missing: parts.map((p) => p.feature).join(" "), leave });
 		const prepared = c.prepared ? `${t("editor.storage.done", { radio: c.radio.name })} ` : "";
 		c.prepared = false;
 		// by the plan, not its bytes: a block written blank counts no bytes
-		if (!choice().plan.length) return say(prepared + t("editor.write_nothing", { radio: c.radio.name }), "ok");
+		still();
+		if (!choice().plan.length && (leave !== null || !less.file.plan.length)) return say(prepared + t("editor.write_nothing", { radio: c.radio.name }), "ok");
 		const callInfo = iddb && String(c.transport.probe.features || "").includes("CALL_RECORD") ? await new Calls(c.transport).info() : null;	// sm00Z
 		const recordingsLost = callInfo ? taken(callInfo, c.transport.base, c.transport.base + idDbEnd(file.bytes)) : 0;
 		const summary = h("p", {});
 		const summarize = () => {
-			const { bytes } = choice();
+			const { bytes, iddb } = choice();
 			const text = [t("editor.write_summary", { radio: c.radio.name, bytes: fmtNum(bytes), seconds: estimate(bytes, c.cable, choice().blocks) })];
 			if (iddb) text.push(t(c.transport.fast ? "editor.write_iddb_fast" : "editor.write_iddb", { n: dbHeader(file.bytes)?.count ?? 0 }));
 			if (older) text.push(t("editor.write_iddb_older"));
@@ -1518,13 +1846,15 @@ async function planWrite() {
 		summarize();
 		const body = [summary];
 		// sm00Z: a codeplug that wasn't read from this radio takes the radio's channels off it
-		if (!S.fromRadio) {
+		if (!mine) {
 			const now = decode(c.image.clone()), lost = lostChannels(now, S.model).length;
 			if (lost) body.push(h("div", { class: "notice warn", id: "write-lost" }, h("p", {}, h("b", {}, t("editor.write_lost", { n: lost, total: now.channels.length }))),
 				h("p", {}, t("editor.write_lost_help"))));
 		}
+		if (changed) body.push(h("div", { class: "notice warn", id: "write-changed" }, h("p", {}, h("b", {}, t("editor.write_changed", { radio: c.radio.name }))),
+			h("ul", {}, ...Object.entries(changed).map(([k, n]) => h("li", {}, `${t(`editor.tab.${k}`)}: ${fmtNum(n)}`))), h("p", {}, t("editor.write_changed_help"))));
 		if (recordingsLost) body.push(h("p", {}, t("editor.write_iddb_room", { size: kb(recordingsLost) })));	// sm00Z
-		if (plans.file.plan.first) body.push(h("p", {}, t("editor.write_store_first")));	// sm00Z: the first write to the codeplug store
+		if (all.file.plan.first) body.push(h("p", {}, t("editor.write_store_first")));	// sm00Z: the first write to the codeplug store
 		if (phoneWrite()) body.push(...phoneNotes(wantsIddb));
 		// offered only when the radio's identity differs from the file's: otherwise there's nothing to keep
 		if (differs) {
@@ -1537,13 +1867,34 @@ async function planWrite() {
 			body.push(h("label", {}, box, " ", t("editor.keep_identity")),
 				h("p", { class: "small muted" }, t("editor.keep_identity_help", { name: g.radioName || none, id: g.dmrId || none })));
 		}
-		dialog(t("editor.write"), body, t("editor.write"), (close) => {
+		if (less) body.push(missingQuestion(parts, leave, (v) => { leave = v; summarize(); askFirst(); }));
+		const d = dialog(t("editor.write"), body, t("editor.write"), (close) => {
+			if (leave === null) return;
+			const box = d.querySelector("#missing-remember");
+			if (box?.checked) missingChoice(leave ? "leave" : "write");
 			close();
-			writeChosen(c, choice(), iddb, prepared);
+			writeChosen(c, choice(), prepared, leave ? parts : null, older ? null : whole);
 		});
+		const askFirst = () => { d.querySelector(".confirm-actions button:last-child").disabled = leave === null; };
+		askFirst();
 	} catch (e) {
 		await fail(stage, e);
 	}
+}
+
+// sm00Z: the write window's question: what this radio's firmware can't use goes along, or stays off the radio
+function missingQuestion(parts, leave, set) {
+	const known = missingChoice() !== "ask";
+	const one = (v, key) => {
+		const r = h("input", { type: "radio", name: "missing", id: `missing-${key}`, onchange: () => set(v) });
+		r.checked = leave === v;
+		return h("div", { class: "missing-one" }, h("label", {}, r, " ", h("b", {}, t(`editor.missing.${key}`))), h("p", { class: "small muted" }, t(`editor.missing.${key}_help`)));
+	};
+	return h("div", { class: "notice warn", id: "write-missing" }, h("p", {}, h("b", {}, t("editor.missing.radio"))),
+		h("ul", {}, ...parts.map((p) => h("li", {}, missingWhat(p)))),
+		h("p", {}, t("editor.missing.ask")), one(true, "leave"), one(false, "write"),
+		known ? h("p", { class: "small" }, t("editor.missing.remembered")) :
+			h("p", {}, h("label", {}, h("input", { type: "checkbox", id: "missing-remember" }), " ", t("editor.missing.remember")), h("br"), h("span", { class: "small muted" }, t("editor.missing.where"))));
 }
 
 // The ID database rewritten in format C for a radio that reads it, as one undoable change; Write to Radio sends it
@@ -1582,7 +1933,8 @@ function phoneNotes(names) {
 		battery !== null && battery < LOW_BATTERY && !charging ? h("p", { class: "notice warn" }, t("editor.phone.battery", { battery })) : null].filter(Boolean);
 }
 
-function writeChosen(c, { want }, iddb, prepared) {
+// whole: the codeplug as it was before what is the radio's own was merged in, for the next write to compare with (sm00Z)
+function writeChosen(c, { want, iddb }, prepared, left = null, whole = null) {
 	return exclusive(async () => {
 		let step = "write codeplug";
 		try {
@@ -1599,12 +1951,20 @@ function writeChosen(c, { want }, iddb, prepared) {
 			c.image = want.clone();
 			if (iddb) c.dbKnown = true;
 			if (iddb || !phoneWrite()) S.iddbChanged = false;
-			S.model.base = want;
-			S.fromRadio = true;
-			S.model.iddb = dbHeader(want.bytes);	// format N when it went to a radio that reads only that
-			S.dirty = false;
+			if (left) {	// sm00Z: parts of this codeplug are only here now: it isn't the radio's, and closing it would lose them
+				S.dirty = S.dirty || S.fromRadio;
+				S.fromRadio = false;
+				S.origin = null;
+			} else {
+				S.model.base = whole ?? want;
+				S.origin = originOf(c.uid, S.model.base, want);
+				S.fromRadio = true;
+				S.model.iddb = dbHeader(want.bytes);	// format N when it went to a radio that reads only that
+				S.dirty = false;
+			}
 			refresh();
-			say(prepared + t("editor.write_done", { radio: c.radio.name, bytes: fmtNum(res.bytes) }), "ok", { offerSupport: true });
+			if (left) draftSoon();
+			say(prepared + t("editor.write_done", { radio: c.radio.name, bytes: fmtNum(res.bytes) }) + (left ? ` ${t("editor.missing.done", { what: left.map(missingWhat).join(", ") })}` : ""), "ok", { offerSupport: true });
 		} catch (e) {
 			await fail(step, e);
 			if (phoneWrite()) messages.firstChild?.append(h("p", {}, "The radio only switches to a codeplug it has received whole. Yours is still here: plug the cable in, turn the radio on and write again, or read the radio to see what it has."));
@@ -1618,7 +1978,7 @@ async function withCalls(title, fn) {
 		const c = await connect();
 		if (!c) return undefined;
 		await c.transport.identify(S.radios);
-		if (c.transport.probe.version?.programming_locked === "1") throw new TransportError("programming_locked");
+		if (!await authorize(c, 3)) return;
 		return await withProgress(title, (bar, signal) => fn(new Calls(c.transport), bar, signal));
 	} catch (e) {
 		await fail("recordings", e);
@@ -1647,12 +2007,13 @@ async function writeMapToRadio(bytes) {
 		const c = await connect();
 		if (!c) return;
 		await c.transport.identify(S.radios);
-		if (c.transport.probe.version?.programming_locked === "1") throw new TransportError("programming_locked");
+		if (!await authorize(c, 3)) return;
 		if (!c.transport.aprsMap) return say(t("editor.amap.no_firmware", { radio: c.radio.name }), "warn");
 		if (c.transport.mapBase == null) throw new TransportError("map_no_room");
 		stage = "prepare radio";
 		if (!await ensureStorage(c)) return;
 		stage = "check radio";
+		work?.step(t("editor.work.ask"));
 		await onLine(c);
 		stage = "check id database";
 		if (await c.transport.mapOverlapsIddb()) return say(t("editor.amap.iddb_overlap"), "bad");
@@ -1689,6 +2050,7 @@ async function dropConnection() {
 function undo() {
 	if (S.history.undo(S.model) !== null) {
 		S.dirty = true;
+		S.edits = (S.edits || 0) + 1;
 		refresh();
 		draftSoon();
 	}
@@ -1697,6 +2059,7 @@ function undo() {
 function redo() {
 	if (S.history.redo(S.model) !== null) {
 		S.dirty = true;
+		S.edits = (S.edits || 0) + 1;
 		refresh();
 		draftSoon();
 	}
@@ -1727,6 +2090,11 @@ function dialog(title, body, okLabel, onOk, onClose = () => {}, { cancel = t("ed
 		onClose();
 	});
 	document.body.append(d);
+	const over = work;	// sm00Z: a question in a radio action takes the place of its window
+	if (over) {
+		over.ask();
+		d.addEventListener("close", () => over.asked());
+	}
 	d.showModal();
 	return d;
 }
@@ -1818,19 +2186,21 @@ function phoneTable(tab) {
 		g.columns = columns(tab, S.model, t, { features: features() });	// (they hold the codeplug, which an undo or a file replaces)
 		if (tab === "channels") chips.replaceChildren(...channelChips(g, S.model, phoneList, redraw));
 		g.setRows(S.model[tab]);
+		learned?.redraw();
 		bar();
 	};
+	const learned = learnedBox(tab);
 	g.onSelect = bar;
 	S.grid = { table: tab, g, update };
 	view.replaceChildren(h("div", { class: "rows-page" }, tab === "channels" && !S.model.channels.length ? firstBanner(api()) : null, searchBox(g.filter, (v) => { S.filter[tab] = v; g.setFilter(v); }, tab === "channels" ? t("editor.phone.find_channel") : t("editor.filter")),
-		tab === "channels" ? chips : null, g.el, picks));
+		tab === "channels" ? chips : null, g.el, picks, learned?.el));
 	update();
 }
 
 // A record's form. fresh: just added, taken back when it isn't kept
 function phoneRecord(tab, r, fresh) {
 	const phone = { count: r.number ? t("editor.members.count", { n: r.number, max: S.model[tab].length }) : "", remove: fresh ? null : () => removed(r.name, () => remove(S.model, tab, [r])), onDrop: fresh ? undo : null };
-	const save = (fn) => { fresh ? (fn(), S.dirty = true, refresh(), draftSoon()) : change(t("editor.undo.edit"), fn); };	// (adding it was the step to undo)
+	const save = (fn) => { fresh ? (fn(), S.dirty = true, S.edits = (S.edits || 0) + 1, refresh(), draftSoon()) : change(t("editor.undo.edit"), fn); };	// (adding it was the step to undo)
 	if (tab === "zones" || tab === "rxLists") {
 		const zone = tab === "zones", key = zone ? "channels" : "contacts", nameCol = columns(tab, S.model, t, {}).find((c) => c.key === "name");
 		return phoneMembers({ ...phone, title: r.name, name: r.name, members: r[key], max: zone ? LIMITS.zoneChannels : listMax(S.model, r), add: t(zone ? "editor.phone.add_channels" : "editor.phone.add_tgs"),
@@ -1902,6 +2272,7 @@ function api() {
 		get tab() { return S.tab; },
 		show,
 		get radio() { return S.conn?.radio || null; },
+		get features() { return features(); },
 		// whether the connected radio reads a format C ID database; null without a radio
 		get compact() { return S.conn ? S.conn.transport.compact : null; },
 		upgradeIddb,
@@ -1914,7 +2285,9 @@ function api() {
 		// the radio's ID database when a read skipped it ({count, bytes, seconds}), and reading it now
 		get iddbSkipped() { return S.iddbSkipped; },
 		readSkippedIddb,
-		withCalls: (title, fn) => exclusive(() => withCalls(title, fn)),	// sm00Z: the Recordings page
+		withCalls: (title, fn) => exclusive(() => withCalls(title, fn), title),	// sm00Z: the Recordings page
+		hasTrace: runs(features() || SM00Z_FEATURES, "TRACE_LOG"),	// (never the ready-made firmware: shown with a radio that has it)
+		firmware: () => S.conn?.probe?.git ?? "",
 		writeMap: (bytes) => exclusive(() => writeMapToRadio(bytes)),	// N2UGS: the APRS Map tab
 		encode: () => encode(S.model),
 		decode, numberAll,
@@ -1951,7 +2324,7 @@ function reportNames() {
 
 async function start() {
 	initReporting({ tool: "editor", context: reportContext, names: reportNames });
-	root.replaceChildren(h("div", { class: "ed-head" }, h("div", { class: "ed-doc" }, docIcon(), status), toolbar), messages, h("aside", { class: "ed-rail" }, tabs), view);
+	root.replaceChildren(h("div", { class: "ed-head" }, h("div", { class: "ed-doc" }, docIcon(), status), inApp ? null : searchPart(searchSources), toolbar), messages, h("aside", { class: "ed-rail" }, tabs), view);
 	try {
 		const r = await fetch(`${ROOT}data/radios.json`);
 		S.radios = (await r.json()).radios || [];
@@ -1973,16 +2346,14 @@ async function start() {
 // The Android app's start page: #open brings the file chosen there, #read reads the radio. Once: a reload does neither
 async function fromStartPage() {
 	const job = location.hash;
-	if (job === "#calls" || job === "#sim-calls") show("calls");
+	if (job === "#calls" || job.startsWith("#sim-calls")) show("calls");
 	if (S.tab === "first") show("first");
 	if (job !== "#open" && job !== "#read") return;
 	history.replaceState(history.state, "", location.pathname);
 	if (job === "#read") return readRadio();
 	const f = await takeFile();
 	if (!f) return;
-	const go = () => openPicked(f.name, f.bytes);
-	if (S.dirty) confirmDialog(t("editor.open_dirty", { name: f.name }), t("editor.phone.open"), go);
-	else await go();
+	await openPicked(f.name, f.bytes);	// (it asks about unsaved changes)
 }
 
 start();
