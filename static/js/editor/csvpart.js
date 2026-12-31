@@ -4,9 +4,9 @@
 // File takes either back. An import is one undoable change, and its problems are listed by row and column.
 
 import { register } from "./extensions.js?v=f1b127df20";
-import { exportTable, exportAll, importTable, importAll, TABLES, CsvError } from "../codeplug/csv.js?v=fc31b44370";
+import { exportTable, exportAll, importTable, importAll, TABLES, CsvError } from "../codeplug/csv.js?v=04d767acd6";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
-import { datedName } from "./files.js?v=df35224d1e";
+import { datedName } from "./files.js?v=726c845596";
 
 const TABLE_TABS = Object.keys(TABLES);
 
@@ -23,12 +23,12 @@ register({
 
 	async openText(f, name, api) {
 		if (f.kind === "csv") {
-			run(api, name, (m) => [{ name, ...importTable(m, f.text) }]);
+			run(api, name, (m, opts) => [{ name, ...importTable(m, f.text, undefined, opts) }]);
 			return true;
 		}
 		if (f.kind === "csv-set") {
-			run(api, name, (m) => {
-				const { results, skipped } = importAll(m, f.files);
+			run(api, name, (m, opts) => {
+				const { results, skipped } = importAll(m, f.files, opts);
 				if (!results.length) throw new CsvError("not_a_table");
 				return [...results, ...skipped.map((n) => ({ name: n, skipped: true }))];
 			});
@@ -49,19 +49,29 @@ async function saveAll(api) {
 	api.download(`${base(api)}-csv.zip`, await zip(exportAll(api.model)));
 }
 
-function run(api, name, fn) {
+// keep: undefined asks when the file would take entries away; nothing is changed until it's answered
+function run(api, name, fn, keep) {
 	const { t, h } = api;
-	let results = null, error = null;
+	let results = null, error = null, gone = 0;
 	api.change(t("editor.csv.undo", { name }), () => {
 		try {
-			results = fn(api.model);
+			results = fn(api.model, { keep });
+			gone = results.reduce((n, r) => n + (r.removed || 0), 0);
+			if (gone && keep === undefined) return false;
 		} catch (e) {
 			if (!(e instanceof CsvError)) throw e;
 			error = e;
 			return false;
 		}
-	});
+	}, { back: true });
 	if (error) return api.say(t(`editor.csv.err.${error.code}`, { name }), "bad");
+	if (gone && keep === undefined) {
+		const where = results.filter((r) => r.removed).map((r) => `${t(`editor.tab.${r.table}`)}: ${r.removed}`).join(", ");
+		const answer = (k) => (close) => { close(); run(api, name, fn, k); };
+		api.dialog(t("editor.csv.gone_title"), [h("p", {}, t("editor.csv.gone", { name, n: gone, where })), h("p", {}, t("editor.csv.gone_hint"))],
+			t("editor.csv.gone_remove"), answer(false), () => {}, { other: [t("editor.csv.gone_keep"), answer(true)], primary: false });
+		return;
+	}
 	const done = results.filter((r) => !r.skipped);
 	const lines = done.map((r) => t("editor.csv.result", {
 		table: t(`editor.tab.${r.table}`), added: r.added, updated: r.updated, removed: r.removed,

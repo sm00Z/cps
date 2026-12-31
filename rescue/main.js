@@ -9,7 +9,8 @@ const http = require("http");
 const path = require("path");
 const { register } = require("./host.js");
 
-const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B];	// FTDI, CH340, CP210x, Prolific programming cables
+// Programming cables: FTDI, CH340, CP210x, Prolific, RT Systems, and the AIOC by its product id too (static/js/flasher/adapter.js CABLES)
+const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B, 0x2100], AIOC = { vid: 0x1209, pid: 0x7388 };
 const PORT_WAIT_MS = 8000;
 const PACKED = path.join(__dirname, "site");
 const SITE = fs.existsSync(PACKED) ? PACKED : path.join(__dirname, "..");
@@ -40,7 +41,7 @@ const listen = (ports) => new Promise((resolve, reject) => {
 
 function ports(ses) {
 	const id = (v) => (/^[0-9]+$/.test(String(v ?? "")) ? parseInt(v, 10) : parseInt(String(v ?? ""), 16) || 0);
-	const isCable = (p) => CABLES.includes(id(p.vendorId));
+	const isCable = (p) => CABLES.includes(id(p.vendorId)) || (id(p.vendorId) === AIOC.vid && id(p.productId) === AIOC.pid);
 	ses.setPermissionCheckHandler((wc, permission) => permission === "serial");
 	ses.setPermissionRequestHandler((wc, permission, cb) => cb(permission === "serial"));
 	ses.setDevicePermissionHandler((d) => d.deviceType === "serial");

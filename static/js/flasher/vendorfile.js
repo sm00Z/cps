@@ -15,7 +15,7 @@
 import { sha256, u32le, startsWith } from "./bytes.js?v=b13dcbcbc9";
 import { unzip } from "./zip.js?v=1a8b14e683";
 import * as stockfw from "./stockfw.js?v=086401ccd7";
-import * as c7 from "./c7000.js?v=a7b2a3c1be";
+import * as c7 from "./c7000.js?v=e91626b0d7";
 
 const MAX_DEPTH = 3;	// zips inside zips
 const MIN_SIZE = 64 * 1024;	// smaller than any firmware image or readout

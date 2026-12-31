@@ -28,7 +28,7 @@ const one = async (l) => {
 			await page.screenshot({ path: out(`lang-${l}-${what}-${width}.png`), fullPage: true });
 			return r.text;
 		};
-		await page.goto(`http://127.0.0.1:47325/${l}/codeplug/`, { waitUntil: "networkidle" });
+		await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/${l}/codeplug/`, { waitUntil: "networkidle" });
 		page.setDefaultTimeout(8000);
 		await page.locator("dialog.whatsnew[open] button").last().click().catch(() => {});
 		await page.getByRole("button", { name: T["first.button"], exact: true }).first().click();
@@ -36,7 +36,7 @@ const one = async (l) => {
 			await page.locator(`#first-way-${w} > summary`).click();
 			if (!(await look(`first-${w}`)).includes(T[`first.way.${w}`])) faults.push(`first ${w}: title missing`);
 		}
-		await page.goto(`http://127.0.0.1:47325/${l}/flash/`, { waitUntil: "networkidle" });
+		await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/${l}/flash/`, { waitUntil: "networkidle" });
 		await look("flash");
 		await page.locator("dialog[open] button.btn-primary").last().click().catch(() => {});
 		await look("tasks");
@@ -46,7 +46,7 @@ const one = async (l) => {
 		if (!text.includes(T["page.unchecked"])) faults.push("doesn't say that the translation is unchecked");
 		for (const k of ["flash.other.text"]) if (!text.includes(T[k]) || T[k] === en[k]) faults.push(`${k} not shown`);
 		if (process.env.FILE && width > 700) {
-			await page.goto(`http://127.0.0.1:47325/${l}/codeplug/#sim-calls`, { waitUntil: "networkidle" });
+			await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/${l}/codeplug/#sim-calls`, { waitUntil: "networkidle" });
 			await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 			await page.locator(".ed-toolbar input[type=file]").setInputFiles(process.env.FILE);
 			await page.locator('[data-tab="rListen"]').waitFor(); await page.waitForTimeout(600);
@@ -59,7 +59,7 @@ const one = async (l) => {
 		}
 		// Recovery: a backup, a check that finds nothing, and one that finds something
 		const press = async (key) => { await page.getByRole("button", { name: T[`rescue.${key}`], exact: true }).first().click(); }, sees = (key) => page.getByText(T[`rescue.${key}`], { exact: true }).first().waitFor({ timeout: 40000 });
-		await page.goto(`http://127.0.0.1:47325/rescue/app/?lang=${l}#sim`, { waitUntil: "networkidle" });
+		await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/rescue/app/?lang=${l}#sim`, { waitUntil: "networkidle" });
 		await sees("home.title"); if (!(await look("rescue-start")).includes(T["rescue.unchecked"])) faults.push("Recovery doesn't say that the translation is unchecked");
 		await press("connect.title"); await look("rescue-connect"); await press("connect.ready"); await sees("radio.title"); await look("rescue-radio");
 		await press("home.backup"); await sees("backup.done"); await look("rescue-backup"); await press("to_start");

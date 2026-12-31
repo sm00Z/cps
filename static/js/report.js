@@ -6,8 +6,8 @@
 // positions, serial numbers and file paths are taken out. Nothing is sent from here
 
 import * as diag from "./diag.js?v=6bc65dfa33";
-import { h, t, ROOT, button, download, stopBars } from "./flasher/dom.js?v=6342bea025";
-import { inApp } from "./flasher/phoneapp.js?v=c8dfc01679";
+import { h, t, ROOT, button, download, stopBars } from "./flasher/dom.js?v=cf4334354d";
+import { inApp } from "./flasher/phoneapp.js?v=fe2058ac57";
 
 let namesFn = () => [];
 let site = {};

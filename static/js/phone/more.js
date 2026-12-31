@@ -4,9 +4,9 @@
 import { chosen, choose } from "../theme.js?v=de3569290d";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 import { LANGS } from "../langs.js?v=55311868cd";
-import { inApp, appInfo, appDownloads, appLanguage, chooseLanguage } from "../flasher/phoneapp.js?v=c8dfc01679";
+import { inApp, appInfo, appDownloads, appLanguage, chooseLanguage } from "../flasher/phoneapp.js?v=fe2058ac57";
 import { updates } from "./updates.js?v=834139ea0d";
-import { shell, inLanguage } from "./shell.js?v=710f9ebe9c";
+import { shell, inLanguage } from "./shell.js?v=93d54ecfee";
 
 shell("more", "app.nav.more");
 if (inApp) {

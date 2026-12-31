@@ -2,12 +2,12 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The sm00Z Android app's start page: whether the cable is plugged in, when the radio was last backed up, and the
 // jobs as large buttons.
-import { inApp, appInfo, pickFile, giveFile } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { lastBackup, firmware } from "./jobs.js?v=d1a7224ad3";
+import { inApp, appInfo, pickFile, giveFile } from "../flasher/phoneapp.js?v=fe2058ac57";
+import { lastBackup, firmware } from "./jobs.js?v=5ecbe8ef87";
 import { updateLine } from "./updates.js?v=834139ea0d";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 import { newest, isNew } from "./news.js?v=98138ef44e";
-import { shell, inLanguage } from "./shell.js?v=710f9ebe9c";
+import { shell, inLanguage } from "./shell.js?v=93d54ecfee";
 
 shell("home", "app.nav.home");
 const { t } = page, $ = (id) => document.getElementById(id);

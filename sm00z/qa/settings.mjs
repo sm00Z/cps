@@ -17,7 +17,7 @@ let failed = 0;
 const check = (what, ok, more = "") => (console.log(`${ok ? "ok  " : "FAIL"} ${what} ${ok ? "" : more}`), ok || failed++);
 page.setDefaultTimeout(8000);
 page.on("pageerror", (e) => issues.push(e.message));
-await page.goto("http://127.0.0.1:47325/codeplug/", { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 await page.locator('input[type="file"]').first().setInputFiles(file);
 await page.waitForTimeout(1500);

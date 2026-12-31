@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sm00Z: прошивка только для приёма и бесплатный CPS для Baofeng DM-32UV</title>
-<meta name="description" content="Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17 и карта APRS. Никогда не передаёт.">
+<meta name="description" content="Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17, System Fusion, пейджеры, оповещения о погоде и карта APRS. Никогда не передаёт.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sm00Z CPS">
 <meta property="og:title" content="sm00Z: прошивка только для приёма и бесплатный CPS для Baofeng DM-32UV">
-<meta property="og:description" content="Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17 и карта APRS. Никогда не передаёт.">
+<meta property="og:description" content="Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17, System Fusion, пейджеры, оповещения о погоде и карта APRS. Никогда не передаёт.">
 <meta property="og:locale" content="ru_RU">
 <!-- seo -->
 <link rel="alternate" hreflang="en" href="../index.html">
@@ -44,7 +44,7 @@
 <meta property="og:locale:alternate" content="ms_MY">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="The sm00Z Project">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.7.0","description":"Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17 и карта APRS. Никогда не передаёт.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"ru","license":"https://opensource.org/license/mit","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.30-cp29-sm00Z-v3.7.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Есть ли бесплатная программа для программирования Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Да. Редактор кодплага sm00Z бесплатный. Он работает в Chrome или Edge на компьютере без установки, а также есть в виде программы для Windows и приложения для Android. Он читает и записывает рацию через кабель программирования, открывает и сохраняет файлы кодплага и работает без сети."}},{"@type":"Question","name":"Может ли sm00Z передавать?","acceptedAnswer":{"@type":"Answer","text":"Нет. sm00Z создана для прослушивания. Все каналы только на приём, а нажатие PTT ничего не делает. Чтобы говорить, используйте другую прошивку, например N2UGS Firmware или RadioFoundry."}},{"@type":"Question","name":"DM-32 и DM-32UV — это одна и та же рация?","acceptedAnswer":{"@type":"Answer","text":"Да. Baofeng продаёт одну и ту же рацию как DM-32 и DM-32UV, и обе работают с этим сайтом. UV-32 похожа внешне, но это другая, чисто аналоговая рация, и эта прошивка не для неё."}},{"@type":"Question","name":"Что sm00Z Firmware добавляет в DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 с транкингом, транкинг DMR Tier III и Connect Plus, голос NXDN, D-STAR и M17, запись вызовов, приоритеты групп, зоны, следующие за сайтом, приём APRS с картой улиц, авиадиапазон AM, определение MDC-1200, тональные вызовы пожарных, списки сканирования и роуминг. Она только принимает: передавать не может. Калибровка рации сохраняется."}},{"@type":"Question","name":"Можно ли вернуться к оригинальной прошивке Baofeng?","acceptedAnswer":{"@type":"Answer","text":"Да. Прошивальщик делает резервную копию рации перед первой установкой, а «Восстановить» возвращает оригинальную прошивку Baofeng из этой копии и вашего файла прошивки Baofeng. Установщик никогда не трогает загрузчик рации."}},{"@type":"Question","name":"Нужен ли Windows или специальный драйвер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Chrome или Edge в macOS, Linux и ChromeOS работают так же, как в Windows. Firefox и Safari не могут связаться с рацией: в них нет Web Serial. В Windows может понадобиться драйвер кабеля программирования. Программе для Windows браузер не нужен."}},{"@type":"Question","name":"Откуда берётся голосовой кодек AMBE?","acceptedAnswer":{"@type":"Answer","text":"Из вашей собственной рации. Сайт никогда не хранит и не загружает проприетарный кодек AMBE: прошивальщик читает его из резервной копии рации или из вашего файла прошивки Baofeng и объединяет в вашем браузере."}},{"@type":"Question","name":"Это открытый код?","acceptedAnswer":{"@type":"Answer","text":"Да. Прошивка и CPS — GPL-3.0-or-later. К каждой версии прилагается исходный код. sm00Z — форк N2UGS CPS и N2UGS Firmware, основанный на RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) и RadioWorks (W2WFP)."}},{"@type":"Question","name":"Где получить помощь по прошивке или CPS для DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Начните с руководства по устранению неполадок на этом сайте. Если не поможет, сохраните отчёт кнопкой Сообщить о проблеме и приложите его к новому обращению (issue) на github.com/sm00z/cps/issues. N2UGS, RadioFoundry и другие проекты не поддерживают sm00Z: пожалуйста, не обращайтесь к ним."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Бесплатная прошивка только для приёма и CPS для Baofeng DM-32UV (DM-32): транкинг P25 и DMR, запись вызовов, NXDN, D-STAR, M17, System Fusion, пейджеры, оповещения о погоде и карта APRS. Никогда не передаёт.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"ru","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Есть ли бесплатная программа для программирования Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Да. Редактор кодплага sm00Z бесплатный. Он работает в Chrome или Edge на компьютере без установки, а также есть в виде программы для Windows и приложения для Android. Он читает и записывает рацию через кабель программирования, открывает и сохраняет файлы кодплага и работает без сети."}},{"@type":"Question","name":"Может ли sm00Z передавать?","acceptedAnswer":{"@type":"Answer","text":"Нет. sm00Z создана для прослушивания. Все каналы только на приём, а PTT ничего не передаёт. Чтобы говорить, используйте другую прошивку, например N2UGS Firmware или RadioFoundry."}},{"@type":"Question","name":"DM-32 и DM-32UV — это одна и та же рация?","acceptedAnswer":{"@type":"Answer","text":"Да. Baofeng продаёт одну и ту же рацию как DM-32 и DM-32UV, и обе работают с этим сайтом. UV-32 похожа внешне, но это другая, чисто аналоговая рация, и эта прошивка не для неё."}},{"@type":"Question","name":"Что sm00Z Firmware добавляет в DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 с транкингом, DMR с транкингом Tier III и Connect Plus, голос NXDN, запись вызовов, приоритеты групп, зоны, следующие за сайтом, приём APRS с картой улиц, авиадиапазон AM, определение MDC-1200, тональные вызовы пожарных, списки сканирования, роуминг, FM-радио и список оповещений. Экспериментально: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, пейджеры, суда, сообщения самолётов и погодные оповещения США. Она только принимает: передавать не может. Калибровка рации сохраняется."}},{"@type":"Question","name":"Можно ли вернуться к оригинальной прошивке Baofeng?","acceptedAnswer":{"@type":"Answer","text":"Да. Прошивальщик делает резервную копию рации перед первой установкой, а «Восстановить» возвращает прошивку Baofeng из этой копии или из собственного файла прошивки Baofeng для вашей рации. Установщик никогда не трогает загрузчик рации."}},{"@type":"Question","name":"Нужен ли Windows или специальный драйвер?","acceptedAnswer":{"@type":"Answer","text":"Для каналов и прошивальщика нет: Chrome или Edge в macOS, Linux и ChromeOS работают так же, как в Windows. Для «Восстановления», то есть полной копии и её возврата, нужна программа для Windows или приложение для Android. Safari не может связаться с рацией: в нём нет Web Serial. С Firefox мы sm00Z не пробовали. В Windows может понадобиться драйвер вашего кабеля программирования. Программе для Windows браузер не нужен."}},{"@type":"Question","name":"Откуда берётся голосовой кодек AMBE?","acceptedAnswer":{"@type":"Answer","text":"Из вашей собственной рации. Сайт никогда не хранит и не загружает проприетарный кодек AMBE: прошивальщик читает его из резервной копии рации или из вашего файла прошивки Baofeng и объединяет в вашем браузере."}},{"@type":"Question","name":"Это открытый код?","acceptedAnswer":{"@type":"Answer","text":"Да. Прошивка и CPS — GPL-3.0-or-later. К каждой версии прилагается исходный код. sm00Z — форк N2UGS CPS и N2UGS Firmware, основанный на RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) и RadioWorks (W2WFP)."}},{"@type":"Question","name":"Где получить помощь по прошивке или CPS для DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Начните с руководства по устранению неполадок на этом сайте. Если не поможет, сохраните отчёт кнопкой Сообщить о проблеме и приложите его к новому обращению (issue) на github.com/sm00z/cps/issues. N2UGS, RadioFoundry и другие проекты не поддерживают sm00Z: пожалуйста, не обращайтесь к ним."}}]}]}</script>
 <!-- /seo -->
 <meta name="generator" content="sm00Z CPS">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -55,7 +55,7 @@
 <link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
 <link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
 <link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
-<link rel="stylesheet" href="../static/css/station.css?v=6324dbe36e">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
 <link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
 <script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -103,17 +103,17 @@
 	<div class="release-card">
 		<div>
 			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Прошивка, которую раздаёт этот прошивальщик</h2>
-			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.30-cp29-sm00Z-v3.7.0</code></p>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
 		</div>
 		<dl class="release-meta">
-			<div><dt>Размер образа</dt><dd id="fw-size">862052 B</dd></div>
-			<div><dt>SHA-256</dt><dd><code id="fw-sha256">36fc9fd4a4593d39740d6bf12f36d3ea8495e90e5916182fd32bb6e3643d4c19</code></dd></div>
+			<div><dt>Размер образа</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
 		</dl>
 		<div class="release-links">
-			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.bin" download>Скачать .bin <span aria-hidden="true">↓</span></a>
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Скачать .bin <span aria-hidden="true">↓</span></a>
 			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Что нового</button>
 			<div>
-				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.json">Манифест</a>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Манифест</a>
 			</div>
 		</div>
 	</div>
@@ -139,13 +139,13 @@
 	<h2 id="fw-title">Что умеет прошивка</h2>
 	<p class="section-lead">sm00Z Firmware заменяет заводскую прошивку DM-32UV открытой. Она сохраняет калибровку и голосовой кодек рации и добавляет:</p>
 	<div class="fw-grid">
-		<article class="fw-card"><p class="fw-tag">ТРАНКИНГ</p><h3>Транкинг по каналу управления</h3><p>P25 Phase 1 и 2, DMR Tier III, Connect Plus и Capacity Plus, только приём. Рация держится за самый сильный сайт, а главный экран показывает группу каждого вызова.</p></article>
+		<article class="fw-card"><p class="fw-tag">ТРАНКИНГ</p><h3>Транкинг по каналу управления</h3><p>P25 Phase 1, DMR Tier III и Connect Plus, только приём. P25 Phase 2 и Capacity Plus экспериментальны. Рация держится за самый сильный сайт, а главный экран показывает группу каждого вызова.</p></article>
 		<article class="fw-card"><p class="fw-tag">ПРИОРИТЕТ</p><h3>Сначала важный вызов</h3><p>Дайте группе приоритет 1, 2 или 3, и её вызовы прервут менее важные. Заблокируйте группы, которые не хотите слышать.</p></article>
 		<article class="fw-card"><p class="fw-tag">ЗАПИСЬ</p><h3>Запись вызовов</h3><p>Рация хранит последние вызовы P25 и DMR, около 3½ часов P25. Слушайте их на рации или сохраняйте как WAV-файлы в редакторе.</p></article>
 		<article class="fw-card"><p class="fw-tag">ЗОНЫ</p><h3>Зона следует за вами</h3><p>В большой системе P25 рация переходит в зону сайта, который слышит: один раз после включения или постоянно в пути. Выбирать вам, можно и отключить.</p></article>
 		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS и карта APRS</h3><p>Приём APRS на FM и DMR: список станций и карта улиц, где каждая услышанная станция отмечена своим символом APRS.</p></article>
 		<article class="fw-card"><p class="fw-tag">СКАНИРОВАНИЕ</p><h3>Сканирование, двойной приём и роуминг</h3><p>Списки сканирования, двойной приём и сканирование зоны, роуминг на самый сильный DMR-ретранслятор и VFO, который сам определяет вид связи.</p></article>
-		<article class="fw-card"><p class="fw-tag">ВЫЗОВЫ</p><h3>MDC-1200 и пожарные тоны</h3><p>Caller ID и Last ID из MDC-1200 и оповещения Quick Call II на выбранных FM-каналах.</p></article>
+		<article class="fw-card"><p class="fw-tag">ВЫЗОВЫ</p><h3>MDC-1200 и пожарные тоны</h3><p>Caller ID и Last ID из MDC-1200 и оповещения о вызовах двумя тонами (Quick Call II) и тональным набором на выбранных каналах.</p></article>
 		<article class="fw-card"><p class="fw-tag">ЭКРАН</p><h3>Экран по вашему вкусу</h3><p>Стили отображения Standard, Tactical, Modern и WaveX, программируемые клавиши, ночной режим, светлая и тёмная темы.</p></article>
 	</div>
 	<p class="fw-foot"><strong>Всегда можно восстановить.</strong> Установщик никогда не трогает загрузчик рации, а сделанная им резервная копия в любой момент вернёт оригинальную прошивку Baofeng.</p>
@@ -196,12 +196,14 @@
 	<h2 id="modes-title">Режимы рации</h2>
 	<ul class="mode-list">
 		<li><b>P25</b><span>Конвенциональный голос и транкинг</span></li>
-		<li><b>DMR</b><span>Цифровой голос, транкинг Tier III и Connect Plus</span></li>
+		<li><b>DMR</b><span>Цифровой голос, транкинг Tier III и Connect Plus, Capacity Plus (эксперимент)</span></li>
 		<li><b>NXDN</b><span>Конвенциональный цифровой голос</span></li>
-		<li><b>M17</b><span>Цифровой голос Codec2</span></li>
-		<li><b>D-STAR</b><span>Цифровой голос DV</span></li>
+		<li><b>M17</b><span>Цифровой голос Codec2 (эксперимент)</span></li>
+		<li><b>D-STAR</b><span>Цифровой голос DV (эксперимент)</span></li>
+		<li><b>System Fusion</b><span>Цифровой голос DN и VW (эксперимент)</span></li>
 		<li><b>FM</b><span>Аналоговый голос</span></li>
 		<li><b>AM</b><span>Приём авиадиапазона</span></li>
+		<li><b>FM radio</b><span>Радиостанции, с памятью станций и их названиями</span></li>
 	</ul>
 </section>
 
@@ -224,11 +226,11 @@
 	<h2 id="faq-title">Вопросы</h2>
 	<div class="faq-list">
 		<details class="faq-item" open><summary>Есть ли бесплатная программа для программирования Baofeng DM-32UV?</summary><p>Да. Редактор кодплага sm00Z бесплатный. Он работает в Chrome или Edge на компьютере без установки, а также есть в виде программы для Windows и приложения для Android. Он читает и записывает рацию через кабель программирования, открывает и сохраняет файлы кодплага и работает без сети.</p></details>
-		<details class="faq-item"><summary>Может ли sm00Z передавать?</summary><p>Нет. sm00Z создана для прослушивания. Все каналы только на приём, а нажатие PTT ничего не делает. Чтобы говорить, используйте другую прошивку, например N2UGS Firmware или RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Может ли sm00Z передавать?</summary><p>Нет. sm00Z создана для прослушивания. Все каналы только на приём, а PTT ничего не передаёт. Чтобы говорить, используйте другую прошивку, например N2UGS Firmware или RadioFoundry.</p></details>
 		<details class="faq-item"><summary>DM-32 и DM-32UV — это одна и та же рация?</summary><p>Да. Baofeng продаёт одну и ту же рацию как DM-32 и DM-32UV, и обе работают с этим сайтом. UV-32 похожа внешне, но это другая, чисто аналоговая рация, и эта прошивка не для неё.</p></details>
-		<details class="faq-item"><summary>Что sm00Z Firmware добавляет в DM-32UV?</summary><p>P25 с транкингом, транкинг DMR Tier III и Connect Plus, голос NXDN, D-STAR и M17, запись вызовов, приоритеты групп, зоны, следующие за сайтом, приём APRS с картой улиц, авиадиапазон AM, определение MDC-1200, тональные вызовы пожарных, списки сканирования и роуминг. Она только принимает: передавать не может. Калибровка рации сохраняется.</p></details>
-		<details class="faq-item"><summary>Можно ли вернуться к оригинальной прошивке Baofeng?</summary><p>Да. Прошивальщик делает резервную копию рации перед первой установкой, а «Восстановить» возвращает оригинальную прошивку Baofeng из этой копии и вашего файла прошивки Baofeng. Установщик никогда не трогает загрузчик рации.</p></details>
-		<details class="faq-item"><summary>Нужен ли Windows или специальный драйвер?</summary><p>Нет. Chrome или Edge в macOS, Linux и ChromeOS работают так же, как в Windows. Firefox и Safari не могут связаться с рацией: в них нет Web Serial. В Windows может понадобиться драйвер кабеля программирования. Программе для Windows браузер не нужен.</p></details>
+		<details class="faq-item"><summary>Что sm00Z Firmware добавляет в DM-32UV?</summary><p>P25 с транкингом, DMR с транкингом Tier III и Connect Plus, голос NXDN, запись вызовов, приоритеты групп, зоны, следующие за сайтом, приём APRS с картой улиц, авиадиапазон AM, определение MDC-1200, тональные вызовы пожарных, списки сканирования, роуминг, FM-радио и список оповещений. Экспериментально: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, пейджеры, суда, сообщения самолётов и погодные оповещения США. Она только принимает: передавать не может. Калибровка рации сохраняется.</p></details>
+		<details class="faq-item"><summary>Можно ли вернуться к оригинальной прошивке Baofeng?</summary><p>Да. Прошивальщик делает резервную копию рации перед первой установкой, а «Восстановить» возвращает прошивку Baofeng из этой копии или из собственного файла прошивки Baofeng для вашей рации. Установщик никогда не трогает загрузчик рации.</p></details>
+		<details class="faq-item"><summary>Нужен ли Windows или специальный драйвер?</summary><p>Для каналов и прошивальщика нет: Chrome или Edge в macOS, Linux и ChromeOS работают так же, как в Windows. Для «Восстановления», то есть полной копии и её возврата, нужна программа для Windows или приложение для Android. Safari не может связаться с рацией: в нём нет Web Serial. С Firefox мы sm00Z не пробовали. В Windows может понадобиться драйвер вашего кабеля программирования. Программе для Windows браузер не нужен.</p></details>
 		<details class="faq-item"><summary>Откуда берётся голосовой кодек AMBE?</summary><p>Из вашей собственной рации. Сайт никогда не хранит и не загружает проприетарный кодек AMBE: прошивальщик читает его из резервной копии рации или из вашего файла прошивки Baofeng и объединяет в вашем браузере.</p></details>
 		<details class="faq-item"><summary>Это открытый код?</summary><p>Да. Прошивка и CPS — GPL-3.0-or-later. К каждой версии прилагается исходный код. sm00Z — форк N2UGS CPS и N2UGS Firmware, основанный на RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) и RadioWorks (W2WFP).</p></details>
 		<details class="faq-item"><summary>Где получить помощь по прошивке или CPS для DM-32UV?</summary><p>Начните с руководства по устранению неполадок на этом сайте. Если не поможет, сохраните отчёт кнопкой <b>Сообщить о проблеме</b> и приложите его к новому обращению (issue) на github.com/sm00z/cps/issues. N2UGS, RadioFoundry и другие проекты не поддерживают sm00Z: пожалуйста, не обращайтесь к ним.</p></details>
@@ -251,9 +253,9 @@
 		<ul>
 			<li><b>sm00Z</b>, от sm00Z Project: прошивка только для приёма, приоритеты групп, запись и журнал вызовов, зоны, следующие за сайтом, увеличенный кодплаг, Recovery и приложение для Android.</li>
 			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: прошивка и редактор, форком которых является sm00Z: Connect Plus, MDC-1200, карта APRS, цвета зон и дизайн этого CPS.</li>
-			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: исходный веб-прошивальщик и редактор кодплага (MIT).</li>
-			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: основа прошивки (GPL-3.0).</li>
-			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25, NXDN и сайт, из которого вырос этот.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: основа прошивки, а также исходный веб-прошивальщик и редактор кодплага (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 на DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: транкинг P25 и NXDN, D-STAR, приёмники судов и самолётов и сайт, из которого вырос этот.</li>
 			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: списки сканирования, персоналии, стили отображения, звук и импорт из RadioReference.</li>
 		</ul>
 		<p><a href="../credits/" hreflang="en">Все авторы и лицензии →</a></p>
@@ -267,12 +269,12 @@
 		<p class="footer-brand">sm00Z · сделано sm00Z Project для DM-32UV</p>
 		<p>Форк N2UGS CPS и N2UGS Firmware на основе RadioFoundry, Open25, NXDN-P25-DM32 и RadioWorks. GPL-3.0-or-later. Не связано с Baofeng.</p>
 		<p class="unchecked">Этот перевод ещё не проверен носителем языка. В случае сомнений верен английский текст: <a href="../index.html" hreflang="en">Английский</a></p>
-		<p class="build-stamp">sm00Z CPS v3.7.0 · sm00Z Firmware 2026.12.30-cp29-sm00Z-v3.7.0 · <time datetime="2026-12-30T05:23Z">2026-12-30 05:23 UTC</time></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
 	</div>
 </footer>
 <script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
 <script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
 
-<script type="module" src="../static/js/pwa.js?v=64da562662"></script>
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
 </body>
 </html>

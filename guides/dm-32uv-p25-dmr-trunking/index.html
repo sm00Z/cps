@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="The sm00Z Project">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"P25 and DMR trunking on the DM-32UV","description":"Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.","inLanguage":"en","dateModified":"2026-12-24","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}],"isBasedOn":{"@type":"CreativeWork","name":"N2UGS CPS guides","author":{"@type":"Person","name":"N2UGS"},"url":"https://github.com/einsteine77/n2ugs-cps"},"proficiencyLevel":"Intermediate"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the DM-32UV do P25 trunking?","acceptedAnswer":{"@type":"Answer","text":"With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."}},{"@type":"Question","name":"Can it follow 700 or 800 MHz systems?","acceptedAnswer":{"@type":"Answer","text":"No. The radio is made for 136 to 174 and 400 to 480 MHz. A setting for receiving past those bands exists, but it is experimental, the radio may be deaf there, and it isn't meant for trunking."}},{"@type":"Question","name":"Does it follow P25 Phase 2?","acceptedAnswer":{"@type":"Answer","text":"Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1."}},{"@type":"Question","name":"Is Connect Plus supported?","acceptedAnswer":{"@type":"Answer","text":"Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not."}},{"@type":"Question","name":"Does the radio register on the system?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site."}},{"@type":"Question","name":"Can it hear encrypted calls?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z has no decryption."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"P25 and DMR trunking on the DM-32UV","description":"Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}],"isBasedOn":{"@type":"CreativeWork","name":"N2UGS CPS guides","author":{"@type":"Person","name":"N2UGS"},"url":"https://github.com/einsteine77/n2ugs-cps"},"proficiencyLevel":"Intermediate"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the DM-32UV do P25 trunking?","acceptedAnswer":{"@type":"Answer","text":"With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."}},{"@type":"Question","name":"Can it follow 700 or 800 MHz systems?","acceptedAnswer":{"@type":"Answer","text":"700 and 800 MHz are experimental. Turn on RX past bands (Settings > Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet."}},{"@type":"Question","name":"Does it follow P25 Phase 2?","acceptedAnswer":{"@type":"Answer","text":"Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1."}},{"@type":"Question","name":"Is Connect Plus supported?","acceptedAnswer":{"@type":"Answer","text":"Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not."}},{"@type":"Question","name":"Does the radio register on the system?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site."}},{"@type":"Question","name":"Can it hear encrypted calls?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z has no decryption."}}]}]}</script>
 <style>
 .page-guide .doc-layout > * { min-width: 0; }
 .page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
@@ -47,7 +47,7 @@
 <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=d048d043d7">
 <link rel="stylesheet" href="../../static/css/tokens.css?v=4e00799cba">
 <link rel="stylesheet" href="../../static/css/site.css?v=7af72269ba">
-<link rel="stylesheet" href="../../static/css/station.css?v=6324dbe36e">
+<link rel="stylesheet" href="../../static/css/station.css?v=f4a482e87e">
 <link rel="stylesheet" href="../../static/css/look.css?v=4acf0f7acf">
 <script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -71,9 +71,9 @@
 <article class="prose">
 <p class="small muted"><a href="../../">Home</a> › <a href="../../guides/">Guides</a> › P25 and DMR trunking</p>
 <h1>P25 and DMR trunking on the DM-32UV</h1>
-<p class="byline">From <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's guide</a>, changed for sm00Z by the sm00Z Project · Updated <time datetime="2026-12-24">December 24, 2026</time> · 8 min read</p>
+<p class="byline">From <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's guide</a>, changed for sm00Z by the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time> · 8 min read</p>
 <p class="lead">On a trunked system, calls move between frequencies. sm00Z listens to the control channel, which announces each call, and goes to the frequency where the call is. It never registers or transmits.</p>
-<figure><img src="../../static/img/guides/radio-screens.webp" width="1280" height="364" alt="Five sm00Z screens on the radio" loading="lazy" decoding="async"><figcaption>From left: waiting for a call, a Priority 1 call, the menu, the recordings, and APRS without a map.</figcaption></figure>
+<figure><img src="../../static/img/guides/radio-screens.webp" width="1726" height="492" alt="Five sm00Z screens on the radio" loading="lazy" decoding="async"><figcaption>From left: waiting for a call, a Priority 1 call, the menu, the recordings, and APRS without a map.</figcaption></figure>
 <h2 id="kinds">What it follows</h2>
 <ul>
 <li><strong>P25 Phase 1</strong> on VHF and UHF, with several sites.</li>
@@ -92,21 +92,22 @@
 </ol>
 <div class="notice info"><p><strong>A big system:</strong> make a zone for each county with that county's sites, and one roaming channel for the whole system. Then the radio's zone can follow you.</p></div>
 <h2 id="home">What Home shows</h2>
-<figure><img src="../../static/img/guides/trunk-screens.webp" width="1025" height="364" alt="Four Home screens on a trunked channel" loading="lazy" decoding="async"><figcaption>Hearing a site, looking for one, no site in range, and a patched call.</figcaption></figure>
+<figure><img src="../../static/img/guides/trunk-screens.webp" width="1384" height="492" alt="Four Home screens on a trunked channel" loading="lazy" decoding="async"><figcaption>Hearing a site, looking for one, no site in range, and a patched call.</figcaption></figure>
 <table><thead><tr><th>You see</th><th>It means</th></tr></thead><tbody>
 <tr><td>SITE and a number</td><td>The radio hears that site's control channel</td></tr>
 <tr><td>FINDING</td><td>It looks for a control channel</td></tr>
 <tr><td>ROAMING</td><td>It looks at other sites</td></tr>
 <tr><td>NO SITE</td><td>None of the channel's sites is heard here</td></tr>
-<tr><td>PATCH</td><td>The call is on a patch that holds one of your Priority 1 talkgroups</td></tr>
+<tr><td>PATCH and a number</td><td>The call is on a patch that holds one of your Priority 1 talkgroups</td></tr>
+<tr><td>PHASE 1, PHASE 2 (or PH 1, PH 2)</td><td>How the call is sent</td></tr>
 </tbody></table>
 <p>During a call, Home shows the talkgroup, who is talking, the call's priority and the signal.</p>
 <h2 id="strongest">It stays on the strongest site</h2>
-<p>The radio compares the sites when it starts, and looks for a stronger one between calls. It moves only when the other is over 6 dB stronger, twice. So it doesn't jump between two alike.</p>
+<p>The radio compares the sites when it starts, and looks for a stronger one between calls. It moves only when the other is over 6 dB stronger: twice, or once when the site it has is weak. So it doesn't jump between two alike.</p>
 <h2 id="priorities">Priorities, lockouts and patches</h2>
 <ul>
 <li><strong>Priority 1, 2 and 3:</strong> a Priority 1 call interrupts lower ones and turns the light red.</li>
-<li><strong>Lock out:</strong> the talkgroup is never played.</li>
+<li><strong>Lock out:</strong> the talkgroup is skipped.</li>
 <li><strong>Patches:</strong> when a dispatcher joins talkgroups and one of them is your Priority 1, the radio follows the patch.</li>
 </ul>
 <p>Set them in the editor under <strong>Priorities</strong>, or on the radio in the menu, <kbd>9</kbd> Priority.</p>
@@ -122,14 +123,14 @@
 <p>A zone you pick by hand stays. <strong>Zones › Resume following</strong>, or turning the radio off and on, goes back to automatic.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>VHF and UHF only, not 700 or 800 MHz.</li>
+<li>Made for VHF and UHF. 700 and 800 MHz are experimental. Turn on RX past bands (Settings › Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet.</li>
 <li>P25 systems with a Phase 2 control channel aren't followed.</li>
 <li>No encrypted calls.</li>
 <li>One call at a time: the radio has one receiver.</li>
 <li>In some places the law limits what you may listen to, or having a scanner in a vehicle. Know your local rules.</li>
 </ul>
 
-<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Does the DM-32UV do P25 trunking?</summary><p>With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25.</p></details><details class="faq-item"><summary>Can it follow 700 or 800 MHz systems?</summary><p>No. The radio is made for 136 to 174 and 400 to 480 MHz. A setting for receiving past those bands exists, but it is experimental, the radio may be deaf there, and it isn't meant for trunking.</p></details><details class="faq-item"><summary>Does it follow P25 Phase 2?</summary><p>Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1.</p></details><details class="faq-item"><summary>Is Connect Plus supported?</summary><p>Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not.</p></details><details class="faq-item"><summary>Does the radio register on the system?</summary><p>No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site.</p></details><details class="faq-item"><summary>Can it hear encrypted calls?</summary><p>No. sm00Z has no decryption.</p></details></div>
+<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Does the DM-32UV do P25 trunking?</summary><p>With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25.</p></details><details class="faq-item"><summary>Can it follow 700 or 800 MHz systems?</summary><p>700 and 800 MHz are experimental. Turn on RX past bands (Settings > Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet.</p></details><details class="faq-item"><summary>Does it follow P25 Phase 2?</summary><p>Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1.</p></details><details class="faq-item"><summary>Is Connect Plus supported?</summary><p>Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not.</p></details><details class="faq-item"><summary>Does the radio register on the system?</summary><p>No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site.</p></details><details class="faq-item"><summary>Can it hear encrypted calls?</summary><p>No. sm00Z has no decryption.</p></details></div>
 <h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../../guides/program-dm-32uv-cps/"><h3>Program it with the free CPS</h3><p class="small muted">Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.</p></a><a class="card guide-card" href="../../compare/"><h3>Firmware compared</h3><p class="small muted">sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.</p></a></div>
 </article>
 <nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#kinds">What it follows</a></li><li class="l2"><a href="#setup">Set up a P25 system in the editor</a></li><li class="l2"><a href="#home">What Home shows</a></li><li class="l2"><a href="#strongest">It stays on the strongest site</a></li><li class="l2"><a href="#priorities">Priorities, lockouts and patches</a></li><li class="l2"><a href="#talkgroups">Hear only one talkgroup</a></li><li class="l2"><a href="#zone">The zone follows the site</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#faq">Questions</a></li></ul></nav>
@@ -140,7 +141,7 @@
 		<p class="footer-links"><a href="../../guides/">Guides</a> · <a href="../../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../../compare/">Compare firmware</a> · <a href="../../changelog/">Changelog</a> · <a href="../../credits/">Credits</a></p>
 		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
 		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
-		<p class="build-stamp">sm00Z CPS v3.7.0 · sm00Z Firmware 2026.12.30-cp29-sm00Z-v3.7.0 · <time datetime="2026-12-30T05:23Z">2026-12-30 05:23 UTC</time></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
 	</div>
 </footer>
 <script type="module" src="../../static/js/site.js?v=fc5372e67e"></script>

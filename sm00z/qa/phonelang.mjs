@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { out } from "./out.mjs";
 import { appSide } from "./appside.mjs";
 
-const [file, ...only] = process.argv.slice(2), root = new URL("../../", import.meta.url), base = "http://127.0.0.1:47325";
+const [file, ...only] = process.argv.slice(2), root = new URL("../../", import.meta.url), base = (process.env.QA_BASE || "http://127.0.0.1:47325");
 const texts = (l) => JSON.parse(fs.readFileSync(new URL(`sm00z/texts/${l}.json`, root))), en = texts("en");
 const catalog = (path) => JSON.parse(/id="i18n">([\s\S]*?)<\/script>/.exec(fs.readFileSync(new URL(path, root), "utf8"))[1]);
 const langs = only.length ? only : fs.readdirSync(new URL("sm00z/texts", root)).map((f) => f.slice(0, -5)).filter((l) => l !== "en");

@@ -9,7 +9,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { appSide } from "./appside.mjs";
-const folder = process.argv[2], base = "http://127.0.0.1:47325", tmp = mkdtempSync(join(tmpdir(), "sm00z-pictures-"));
+const folder = process.argv[2], base = (process.env.QA_BASE || "http://127.0.0.1:47325"), tmp = mkdtempSync(join(tmpdir(), "sm00z-pictures-"));
 if (!folder) throw new Error("node sm00z/qa/pictures.mjs <folder>");
 const codeplug = join(tmp, "sm00Z-Example.bin");
 execFileSync("node", [new URL("../example/build.mjs", import.meta.url).pathname, codeplug]);
@@ -65,6 +65,19 @@ const recordings = async () => {
 	await p.evaluate(() => scrollTo(0, 0));
 	await shot("cps-recordings", p);
 };
+// A radio whose firmware has satellites and SSTV pictures. celestrak.org is never asked: the answer is made up
+const heard = async () => {
+	const p = await opened("codeplug/index.html#sim-calls");
+	const epoch = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 23) + "000";
+	const orbits = ["OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT",
+		...[25544, 27607, 67291].map((n) => `SAT ${n},2026-001A,${epoch},15.5,.0006,51.6,52.6,180.8,179.2,0,U,${n},999,1,0,.65E-4,0`)].join("\n");
+	await p.context().route("https://celestrak.org/**", (r) => r.fulfill({ status: 200, body: orbits, contentType: "text/plain", headers: { "access-control-allow-origin": "*" } }));
+	await p.tab("calls"); await p.getByRole("button", { name: "Get the list from the radio" }).click(); await p.locator(".calls-table tbody tr").first().waitFor();	// connects
+	await p.tab("satellites"); for (const n of [25544, 27607, 67291]) { await p.locator(`tr[data-sat="${n}"] input`).click(); await p.waitForTimeout(150); }
+	await p.getByRole("button", { name: "Update the orbit data" }).click(); await p.getByText(/2 days old/).waitFor(); await p.locator(".ed-dismiss").first().click().catch(() => {});
+	await p.mouse.move(1, 1); await p.waitForTimeout(250); await shot("cps-satellites", p);
+	await p.tab("sstv"); await p.getByRole("button", { name: "Get the pictures from the radio" }).click(); await p.locator(".pic").first().waitFor(); await p.mouse.move(1, 1); await p.waitForTimeout(400); await shot("cps-sstv", p);
+};
 const flasher = async () => {
 	const p = await editor("flash/index.html#sim=dm32");
 	await p.locator(".choice").first().click();
@@ -107,7 +120,7 @@ const phone = async () => {
 	await tap("Connect the radio"); await tap("The radio is off and plugged in"); await see("Radio connected"); await tap("Back up"); await see("Backup complete"); await shot("phone-backup-done", p);
 };
 const names = Object.keys(TABS), half = Math.ceil(names.length / 2);
-await Promise.all([part("tabs", () => tabs(names.slice(0, half))), part("tabs", () => tabs(names.slice(half))), part("forms", forms), part("recordings", recordings), part("flasher", flasher), part("builder", builder), part("phone", phone)]);
+await Promise.all([part("tabs", () => tabs(names.slice(0, half))), part("tabs", () => tabs(names.slice(half))), part("forms", forms), part("recordings", recordings), part("heard", heard), part("flasher", flasher), part("builder", builder), part("phone", phone)]);
 await browser.close();
 execFileSync("python3", ["-c", `
 import sys

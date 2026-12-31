@@ -96,6 +96,9 @@ const gaveUp = (b, sent = null) => romSignOffs(b) > (sent ? romSignOffs(sent) : 
 // Before the greeting, switching the radio on puts stray bytes on the line: there a sign-off counts only as the last
 // thing received, with the line quiet after it for this long (ms)
 const SIGN_OFF_QUIET = 30;
+// While a frame is acknowledged: the stub's first block holds such addresses itself, so gaveUp() can't tell one sign-off
+// from an echo of it. A few bytes that end with one, and a quiet line after them, are no echo (a frame has 268 bytes)
+const SIGN_OFF_SHORT = 16;
 // The boot ROM's greeting and sign-off seen through a cable that reads the line at another rate: a PL2303 adapter in a
 // bad state keeps the rate it had before and ignores the page's (gotchas 16.6), so 02 24 00 03 comes in as 70 80 70 00 7c.
 // Its shape still shows: two bursts of a few bytes, the second 25 to 300 ms after the first (the ROM's ~48 ms plus
@@ -376,8 +379,10 @@ export class Stub {
 	// for the log and the error; late: the ROM gave up
 	async romAck(sent, timeout) {
 		const until = Date.now() + timeout;
+		let had = -1, since = 0;	// how much had come, and since when nothing more did
 		for (;;) {
 			const b = this.s.buf;
+			if (b.length !== had) { had = b.length; since = Date.now(); }
 			const n = Math.min(b.length, sent.length);
 			let echo = n > 0;
 			for (let k = 0; k < n && echo; k++) echo = b[k] === sent[k];
@@ -393,7 +398,8 @@ export class Stub {
 				this.s.take(b.length);
 				return { ok: true, got: null };
 			}
-			if (!echo && gaveUp(b, sent)) return { ok: false, late: true, got: this.s.take(Math.min(16, b.length)) };
+			const signedOff = b.length >= 4 && b.length <= SIGN_OFF_SHORT && signOffAt(b, b.length - 4) && Date.now() - since >= SIGN_OFF_QUIET;
+			if (!echo && (signedOff || gaveUp(b, sent))) return { ok: false, late: true, got: this.s.take(Math.min(16, b.length)) };
 			if (!echo && ends(ROM_NAK)) return { ok: false, got: this.s.take(Math.min(16, b.length)) };
 			if (Date.now() >= until) return { ok: false, got: this.s.take(Math.min(16, b.length)) };
 			await sleep(1);
@@ -406,18 +412,21 @@ export class Stub {
 		const bytes = got?.length ? `received ${hexBytes(got)}` : "nothing received";
 		const name = (this.cable || "").replace(/\s*programming cable$/i, "");	// (the phone calls it "USB programming cable")
 		const cable = name ? `the ${name} programming cable` : "the programming cable";
+		return new StubError(`${what} (${bytes}${this.echo ? "; the cable echoes" : ""}). The radio's boot ROM did not take the loader over ${cable}. ${this.otherWays()}`);
+	}
+
+	otherWays() {
 		// never the chip the user already has: an FTDI cable that failed is told to try a CP210x or PL2303 one
 		const others = GOOD_CHIPS.filter((x) => x !== this.cable);
 		const chips = `${others.slice(0, -1).join(", ")} or ${others[others.length - 1]}`;
-		return new StubError(`${what} (${bytes}${this.echo ? "; the cable echoes" : ""}). The radio's boot ROM did not take the loader over ${cable}. `
-			+ `Check that the plug is all the way in, try a cable with one of these chips: ${chips}, `
-			+ (this.repeated ? "or install through the radio's factory update mode instead, which needs no load over the cable" : "or try the slow cable mode"));
+		return `Check that the plug is all the way in, try a cable with one of these chips: ${chips}, `
+			+ (this.repeated ? "or install through the radio's factory update mode instead, which needs no load over the cable" : "or try the slow cable mode");
 	}
 
 	// The ROM said it stopped waiting (its sign-off) before the answer to its greeting reached it
 	romLate(got) {
 		return new StubError(`the radio's boot ROM stopped waiting before the page's answer reached it (received ${hexBytes(got.subarray(0, 16))}). `
-			+ (this.repeated ? "It did so even with the answer sent ahead" : "The cable or a USB hub carries it too slowly: try the slow cable mode"), "rom-late");
+			+ (this.repeated ? `It did so even with the answer sent ahead. ${this.otherWays()}` : "The cable or a USB hub carries it too slowly: try the slow cable mode"), "rom-late");
 	}
 
 	// Answer the ROM's greeting at once (it waits only about 48 ms), load the stub at `load` and start it. answered:

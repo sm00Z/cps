@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // What the app's start page and its Radio page say under the same jobs.
 import { page } from "../i18n.js?v=c0ea2b4cfd";
-import { rescueHost } from "../flasher/phoneapp.js?v=c8dfc01679";
+import { rescueHost } from "../flasher/phoneapp.js?v=fe2058ac57";
 
 export async function lastBackup(line) {
 	const radios = Object.values(await rescueHost().radios());

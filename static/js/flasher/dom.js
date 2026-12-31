@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The RadioFoundry Authors
 // The flasher page's DOM helpers and strings, shared by app.js and the views beside it (c7000ui.js).
 
-import { inApp, appSave, appToast } from "./phoneapp.js?v=c8dfc01679";
+import { inApp, appSave, appToast } from "./phoneapp.js?v=fe2058ac57";
 import { note, hide } from "../diag.js?v=6bc65dfa33";
 import { page, LANG } from "../i18n.js?v=c0ea2b4cfd";
 

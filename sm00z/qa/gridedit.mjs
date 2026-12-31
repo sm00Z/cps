@@ -10,7 +10,7 @@ const page = await context.newPage();
 const bad = [];
 const check = (what, ok) => { if (!ok) bad.push(what); console.log(`${ok ? "ok  " : "FAIL"} ${what}`); };
 page.on("pageerror", (e) => bad.push(e.message));
-await page.goto("http://127.0.0.1:47325/codeplug/#sim", { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/#sim`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 await page.locator("input[type=file]").first().setInputFiles(file); await page.waitForTimeout(1500);
 const cell = (i, k) => page.locator(`table.grid tr[data-i="${i}"] td[data-key="${k}"]`);

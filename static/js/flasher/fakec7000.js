@@ -28,10 +28,10 @@ import { concat, crc32, le32, sha256, sleep, u32le } from "./bytes.js?v=b13dcbcb
 import { frame, parseFrames } from "./link.js?v=20c2d8d6ad";
 import { ACK, NAK, CRC_REQ, STX, EOT, BLOCK, HEADER_BLOCK, xmodem } from "./bfloader.js?v=2350f57ae1";
 import { encodeBlock } from "./lz4.js?v=047bf2e6c1";
-import { CRASH_BOOT_SOFT, CRASH_SOFT_MARK, STUB_MAGIC, SSI_PROG, SYS_SOFT_RSTN, TIMER2_VALUE, WDT_EN, ROM_FLAG, hasRomFlag } from "./stub.js?v=283276bb1b";
-import { HIJACK, STUB_WINDOW, BUILDS, FLASH_BASE } from "./usmart.js?v=c68a512e91";
-import { rng, randomBytes } from "./fake.js?v=a8892b6418";
-import { sigBytes } from "./c7000.js?v=a7b2a3c1be";
+import { CRASH_BOOT_SOFT, CRASH_SOFT_MARK, STUB_MAGIC, SSI_PROG, SYS_SOFT_RSTN, TIMER2_VALUE, WDT_EN, ROM_FLAG, hasRomFlag } from "./stub.js?v=0905a57d60";
+import { HIJACK, STUB_WINDOW, BUILDS, FLASH_BASE } from "./usmart.js?v=1e455a2ee4";
+import { rng, randomBytes } from "./fake.js?v=adbdbf408b";
+import { sigBytes } from "./c7000.js?v=e91626b0d7";
 
 const SECTOR = 4096, OK = 0x05, BADSUM = 0x0A, BADOP = 0x0B;
 const sum8 = (b) => b.reduce((a, x) => (a + x) & 0xFF, 0);

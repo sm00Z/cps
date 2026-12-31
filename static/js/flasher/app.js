@@ -21,48 +21,48 @@ import { supportAfterSuccess } from "../support.js?v=10ba9525e4";
 import { hex, sha256, toHex, fromHex, startsWith, sleep } from "./bytes.js?v=b13dcbcbc9";
 import { unzip } from "./zip.js?v=1a8b14e683";
 import * as stockfw from "./stockfw.js?v=086401ccd7";
-import { openVendorFile, describe as describeVendorFile, analysisCandidate, offerFile, whyNot } from "./vendorfile.js?v=0dad750364";
+import { openVendorFile, describe as describeVendorFile, analysisCandidate, offerFile, whyNot } from "./vendorfile.js?v=2e9bf01e51";
 import { pickProblem, errorProblem, vendorContext, supportedFiles, foldSupported, keepNote, nowFor, nowChoice, OFFER } from "./explain.js?v=0c86cd940a";
-import { confirmNoCodec } from "./nocodec.js?v=f701e033a5";
+import { confirmNoCodec } from "./nocodec.js?v=047f671943";
 import { makePlan, KEEP, MERGE } from "./plan.js?v=60b41549c4";
-import { radioPicture, holdKeys, hasNoScreen } from "./radiotop.js?v=271655485f";
+import { radioPicture, holdKeys, hasNoScreen } from "./radiotop.js?v=863533fe81";
 import { validRef, refShort, firmwareName, betaLink } from "./version.js?v=978f1ddd1a";
 import { verify, segments, forDevBuild } from "./manifest.js?v=b77fcbe9b8";
 import { Dfu, DfuError, NormalModeError, WebUsbTransport, checkKey, usbSupported } from "./dfu.js?v=6af8d2af3e";
 import { Link, LinkError, CableError, SerialStream, N2UGS_USB, N2UGS_NET, probe, whyNoAnswer, noAnswerKey, serialSupported, serialApi, browserErrorKey, knownRadioPort } from "./link.js?v=20c2d8d6ad";
-import { readRadio, makeBundle, openBundle, bundleFolder, notBundle, bundleName, describeFirmware, CODEPLUG_SPAN } from "./backup.js?v=b01059bad8";
-import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=411b879342";
+import { readRadio, makeBundle, openBundle, bundleFolder, notBundle, bundleName, describeFirmware, CODEPLUG_SPAN } from "./backup.js?v=ba30e07bca";
+import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=2592d1e8ef";
 import { Selection } from "./select.js?v=814aad575e";
 import { codecPresent, decideCodec, DecisionError } from "./decide.js?v=6d1a0a73e6";
 import { tooBig } from "./buildfit.js?v=1a03787aad";
 import { suggestPack, packCode, startLanguages, startLanguage, setStartLanguage } from "./langsuggest.js?v=dfcf554486";
 import { readBootKey } from "./bootkey.js?v=e3e38504e5";
 import { codecSegments, loadCodec, readCodec, saveCodec } from "./codecsave.js?v=fd733d551d";
-import { FakeRadio, simulation, randomBytes, rng } from "./fake.js?v=a8892b6418";
-import { t, tOr, num, LANG, ROOT, HOME, h, download, filePicker, progressBar, stopBars, logBox, notice, button, spinner, panel, localTime, partNames, barsRunning } from "./dom.js?v=6342bea025";
-import { inApp } from "./phoneapp.js?v=c8dfc01679";
+import { FakeRadio, simulation, randomBytes, rng } from "./fake.js?v=adbdbf408b";
+import { t, tOr, num, LANG, ROOT, HOME, h, download, filePicker, progressBar, stopBars, logBox, notice, button, spinner, panel, localTime, partNames, barsRunning } from "./dom.js?v=cf4334354d";
+import { inApp } from "./phoneapp.js?v=fe2058ac57";
 import { runsSm00z } from "./firstinstall.js?v=910be86e72";
 import { inCps, recoveryHref, recoveryWords } from "../program.js?v=e6fda6b9c6";
 import { stepHistory } from "./stephistory.js?v=f06bcf949c";
 import { fileKind } from "./ownfile.js?v=f6e73755ef";
-import * as fixer from "./fixer.js?v=676dc9557c";
-import * as c7ui from "./c7000ui.js?v=c4825b8b28";
-import { variantWarning, variantVerdict } from "./iapui.js?v=75c50253b7";
+import * as fixer from "./fixer.js?v=5744bbbaad";
+import * as c7ui from "./c7000ui.js?v=a4e2162091";
+import { variantWarning, variantVerdict } from "./iapui.js?v=0029159fe9";
 import { groups as variantGroups } from "./variant.js?v=aaf5930a92";
-import { FakeC7000, c7000Simulation, fakeC7000Options } from "./fakec7000.js?v=917dee0914";
+import { FakeC7000, c7000Simulation, fakeC7000Options } from "./fakec7000.js?v=75a5cfe3cc";
 import { APP_ENTRY } from "./iap.js?v=d9431d6372";
-import { slotBytes, locateCodec } from "./c7000.js?v=a7b2a3c1be";
-import { Stub, StubError } from "./stub.js?v=283276bb1b";
-import { F4Stub, f4Image, registerShort, withCodec } from "./f4stub.js?v=42e0cd6abf";
-import { f4LoaderReader } from "./readers.js?v=301f33e566";
+import { slotBytes, locateCodec } from "./c7000.js?v=e91626b0d7";
+import { Stub, StubError } from "./stub.js?v=0905a57d60";
+import { F4Stub, f4Image, registerShort, withCodec } from "./f4stub.js?v=4ce7a27981";
+import { f4LoaderReader } from "./readers.js?v=65c2870323";
 import * as openfw from "./openfw.js?v=7c90890287";
 import { register, backendOf, bundleBackend, allBackends } from "./backends.js?v=baeaadb17d";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { initReporting, reportLine, errorNotice, reportButton, guideLink } from "../report.js?v=b6c9c1dc82";
+import { initReporting, reportLine, errorNotice, reportButton, guideLink } from "../report.js?v=192a66285b";
 import * as adapter from "./adapter.js?v=d8f3b5cc29";
-import * as crumbs from "./trail.js?v=2e5d116e3a";
-import { missingApi, kitPanel, kitLine } from "./manual.js?v=2a68868a6f";
-import { ownBuildView } from "./ownbuild.js?v=5a75ff96e4";
+import * as crumbs from "./trail.js?v=b9955749a0";
+import { missingApi, kitPanel, kitLine } from "./manual.js?v=d79037912f";
+import { ownBuildView } from "./ownbuild.js?v=6021ed107d";
 import { showBetaNotice } from "./beta.js?v=577af8a3f5";
 import { readDfuInfo, choiceFor, hwoptAction, pendingHwopt, majorsFor, runsOriginal, BOOTLOADER } from "./origversion.js?v=b69ae95389";
 import { readOriginal, deviceKind, spiSeconds, Guard } from "./origbackup.js?v=00af096756";
@@ -541,31 +541,10 @@ function connectHelp(e, openfw) {
 	return h("p", {}, t(kind === "rfoundry-nodebug" ? "flash.err.rfoundry_nodebug_next" : openfw));
 }
 
-// Under every "connect the radio" button: when the serial chooser lists nothing, look for the radio as a network
-// adapter and say how to switch it back
-function serialHelp() {
-	const out = h("div");
-	const check = h("a", { href: "#", class: "small", onclick: async (e) => {
-		e.preventDefault();
-		if (S.fakeRadio) return;
-		if (!usbSupported()) return out.replaceChildren(notice(t("flash.err.no_usb"), "bad"));
-		try {
-			await navigator.usb.requestDevice({ filters: [N2UGS_NET] });
-			out.replaceChildren(networkModeHelp());
-		} catch (err) {
-			out.replaceChildren(notice(err?.name === "NotFoundError" ? t("flash.net.none") : errorText(err)));
-		}
-	} }, t("flash.net.check"));
-	// the switch itself needs no USB chooser: the radio's own page does it (netmode.js), so it is offered at once
-	const offer = h("a", { href: "#", class: "small", onclick: (e) => {
-		e.preventDefault();
-		if (S.fakeRadio) return;
-		const help = networkModeHelp({ found: false });
-		out.replaceChildren(help);
-		help.querySelector("button")?.click();	// this click is the one the tab opens from
-	} }, t("flash.net.offer"));
-	return h("div", {}, h("p", { class: "small" }, check, " · ", offer), out);
-}
+// Under every "connect the radio" button. sm00Z: the DM-32UV is reached over the programming cable only, its firmware has no
+// USB of its own. The original's offer to switch a radio out of USB network mode is left out (it is still made to a radio
+// that is seen in that mode: networkModeSeen)
+const serialHelp = () => h("div");
 
 // The radio is in network mode: a button that asks it for its serial port (netmode.js), and the steps on the radio
 // for when that doesn't reach it
@@ -952,7 +931,7 @@ function updateView() {
 					await dropSerial();
 					await c7ui.dropC7();
 					// the chooser closed without a pick: no error, only the way on for a radio it couldn't list
-					if (e?.name === "NotFoundError") return status.replaceChildren(serialHelp());
+					if (e?.name === "NotFoundError") return status.replaceChildren(notice(t("flash.err.no_device")));
 					// sm00Z: Baofeng's firmware never answers here, so the likely reason comes before the cable
 					status.replaceChildren(h("div", { class: "notice action", id: "update-stock" }, h("p", {}, h("b", {}, t("flash.first.update_title"))), h("p", {}, t("flash.first.update_text")),
 						button(t("flash.first.update_install"), () => { S.task = "install"; S.step = 0; render(); }, { primary: true })), h("p", { class: "small" }, t("flash.first.update_else")), connectError(e), connectHelp(e, "flash.update.not_rfoundry"));
@@ -2395,7 +2374,7 @@ async function bringChannels(status, { finish }) {
 	const saved = S.backupDone ? S.backupParts?.find((x) => x.what === "spi-flash")?.data : null;
 	let m;
 	try {
-		m = await import("./migrate.js?v=066b7564ef");
+		m = await import("./migrate.js?v=621a11d0a9");
 	} catch (e) {
 		diag.error("flash/channels load", e);
 	}

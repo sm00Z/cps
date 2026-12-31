@@ -3,9 +3,9 @@
 // sm00Z: what a codeplug holds that a radio's firmware can't use, because its owner built it without that part (or it is
 // older). Told on the pages (Problems, the lists), asked about when writing (editor/app.js planWrite): it goes along and
 // waits in the radio, or stays off the radio. The codeplug itself always keeps it.
-import { decode, encode, listenBand, remove } from "./model.js?v=3f12303f08";
+import { decode, encode, listenBand, remove } from "./model.js?v=0f65274942";
 import { fireChannel, fireFeature } from "./firetones.js?v=b7bf0bf196";
-import { KINDS, SYSTEM_TYPES } from "./modes.js?v=e6021df9a1";
+import { KINDS, SYSTEM_TYPES } from "./modes.js?v=cccba65caf";
 
 const words = (f) => (f == null ? null : (Array.isArray(f) ? f : String(f).split(/[,\s]+/)).filter(Boolean));
 
@@ -45,6 +45,7 @@ const PARTS = [
 	{ id: "pages_p25", feature: "FIRE_VOICE", tab: "channels", ...pagesIn("FIRE_VOICE") },
 	{ id: "pages_digital", feature: "DTMF_VOICE", tab: "channels", ...pagesIn("DTMF_VOICE") },
 	{ id: "learned", feature: "TONE_LEARN", tab: "fireTones", ...table("learnedTones") },	// sm00Z
+	{ id: "satellites", feature: "SATELLITES", tab: "satellites", ...table("satellites") },	// sm00Z
 	{ id: "mdc", feature: "MDC1200", tab: "mdcUnits", ...table("mdcUnits") },
 	{ id: "aprs", feature: "APRS", tab: "aprs", ...table("aprs") },
 	{ id: "pagers", feature: "PAGERS_OWN", tab: "rAlerts", ...setting("pagers", (p) => p.list) },

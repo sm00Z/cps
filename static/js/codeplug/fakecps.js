@@ -49,6 +49,7 @@ export class FakeCpsRadio {
 				this.claims = (this.claims || 0) + 1;
 				return ok();
 			}
+			if (f?.cmd === 0x1C && f.payload[0] >= 40 && this.features.includes("SSTV")) return frame(0x9C, f.seq, this.pictures(f.payload));
 			if (f?.cmd === 0x1C && this.features.includes("CALL_RECORD")) return frame(0x9C, f.seq, this.calls(f.payload));
 			return frame((f?.cmd ?? 0) | 0x80, f?.seq ?? 0, new Uint8Array([1]));
 		}
@@ -150,6 +151,26 @@ export class FakeCpsRadio {
 		if (q[1] === 2) this.made.splice(i, 1);
 		else this.made[i].flags = (this.made[i].flags & ~8) | (q[1] === 1 ? 8 : 0);
 		return ok();
+	}
+
+	// sm00Z: SSTV pictures (sstvpics.js), when the features have SSTV: made-up ones, a whole one, one cut short, one begun late
+	pictures(q) {
+		const le = (n, size) => Array.from({ length: size }, (_, i) => Math.floor(n / 256 ** i) & 255), str = (s, n) => Array.from({ length: n }, (_, i) => s.charCodeAt(i) || 0);
+		this.pics ??= [[3, 1798578840, 437550000, 248, 248, 0, "ISS", "PD120"], [2, 1798573020, 437550000, 198, 248, 2, "ISS", "PD120"], [1, 1798538520, 145800000, 150, 240, 1, "Weather", "Robot 36"]];
+		const n = q[1] | (q[2] << 8) | (q[3] << 16) | (q[4] << 24), at = this.pics.findIndex((p) => p[0] === n);
+		if (q[0] === 40) return new Uint8Array([0, 1, 10, this.pics.length, ...this.pics.flatMap(([no, time, hz, rows, all, flags, from, name]) =>
+			[...le(no, 4), ...le(time, 4), ...le(hz, 4), ...le(rows, 2), ...le(all, 2), 1, flags, 80, 0xE4, ...str(from, 16), ...str(name, 12)])]);
+		if (at < 0) return new Uint8Array([4]);
+		if (q[0] === 42) return this.pics.splice(at, 1), new Uint8Array([0]);
+		const row = q[5] | (q[6] << 8), late = this.pics[at][5] === 1, y0 = row + (late ? this.pics[at][4] - this.pics[at][3] : 0), out = new Uint8Array(961);
+		if (row & 1 || row >= this.pics[at][3]) return new Uint8Array([1]);
+		for (let x = 0; x < 320; x++) {	// the Earth's edge in the dark
+			const far = Math.hypot(x - 160, y0 - 420) - 260, sky = far > 0, cloud = Math.sin(x / 17 + n) * Math.sin(y0 / 9) > .6;
+			const y = sky ? Math.max(16, 120 - far * 6) : cloud ? 215 : 95;
+			out[1 + x] = out[321 + x] = y;
+			if (!(x & 1)) out[641 + (x >> 1)] = sky ? (far < 16 ? 150 : 128) : cloud ? 128 : 165, out[801 + (x >> 1)] = sky ? 122 : cloud ? 128 : 95;
+		}
+		return out;
 	}
 
 	// A stream as SerialStream offers it (buf, clear, take, write, close)

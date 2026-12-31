@@ -2,13 +2,13 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The recordings inside the sm00Z Android app: the calls by day, a player that stays at the bottom, and the call log.
 // What is asked of the radio is callspart.js's (api, S and the functions given here); this only shows it.
-import { appSave, appShare, appToast } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { t } from "../flasher/dom.js?v=6342bea025";
+import { appSave, appShare, appToast } from "../flasher/phoneapp.js?v=fe2058ac57";
+import { t } from "../flasher/dom.js?v=cf4334354d";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
-import { fileName, kind, length, localTime, when } from "../codeplug/calls.js?v=e342b20626";
-import { setBar, sheet, chip, searchBox } from "./phoneui.js?v=5b27f39624";
-import { icon } from "../phone/shell.js?v=710f9ebe9c";
+import { fileName, kind, length, localTime, when } from "../codeplug/calls.js?v=ae74ebdaa4";
+import { setBar, sheet, chip, searchBox } from "./phoneui.js?v=960ac1ecc3";
+import { icon } from "../phone/shell.js?v=93d54ecfee";
 
 const PLAY = "M8 5l11 7-11 7z", PAUSE = "M8 5v14M16 5v14", LOCK = "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3";
 const V = { log: false, find: "", picking: false, audio: null, at: null, onEnd: null };

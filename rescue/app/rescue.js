@@ -13,9 +13,9 @@
 // any page there, so where the page can't be told for certain the whole area is kept, and said so.
 
 import { sha256 } from "../../static/js/flasher/bytes.js?v=b13dcbcbc9";
-import { SECTOR, StubError } from "../../static/js/flasher/stub.js?v=283276bb1b";
-import { makeBundle, openBundle } from "../../static/js/flasher/backup.js?v=b01059bad8";
-import { analyze, bootloaderModel } from "../../static/js/flasher/c7000.js?v=a7b2a3c1be";
+import { SECTOR, StubError } from "../../static/js/flasher/stub.js?v=0905a57d60";
+import { makeBundle, openBundle } from "../../static/js/flasher/backup.js?v=ba30e07bca";
+import { analyze, bootloaderModel } from "../../static/js/flasher/c7000.js?v=e91626b0d7";
 
 export const BOARD = "dm32";
 export const PROG_SIZE = 0x100000, DATA_SIZE = 0x1000000, APP_START = 0xC000;

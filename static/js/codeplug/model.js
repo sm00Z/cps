@@ -13,23 +13,24 @@ import {
 	decodeZone, encodeZone, ZONE_DATA, ZONE_RECORD, zoneAddr, zoneUsed, setZoneUsed, contactAddr, CONTACT_SIZE, decodeContact,
 	encodeContact, decodeList, encodeList, storeList, DTMF_CONTACTS, decodeDtmf, encodeDtmf, validDtmf, APRS_BASE, APRS_SIZE,
 	decodeAprs, encodeAprs, decodeGeneral, encodeGeneral, VFO, LUCZ,
-} from "./records.js?v=bd56aeb626";
+} from "./records.js?v=006aa153a2";
 import { parseTone, nameBytes } from "./fields.js?v=33f6aa5be1";
 import { readHeader, extent } from "./iddb.js?v=05d11c802c";
 import { decodeChannelMdc, mdcDmrId, validateChannelMdc } from "./mdctx.js?v=06f026cccc";
 import { decodeMdc, withMdcContacts, encodeMdcTable, encodeMdcIddb, validateMdc } from "./mdcunits.js?v=ea445fc777";
 import { decodeFire, encodeFire, OLD_FIRE_KEYS, validateFire } from "./firetones.js?v=b7bf0bf196";
+import { decodeSatellites, encodeSatellites } from "./satellites.js?v=254d200e31";	// sm00Z
 import { decodeLearned, encodeLearned } from "./learnedtones.js?v=f792031869";	// sm00Z
 import { decodeIdRanges, encodeIdRanges, validateIdRanges } from "./idranges.js?v=a17e2a06ea";
 import { decodeArea, keyValid, KEYS, RECORD_KEYS, recordValid, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
-import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=a23a4892f2";	// scanner fork
-import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, numberSystems, OLD_ENTRIES } from "./channelmodes.js?v=4ded2715ff";
+import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=08c3259911";	// scanner fork
+import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, numberSystems, OLD_ENTRIES } from "./channelmodes.js?v=13b155988e";
 
-import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=5ac2ab164e";
+import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=00759328c9";
 import { decodeContactRecord, encodeContactRecord } from "./contactrecord.js?v=19cd051a63";	// sm00Z
-import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=23154bb5a9";
+import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=8a86323f50";
 import { decodeNxdnAlias, encodeNxdnAlias } from "./nxdnalias.js?v=979ee98d86";
-import { CZONE_MAX, decodeFolders, encodeFolders, isTalkgroup } from "./contactfolders.js?v=173ada235e";
+import { CZONE_MAX, decodeFolders, encodeFolders, isTalkgroup } from "./contactfolders.js?v=538c9c0172";
 import { decodeScans, encodeScans, scanEntries, tidyScanLists, LISTS_MAX as SCAN_LISTS_MAX, OLD_LISTS_MAX as OLD_SCAN_LISTS, CHANNELS_MAX as SCAN_CHANNELS_MAX } from "./scanlists.js?v=d7fbc3d13d";
 import { decodeScanSetsOf } from "./scansets.js?v=b661d84632";	// sm00Z
 
@@ -39,7 +40,7 @@ export function decode(image) {
 	const b = image.bytes, L = limitsOf(b);
 	const m = {
 		general: decodeGeneral(b),
-		channels: [], vfo: [], zones: [], contacts: [], rxLists: [], dtmfContacts: [], aprs: [], systems: [], scanLists: [], fireTones: [], learnedTones: [], mdcUnits: [], mdcTable: [],
+		channels: [], vfo: [], zones: [], contacts: [], rxLists: [], dtmfContacts: [], aprs: [], systems: [], scanLists: [], fireTones: [], learnedTones: [], satellites: [], mdcUnits: [], mdcTable: [],
 		iddb: readHeader(b),
 		base: image,
 	};
@@ -84,6 +85,7 @@ export function decode(image) {
 	decodeHideTg(m, b);	// W2WFP
 	decodeFire(m, b);	// N2UGS: fire tone departments and the channels that watch them
 	decodeLearned(m, b);	// sm00Z: the pager tones the radio learned
+	decodeSatellites(m, b);	// sm00Z
 	decodeIdRanges(m, b);	// N2UGS: names for spans of unit IDs
 	decodeKpg(m, b);	// W2WFP: systems, personalities, linked copies
 	decodeScans(m, b);	// W2WFP: scan lists, and the list each zone scans
@@ -325,6 +327,7 @@ function encodeAll(m, large) {
 	encodeModes(m, b, () => channelNames(m.base.bytes));
 	encodeFire(m, b);	// N2UGS: the old color boot image's area holds the fire tones (after the channels' numbers)
 	encodeLearned(m, b);	// sm00Z
+	encodeSatellites(m, b);	// sm00Z
 	encodeIdRanges(m, b);	// N2UGS
 	fixLucz(b, m);
 	return img;

@@ -5,6 +5,7 @@
 //   store   a codeplug written to a radio's codeplug store
 //   firmware  sectors written to the firmware's part of the program memory
 //   calls   a recorded call locked, unlocked and deleted, and the call log cleared
+//   pictures  the SSTV pictures listed, read and deleted
 //   restore whole restores in order, with the radio's answers to its reads: "# normal" or "# repair", then "> request" and "< answer"
 //   writes  the others that change a simulated radio's memory: a restore's data memory, a codeplug written the older ways. (DATA, END and COMMIT of the fast protocol are the same bytes in both and are left out here: they
 //           do nothing without the BEGIN and BLOCK that are listed.)
@@ -22,10 +23,11 @@ import { radioWith, connect, sim, change } from "../../rescue/test/radio.mjs";
 import { CpsSerial } from "../../static/js/codeplug/transport.js";
 import { decode, encode } from "../../static/js/codeplug/model.js";
 import { Calls } from "../../static/js/codeplug/calls.js";
+import { Pics } from "../../static/js/codeplug/sstvpics.js";
 import { concat } from "../../static/js/flasher/bytes.js";
 
 const [codeplug, folder, ...more] = process.argv.slice(2);
-const reads = new Map(), writes = new Map(), store = new Map(), firmware = new Map(), recordings = new Map();
+const reads = new Map(), writes = new Map(), store = new Map(), firmware = new Map(), recordings = new Map(), pictures = new Map();
 const hex = (b) => Buffer.from(b).toString("hex");
 // what kind of request it is: its first bytes and length, and for the debug link its command and operation
 const kind = (b) => (b[0] === 0xA5 ? `link ${b[2]} ${b[6]} ${b[2] === 28 && b[6] === 37 ? b[7] : ""} ${b.length}` : b[0] === 2 ? `loader ${b[1]} ${b[1] === 5 ? b[16] : ""} ${b.length > 4} ${b[1] === 3 ? hex(b) : b.length}` : `${b[0]} ${b[1]}`);
@@ -98,7 +100,7 @@ async function radio(program, args, use) {
 			const changes = d[0] === 0x58 || (d[0] === 0xA5 && d[2] === 28 && ((d[6] >= 3 && d[6] <= 7) || d[6] === 37));
 			assert.ok(!(changes && to === reads), "a read sends no write");
 			const same = d[0] === 0xA5 && d[2] === 28 && d[6] >= 5 && d[6] <= 7;
-			if (to === reads || (changes && !(to === writes && same))) add(to, d);
+			if (to === pictures || to === reads || (changes && !(to === writes && same))) add(to, d);
 			return new Promise((r) => p.stdin.write(d, r));
 		}, close() { p.stdin.end(); } };
 	p.stdout.on("data", (d) => { s.buf = concat(s.buf, d); });
@@ -140,6 +142,13 @@ await radio("cpsSimCalls", ["--populate", "--calls", "20"], async (tr) => {
 	await c.clearLog();
 	to = reads;
 });
+await radio("cpsSimStore", ["--pics", "3"], async (tr) => {
+	to = pictures;
+	const p = new Pics(tr), { pics } = await p.list();
+	for (const x of pics) await p.read(x);
+	await p.remove(pics[0]);
+	to = reads;
+});
 for (const file of more) for (const f of JSON.parse(readFileSync(file, "utf8"))) {
 	const b = Buffer.from(f, "hex");
 	add(isFirmware(b) ? firmware : reads, b);
@@ -150,6 +159,7 @@ writeFileSync(join(folder, "writes.txt"), text(writes));
 writeFileSync(join(folder, "store.txt"), text(store));
 writeFileSync(join(folder, "firmware.txt"), text(firmware));
 writeFileSync(join(folder, "calls.txt"), text(recordings));
+writeFileSync(join(folder, "pictures.txt"), text(pictures));
 writeFileSync(join(folder, "restore.txt"), `${restores.join("\n")}\n`);
 console.log(`reads: ${reads.size} kinds; writes: ${writes.size} kinds; store: ${store.size} kinds; firmware: ${[...firmware.values()].flat().length} sectors`);
 console.log([...writes.keys()].join(" | "));

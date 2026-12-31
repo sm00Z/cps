@@ -54,6 +54,20 @@ export const appToast = (text) => bridge?.toast(text);
 export const appShare = (name) => bridge?.share(name);
 export const appDownloads = () => bridge?.openDownloads();
 
+// Orbit data for the Satellites page (satellites.js): the app asks celestrak.org, the page can't. what: "amateur" or a satellite's
+// catalog number. Resolves like fetch(); null in an app that can't
+export const appOrbits = bridge?.orbits ? (what) => new Promise((resolve, reject) => {
+	const late = setTimeout(() => answer(0), 60000);
+	const answer = (status, text = "") => {
+		clearTimeout(late);
+		delete globalThis.__orbitsAnswer;
+		if (status) resolve({ ok: status === 200, status, text: async () => text });
+		else reject(new Error("offline"));
+	};
+	globalThis.__orbitsAnswer = answer;
+	bridge.orbits(String(what));
+}) : null;
+
 // The app's side of sm00Z Rescue's page: what its Windows program gives as window.rescue (rescue/preload.js). t: the page's texts
 export const rescueHost = (t = null) => ({
 	radios: async () => JSON.parse(bridge.radios()),

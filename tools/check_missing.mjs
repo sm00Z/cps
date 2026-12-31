@@ -8,9 +8,9 @@ import { CodeplugImage } from "../static/js/codeplug/image.js";
 import { missingParts, withoutMissing, channelNeeds } from "../static/js/codeplug/missing.js";
 import { SM00Z_FEATURES } from "../static/js/editor/firmwarefeatures.js";
 
-const ALL = [...new Set([...SM00Z_FEATURES.split(","), "M17", "DSTAR", "YSF", "NXDN_SCRAMBLER"])];
+const ALL = [...new Set([...SM00Z_FEATURES.split(","), "M17", "DSTAR", "YSF", "NXDN_SCRAMBLER", "SATELLITES", "SSTV"])];
 const WANTED = ["DMR", "DMR_TRUNK", "P25", "P25_TRUNK", "NXDN", "AM_RX", "M17", "DSTAR", "YSF", "NXDN_SCRAMBLER", "BCAST_FM", "FIRE_TONES", "DTMF_PAGES", "FIRE_VOICE", "DTMF_VOICE", "TONE_LEARN", "MDC1200", "APRS",
-	"PAGERS_OWN", "WEATHER", "TEN_CODES", "ALERTS", "SCAN_ZONES"];
+	"PAGERS_OWN", "WEATHER", "TEN_CODES", "ALERTS", "SCAN_ZONES", "SATELLITES"];
 let seed = 7, checks = 0, failed = 0;
 const rnd = () => (seed = seed * 1103515245 + 12345 & 0x7FFFFFFF) / 0x7FFFFFFF;
 const ok = (what, v, more = "") => { checks++; if (!v) { failed++; if (failed < 20) console.log("FAIL", what, more); } };

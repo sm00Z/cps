@@ -10,7 +10,7 @@ cable, with nothing to install. Your radio's data, backups and files never leave
 **Latest firmware: N2UGS Firmware 2026.12.12-cp28-n2ugs** — APRS Map, WaveX-style menus and trunked talkgroup
 picking. The site shows what changed in a *What's new* window after each release.
 
-![The N2UGS CPS home page](.github/screenshots/home-page.png)
+(The pictures of this page are on N2UGS's own: <https://github.com/einsteine77/n2ugs-cps>.)
 
 ## What's in it
 
@@ -53,14 +53,6 @@ firmware from your backup whenever you want.
   - **WaveX-style menus**: a grid of app tiles on the menu and lists on rounded cards
   - **Talkgroups list** on listen-only trunked channels: press Up or Down and pick one talkgroup to listen to alone
   - **The talkgroup on the Home screen**: the status card shows the talkgroup monitored, or the one a call lands on
-
-![N2UGS Firmware cp28 on the DM-32UV: the APRS Map, Tracking, the bright map, the WaveX menu and a trunked talkgroup](.github/screenshots/radio-cp28.png)
-
-| | |
-|---|---|
-| ![Channel dialog](.github/screenshots/channel-dialog.png) | ![Light theme](.github/screenshots/editor-light.png) |
-| ![Start screen](.github/screenshots/boot-screen.png) | ![MDC in the display styles](.github/screenshots/mdc-styles.png) |
-| ![The APRS Map tab in the codeplug editor](.github/screenshots/aprs-map-tab.png) | |
 
 ## Getting started
 

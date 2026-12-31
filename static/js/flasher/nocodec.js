@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
-import { h, t, button } from "./dom.js?v=6342bea025";
+import { h, t, button } from "./dom.js?v=cf4334354d";
 import * as diag from "../diag.js?v=6bc65dfa33";
 
 // Asked when Install is pressed on an install that leaves the radio without the DMR voice codec (no codec to write,

@@ -50,7 +50,7 @@ async function run(name, hash, steps, { note = null, platform = null, cps = null
 	const page = await ctx.newPage(), issues = [];
 	page.setDefaultTimeout(15000);
 	page.on("pageerror", (e) => issues.push(e.message));
-	page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|disk full|did not take the loader|did not respond/.test(m.text())) issues.push(m.text()); });
+	page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|disk full|did not take the loader|boot ROM stopped waiting|did not respond/.test(m.text())) issues.push(m.text()); });
 	if (platform) await page.addInitScript((p) => { Object.defineProperty(navigator, "platform", { value: p }); Object.defineProperty(navigator, "userAgentData", { value: { platform: p } }); }, platform);
 	const kept = [];
 	if (cps) {	// as in sm00Z CPS, whose own program saves the backup (sm00z/qa/programs.mjs checks that side)
@@ -90,12 +90,13 @@ async function run(name, hash, steps, { note = null, platform = null, cps = null
 		},
 		// Install a radio by its kind, up to the check step
 		toCheck: async (there = false) => {
+			const on = () => next().filter({ hasNotText: "Back Up and Verify" });	// that one is pressed by read(): on a busy computer it came up just before this click
 			if (!there) await page.locator("button.choice").filter({ has: page.locator("strong", { hasText: "Install" }) }).first().click();
 			await page.locator("button.choice", { hasText: "DM-32UV" }).click();
 			for (let i = 0; i < 150 && !(await page.getByRole("button", { name: "Back Up and Verify" }).count()); i++) {
 				const off = page.getByRole("button", { name: /Radio Is Off/ });
 				if (await off.count()) { await page.evaluate(() => window.__radio.powerOff()); await off.click(); await page.waitForTimeout(400); await page.evaluate(() => window.__radio.powerOn()); }
-				else if (await next().count() && await next().isEnabled()) await next().click({ timeout: 1000 }).catch(() => {});
+				else if (await on().count() && await on().isEnabled()) await on().click({ timeout: 1000 }).catch(() => {});
 				await page.waitForTimeout(200);
 			}
 		},
@@ -248,7 +249,7 @@ await Promise.all([
 			for (let i = 0; i < 100 && !await end(); i++) {
 				const b = t.next(), off = t.page.getByRole("button", { name: /Radio Is Off/ });
 				if (await off.count()) { await t.page.evaluate(() => window.__radio.powerOff()); await off.click(); await t.page.waitForTimeout(400); await t.page.evaluate(() => window.__radio.powerOn()); }
-				else if (await b.count() && await b.isEnabled() && !/^Restore$/.test(await b.innerText())) await b.click({ timeout: 1000 }).catch(() => {});
+				else if (await b.count() && await b.isEnabled() && !/^(Restore|Select a Firmware File)$/.test(await b.innerText())) await b.click({ timeout: 1000 }).catch(() => {});	// the second comes with the refusal, and leaves it
 				await t.page.waitForTimeout(200);
 			}
 			await t.shot("asked"); await t.same();

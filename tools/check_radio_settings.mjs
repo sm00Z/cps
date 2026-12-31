@@ -11,7 +11,8 @@ import { LACKS, runs } from "../static/js/codeplug/radiofeatures.js";
 import { KEY_FNS, KEY_FN_RETIRED, KEY_FN_PRESS_ONLY, KEY_FN_HOLD_ONLY, KEY_FN_NOT_HERE } from "../static/js/codeplug/records.js";
 
 const root = new URL("..", import.meta.url).pathname;
-const fw = JSON.parse(execFileSync("python3", [`${root}../firmware/sm00z/menu-settings.py`, "CONFIG_TRACE_LOG=y"], { maxBuffer: 1 << 26 }).toString());
+// (CONFIG_TRACE_LOG and the others: what only a build of one's own has is compared too)
+const fw = JSON.parse(execFileSync("python3", [`${root}../firmware/sm00z/menu-settings.py`, "CONFIG_TRACE_LOG=y", "CONFIG_SATELLITES=y", "CONFIG_SSTV=y"], { maxBuffer: 1 << 26 }).toString());
 let failed = 0;
 const check = (what, ok, more = "") => {
 	if (!ok) failed++, console.log(`FAIL ${what}${more ? ": " + more : ""}`);
@@ -26,7 +27,7 @@ const OWN = {
 const TX = "only a radio that transmits uses it";
 const OUT = {
 	UI_SET_TALK_PERMIT: TX, UI_SET_PERMIT_STYLE: TX, UI_SET_TOT_WARN_TONE: TX, UI_SET_TX_DENY_TONE: TX, UI_SET_ROGER_BEEP: TX, UI_SET_FM_ROGER_MDC_ID: TX,
-	UI_SET_MDC_TX: TX, UI_SET_MDC_LEVEL: TX, UI_SET_DMR_ROGER: TX, UI_SET_REPLY_S: TX, UI_SET_TOT_S: TX, UI_SET_DUAL_TALK_BACK: TX,
+	UI_SET_MDC_TX: TX, UI_SET_MDC_LEVEL: TX, UI_SET_DMR_ROGER: TX, UI_SET_TOT_S: TX, UI_SET_DUAL_TALK_BACK: TX,
 	UI_SET_W2_MIC_SENS: TX, UI_SET_MIC_GAIN: TX, UI_SET_MIC_AGC: TX, UI_SET_NOISE_REDUCTION: TX, UI_SET_W2_EQ_TX: TX, UI_SET_PTT_LOCKED: TX,
 	UI_SET_POS_SEND_S: TX, UI_SET_POS_REPLY: TX, UI_SET_POS_DMR_CALLS: TX, UI_SET_HOTSPOT_AUTO: TX, UI_SET_CHECK_REPLY: TX, UI_SET_ALERT_ANSWER: TX,
 	UI_SET_PRIVACY_TYPE: "no decryption in the build", UI_SET_PRIVACY_KEY: "no decryption in the build",
@@ -56,7 +57,7 @@ const app = readFileSync(`${root}static/js/editor/app.js`, "utf8");
 // that, so every feature the editor asks for by name has to be in it, or its settings are there without a radio and gone with one
 const told = new Set([...readFileSync(`${root}../firmware/core/hostlink/build_info.c`, "utf8").matchAll(/"([A-Z0-9_,]+)"/g)].flatMap((m) => m[1].split(",")).filter(Boolean).concat(LACKS));
 const pages = ["editor", "codeplug"].flatMap((d) => readdirSync(`${root}static/js/${d}`).filter((f) => f.endsWith(".js") && f !== "firmwarefeatures.js").map((f) => readFileSync(`${root}static/js/${d}/${f}`, "utf8"))).join("\n");
-const asked = [...SM00Z_FEATURES.split(","), "TRACE_LOG"].filter((f) => pages.includes(`"${f}"`));
+const asked = [...SM00Z_FEATURES.split(","), "TRACE_LOG", "SATELLITES", "SSTV"].filter((f) => pages.includes(`"${f}"`));
 check(`the radio tells every feature the editor asks for (${asked.length})`, asked.length > 10 && asked.every((f) => told.has(f)), asked.filter((f) => !told.has(f)).join(" "));
 
 for (const s of RADIO_SETTINGS) check(`"${s.label}": the firmware takes code ${s.code}`, fw.codes[s.code] && fw.codes[s.code].wide === !!s.wide);
@@ -117,7 +118,7 @@ const MORE = {
 	Scanning: [["Scan display", "Still, or each channel"]],
 	Location: [["Clock time zone", "Automatic, or a fixed offset"]],
 };
-const values = (s) => (s.code === 96 ? "MHz, 0 for the region\u2019s" : s.wide === "mhz" ? "MHz, 0 for the whole band" : s.wide ? "Degrees" : s.range ? `${s.range.min} to ${s.range.max}${s.range.unit ?? ""}`
+const values = (s) => (s.code === 9 ? "Normal, Auto up, Auto level, or +12 to -18 dB" : s.code === 96 ? "MHz, 0 for the region\u2019s" : s.wide === "mhz" ? "MHz, 0 for the whole band" : s.wide ? "Degrees" : s.range ? `${s.range.min} to ${s.range.max}${s.range.unit ?? ""}`
 	: s.options[1][1] === "Red" ? `Default, or one of ${s.options.length - 1} colors` : s.options.at(-1)[1] === "My sound 3" ? "Standard, Off, 6 others, or 3 of your own"
 	: s.options[0][1] === "Until closed" ? `Until closed, ${s.options[1][1]} to ${s.options.at(-2)[1]}, Off` : s.options.length > 6 ? `${s.options[0][1]} to ${s.options.at(-1)[1]}` : s.options.map(([, l]) => l).join(", "));
 const table = Object.entries(PAGE).map(([g, page]) => [`**${page}**`, "", "| Setting | Choices |", "|---|---|",

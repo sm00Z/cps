@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sm00Z: oprogramowanie tylko do odbioru i darmowy CPS dla Baofeng DM-32UV</title>
-<meta name="description" content="Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17 i mapa APRS. Nigdy nie nadaje.">
+<meta name="description" content="Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17, System Fusion, pagery, alerty pogodowe i mapa APRS. Nigdy nie nadaje.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sm00Z CPS">
 <meta property="og:title" content="sm00Z: oprogramowanie tylko do odbioru i darmowy CPS dla Baofeng DM-32UV">
-<meta property="og:description" content="Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17 i mapa APRS. Nigdy nie nadaje.">
+<meta property="og:description" content="Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17, System Fusion, pagery, alerty pogodowe i mapa APRS. Nigdy nie nadaje.">
 <meta property="og:locale" content="pl_PL">
 <!-- seo -->
 <link rel="alternate" hreflang="en" href="../index.html">
@@ -44,7 +44,7 @@
 <meta property="og:locale:alternate" content="ms_MY">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="The sm00Z Project">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.7.0","description":"Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17 i mapa APRS. Nigdy nie nadaje.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"pl","license":"https://opensource.org/license/mit","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.30-cp29-sm00Z-v3.7.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy istnieje darmowe oprogramowanie do programowania Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Tak. Edytor codeplugów sm00Z jest darmowy. Działa w Chrome lub Edge na komputerze bez instalacji, a także jako program dla Windows i aplikacja na Androida. Odczytuje i zapisuje radio przez kabel programujący, otwiera i zapisuje pliki codeplug i działa offline."}},{"@type":"Question","name":"Czy sm00Z może nadawać?","acceptedAnswer":{"@type":"Answer","text":"Nie. sm00Z służy do słuchania. Każdy kanał jest tylko do odbioru, a PTT nic nie robi. Aby rozmawiać, użyj innego oprogramowania, np. N2UGS Firmware lub RadioFoundry."}},{"@type":"Question","name":"Czy DM-32 i DM-32UV to to samo radio?","acceptedAnswer":{"@type":"Answer","text":"Tak. Baofeng sprzedaje to samo radio jako DM-32 i DM-32UV, a oba działają z tą stroną. UV-32 wygląda podobnie, ale to inne, wyłącznie analogowe radio i to oprogramowanie nie jest dla niego."}},{"@type":"Question","name":"Co sm00Z Firmware dodaje do DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 z trunkingiem, trunking DMR Tier III i Connect Plus, głos NXDN, D-STAR i M17, nagrywanie połączeń, priorytety grup, strefy podążające za stacją, odbiór APRS z mapą ulic, pasmo lotnicze AM, identyfikator MDC-1200, alarmy tonowe straży, listy skanowania i roaming. Tylko odbiera: nie może nadawać. Radio zachowuje swoją kalibrację."}},{"@type":"Question","name":"Czy mogę wrócić do oryginalnego oprogramowania Baofeng?","acceptedAnswer":{"@type":"Answer","text":"Tak. Instalator wykonuje kopię radia przed pierwszą instalacją, a Przywracanie przywraca oryginalne oprogramowanie Baofeng z tej kopii i Twojego pliku oprogramowania Baofeng. Instalator nigdy nie rusza bootloadera radia."}},{"@type":"Question","name":"Czy potrzebuję Windows lub specjalnego sterownika?","acceptedAnswer":{"@type":"Answer","text":"Nie. Chrome lub Edge na macOS, Linuksie i ChromeOS działają tak samo jak na Windows. Firefox i Safari nie połączą się z radiem, bo nie mają Web Serial. Windows może wymagać sterownika kabla programującego. Program dla Windows nie potrzebuje przeglądarki."}},{"@type":"Question","name":"Skąd pochodzi kodek głosu AMBE?","acceptedAnswer":{"@type":"Answer","text":"Z Twojego własnego radia. Strona nigdy nie przechowuje ani nie wysyła zastrzeżonego kodeka AMBE: instalator odczytuje go z kopii zapasowej radia lub z pliku oprogramowania Baofeng i łączy go w Twojej przeglądarce."}},{"@type":"Question","name":"Czy to otwarte oprogramowanie?","acceptedAnswer":{"@type":"Answer","text":"Tak. Firmware i CPS są na licencji GPL-3.0-or-later. Każde wydanie zawiera swój kod źródłowy. sm00Z to fork N2UGS CPS i N2UGS Firmware, oparty na RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) i RadioWorks (W2WFP)."}},{"@type":"Question","name":"Gdzie uzyskać pomoc dotyczącą oprogramowania lub CPS dla DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Zacznij od poradnika rozwiązywania problemów na tej stronie. Jeśli nie pomoże, zapisz raport przyciskiem Zgłoś problem i dołącz go do nowego zgłoszenia (issue) na github.com/sm00z/cps/issues. N2UGS, RadioFoundry i inne projekty nie wspierają sm00Z: prosimy, nie pytaj ich."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Darmowe oprogramowanie tylko do odbioru i CPS dla Baofeng DM-32UV (DM-32): trunking P25 i DMR, nagrywanie połączeń, NXDN, D-STAR, M17, System Fusion, pagery, alerty pogodowe i mapa APRS. Nigdy nie nadaje.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"pl","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy istnieje darmowe oprogramowanie do programowania Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Tak. Edytor codeplugów sm00Z jest darmowy. Działa w Chrome lub Edge na komputerze bez instalacji, a także jako program dla Windows i aplikacja na Androida. Odczytuje i zapisuje radio przez kabel programujący, otwiera i zapisuje pliki codeplug i działa offline."}},{"@type":"Question","name":"Czy sm00Z może nadawać?","acceptedAnswer":{"@type":"Answer","text":"Nie. sm00Z służy do słuchania. Każdy kanał jest tylko do odbioru, a PTT niczego nie wysyła. Aby rozmawiać, użyj innego oprogramowania, np. N2UGS Firmware lub RadioFoundry."}},{"@type":"Question","name":"Czy DM-32 i DM-32UV to to samo radio?","acceptedAnswer":{"@type":"Answer","text":"Tak. Baofeng sprzedaje to samo radio jako DM-32 i DM-32UV, a oba działają z tą stroną. UV-32 wygląda podobnie, ale to inne, wyłącznie analogowe radio i to oprogramowanie nie jest dla niego."}},{"@type":"Question","name":"Co sm00Z Firmware dodaje do DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 z trunkingiem, DMR z trunkingiem Tier III i Connect Plus, głos NXDN, nagrywanie połączeń, priorytety grup, strefy podążające za stacją, odbiór APRS z mapą ulic, pasmo lotnicze AM, identyfikator MDC-1200, alarmy tonowe straży, listy skanowania, roaming, radiofonia FM i lista alertów. Eksperymentalne: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pagery, statki, wiadomości z samolotów i amerykańskie alerty pogodowe. Tylko odbiera: nie może nadawać. Radio zachowuje swoją kalibrację."}},{"@type":"Question","name":"Czy mogę wrócić do oryginalnego oprogramowania Baofeng?","acceptedAnswer":{"@type":"Answer","text":"Tak. Instalator wykonuje kopię radia przed pierwszą instalacją, a Przywracanie przywraca oprogramowanie Baofeng z tej kopii albo z własnego pliku oprogramowania Baofeng dla Twojego radia. Instalator nigdy nie rusza bootloadera radia."}},{"@type":"Question","name":"Czy potrzebuję Windows lub specjalnego sterownika?","acceptedAnswer":{"@type":"Answer","text":"Nie do kanałów i instalatora: Chrome lub Edge na macOS, Linuksie i ChromeOS działają tak samo jak na Windows. Odzyskiwanie, czyli pełna kopia i przywracanie, wymaga programu dla Windows lub aplikacji na Androida. Safari nie połączy się z radiem, bo nie ma Web Serial. Nie próbowaliśmy sm00Z z Firefoksem. Windows może wymagać sterownika Twojego kabla programującego. Program dla Windows nie potrzebuje przeglądarki."}},{"@type":"Question","name":"Skąd pochodzi kodek głosu AMBE?","acceptedAnswer":{"@type":"Answer","text":"Z Twojego własnego radia. Strona nigdy nie przechowuje ani nie wysyła zastrzeżonego kodeka AMBE: instalator odczytuje go z kopii zapasowej radia lub z pliku oprogramowania Baofeng i łączy go w Twojej przeglądarce."}},{"@type":"Question","name":"Czy to otwarte oprogramowanie?","acceptedAnswer":{"@type":"Answer","text":"Tak. Firmware i CPS są na licencji GPL-3.0-or-later. Każde wydanie zawiera swój kod źródłowy. sm00Z to fork N2UGS CPS i N2UGS Firmware, oparty na RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) i RadioWorks (W2WFP)."}},{"@type":"Question","name":"Gdzie uzyskać pomoc dotyczącą oprogramowania lub CPS dla DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Zacznij od poradnika rozwiązywania problemów na tej stronie. Jeśli nie pomoże, zapisz raport przyciskiem Zgłoś problem i dołącz go do nowego zgłoszenia (issue) na github.com/sm00z/cps/issues. N2UGS, RadioFoundry i inne projekty nie wspierają sm00Z: prosimy, nie pytaj ich."}}]}]}</script>
 <!-- /seo -->
 <meta name="generator" content="sm00Z CPS">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -55,7 +55,7 @@
 <link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
 <link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
 <link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
-<link rel="stylesheet" href="../static/css/station.css?v=6324dbe36e">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
 <link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
 <script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -103,17 +103,17 @@
 	<div class="release-card">
 		<div>
 			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Oprogramowanie udostępniane przez ten instalator</h2>
-			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.30-cp29-sm00Z-v3.7.0</code></p>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
 		</div>
 		<dl class="release-meta">
-			<div><dt>Rozmiar obrazu</dt><dd id="fw-size">862052 B</dd></div>
-			<div><dt>SHA-256</dt><dd><code id="fw-sha256">36fc9fd4a4593d39740d6bf12f36d3ea8495e90e5916182fd32bb6e3643d4c19</code></dd></div>
+			<div><dt>Rozmiar obrazu</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
 		</dl>
 		<div class="release-links">
-			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.bin" download>Pobierz .bin <span aria-hidden="true">↓</span></a>
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Pobierz .bin <span aria-hidden="true">↓</span></a>
 			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Co nowego</button>
 			<div>
-				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.json">Manifest</a>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
 			</div>
 		</div>
 	</div>
@@ -139,13 +139,13 @@
 	<h2 id="fw-title">Co robi oprogramowanie</h2>
 	<p class="section-lead">sm00Z Firmware zastępuje fabryczne oprogramowanie DM-32UV otwartym. Zachowuje kalibrację i kodek głosu radia oraz dodaje:</p>
 	<div class="fw-grid">
-		<article class="fw-card"><p class="fw-tag">TRANKING</p><h3>Tranking śledzący kanał kontrolny</h3><p>P25 Phase 1 i 2, DMR Tier III, Connect Plus i Capacity Plus, tylko nasłuch. Radio trzyma się najsilniejszej stacji, a ekran główny pokazuje grupę każdego połączenia.</p></article>
+		<article class="fw-card"><p class="fw-tag">TRANKING</p><h3>Tranking śledzący kanał kontrolny</h3><p>P25 Phase 1, DMR Tier III i Connect Plus, tylko nasłuch. P25 Phase 2 i Capacity Plus są eksperymentalne. Radio trzyma się najsilniejszej stacji, a ekran główny pokazuje grupę każdego połączenia.</p></article>
 		<article class="fw-card"><p class="fw-tag">PRIORYTET</p><h3>Najpierw ważne połączenie</h3><p>Nadaj grupie priorytet 1, 2 lub 3, a jej połączenia przerwą mniej ważne. Zablokuj grupy, których nie chcesz słyszeć.</p></article>
 		<article class="fw-card"><p class="fw-tag">NAGRYWANIE</p><h3>Nagrywanie połączeń</h3><p>Radio zachowuje ostatnie połączenia P25 i DMR, około 3½ godziny P25. Odtwarzaj je w radiu albo zapisz jako pliki WAV w edytorze.</p></article>
 		<article class="fw-card"><p class="fw-tag">STREFY</p><h3>Strefa podąża za Tobą</h3><p>W rozległym systemie P25 radio przechodzi do strefy stacji, którą słyszy: raz po włączeniu albo cały czas podczas jazdy. Ty wybierasz lub to wyłączasz.</p></article>
 		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS i mapa APRS</h3><p>Słuchaj APRS na FM i DMR: lista stacji i mapa ulic z każdą usłyszaną stacją, z jej symbolem APRS.</p></article>
 		<article class="fw-card"><p class="fw-tag">SKANOWANIE</p><h3>Skanowanie, dual watch i roaming</h3><p>Listy skanowania, nasłuch dwukanałowy i skan strefy, roaming do najsilniejszego przemiennika DMR i VFO, które samo rozpoznaje emisję.</p></article>
-		<article class="fw-card"><p class="fw-tag">WYWOŁYWANIE</p><h3>MDC-1200 i tony straży</h3><p>Caller ID i Last ID z MDC-1200 oraz alerty wywołań Quick Call II na wybranych kanałach FM.</p></article>
+		<article class="fw-card"><p class="fw-tag">WYWOŁYWANIE</p><h3>MDC-1200 i tony straży</h3><p>Caller ID i Last ID z MDC-1200 oraz alerty wywołań dwutonowych (Quick Call II) i tonami DTMF na wybranych kanałach.</p></article>
 		<article class="fw-card"><p class="fw-tag">WYŚWIETLACZ</p><h3>Twój ekran, po Twojemu</h3><p>Style wyświetlania Standardowy, Taktyczny, Nowoczesny i WaveX, programowalne klawisze, tryb nocny oraz motyw jasny lub ciemny.</p></article>
 	</div>
 	<p class="fw-foot"><strong>Zawsze do odzyskania.</strong> Instalator nigdy nie rusza bootloadera radia, a wykonana przez niego kopia przywraca oryginalne oprogramowanie Baofeng, kiedy tylko zechcesz.</p>
@@ -196,12 +196,14 @@
 	<h2 id="modes-title">Emisje radia</h2>
 	<ul class="mode-list">
 		<li><b>P25</b><span>Głos konwencjonalny i tranking</span></li>
-		<li><b>DMR</b><span>Głos cyfrowy, trunking Tier III i Connect Plus</span></li>
+		<li><b>DMR</b><span>Głos cyfrowy, trunking Tier III i Connect Plus, Capacity Plus (eksperymentalne)</span></li>
 		<li><b>NXDN</b><span>Konwencjonalny głos cyfrowy</span></li>
-		<li><b>M17</b><span>Głos cyfrowy Codec2</span></li>
-		<li><b>D-STAR</b><span>Głos cyfrowy DV</span></li>
+		<li><b>M17</b><span>Głos cyfrowy Codec2 (eksperymentalne)</span></li>
+		<li><b>D-STAR</b><span>Głos cyfrowy DV (eksperymentalne)</span></li>
+		<li><b>System Fusion</b><span>Głos cyfrowy DN i VW (eksperymentalne)</span></li>
 		<li><b>FM</b><span>Głos analogowy</span></li>
 		<li><b>AM</b><span>Odbiór pasma lotniczego</span></li>
+		<li><b>FM radio</b><span>Stacje radiowe, z zapamiętanymi stacjami i ich nazwami</span></li>
 	</ul>
 </section>
 
@@ -224,11 +226,11 @@
 	<h2 id="faq-title">Pytania</h2>
 	<div class="faq-list">
 		<details class="faq-item" open><summary>Czy istnieje darmowe oprogramowanie do programowania Baofeng DM-32UV?</summary><p>Tak. Edytor codeplugów sm00Z jest darmowy. Działa w Chrome lub Edge na komputerze bez instalacji, a także jako program dla Windows i aplikacja na Androida. Odczytuje i zapisuje radio przez kabel programujący, otwiera i zapisuje pliki codeplug i działa offline.</p></details>
-		<details class="faq-item"><summary>Czy sm00Z może nadawać?</summary><p>Nie. sm00Z służy do słuchania. Każdy kanał jest tylko do odbioru, a PTT nic nie robi. Aby rozmawiać, użyj innego oprogramowania, np. N2UGS Firmware lub RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Czy sm00Z może nadawać?</summary><p>Nie. sm00Z służy do słuchania. Każdy kanał jest tylko do odbioru, a PTT niczego nie wysyła. Aby rozmawiać, użyj innego oprogramowania, np. N2UGS Firmware lub RadioFoundry.</p></details>
 		<details class="faq-item"><summary>Czy DM-32 i DM-32UV to to samo radio?</summary><p>Tak. Baofeng sprzedaje to samo radio jako DM-32 i DM-32UV, a oba działają z tą stroną. UV-32 wygląda podobnie, ale to inne, wyłącznie analogowe radio i to oprogramowanie nie jest dla niego.</p></details>
-		<details class="faq-item"><summary>Co sm00Z Firmware dodaje do DM-32UV?</summary><p>P25 z trunkingiem, trunking DMR Tier III i Connect Plus, głos NXDN, D-STAR i M17, nagrywanie połączeń, priorytety grup, strefy podążające za stacją, odbiór APRS z mapą ulic, pasmo lotnicze AM, identyfikator MDC-1200, alarmy tonowe straży, listy skanowania i roaming. Tylko odbiera: nie może nadawać. Radio zachowuje swoją kalibrację.</p></details>
-		<details class="faq-item"><summary>Czy mogę wrócić do oryginalnego oprogramowania Baofeng?</summary><p>Tak. Instalator wykonuje kopię radia przed pierwszą instalacją, a Przywracanie przywraca oryginalne oprogramowanie Baofeng z tej kopii i Twojego pliku oprogramowania Baofeng. Instalator nigdy nie rusza bootloadera radia.</p></details>
-		<details class="faq-item"><summary>Czy potrzebuję Windows lub specjalnego sterownika?</summary><p>Nie. Chrome lub Edge na macOS, Linuksie i ChromeOS działają tak samo jak na Windows. Firefox i Safari nie połączą się z radiem, bo nie mają Web Serial. Windows może wymagać sterownika kabla programującego. Program dla Windows nie potrzebuje przeglądarki.</p></details>
+		<details class="faq-item"><summary>Co sm00Z Firmware dodaje do DM-32UV?</summary><p>P25 z trunkingiem, DMR z trunkingiem Tier III i Connect Plus, głos NXDN, nagrywanie połączeń, priorytety grup, strefy podążające za stacją, odbiór APRS z mapą ulic, pasmo lotnicze AM, identyfikator MDC-1200, alarmy tonowe straży, listy skanowania, roaming, radiofonia FM i lista alertów. Eksperymentalne: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pagery, statki, wiadomości z samolotów i amerykańskie alerty pogodowe. Tylko odbiera: nie może nadawać. Radio zachowuje swoją kalibrację.</p></details>
+		<details class="faq-item"><summary>Czy mogę wrócić do oryginalnego oprogramowania Baofeng?</summary><p>Tak. Instalator wykonuje kopię radia przed pierwszą instalacją, a Przywracanie przywraca oprogramowanie Baofeng z tej kopii albo z własnego pliku oprogramowania Baofeng dla Twojego radia. Instalator nigdy nie rusza bootloadera radia.</p></details>
+		<details class="faq-item"><summary>Czy potrzebuję Windows lub specjalnego sterownika?</summary><p>Nie do kanałów i instalatora: Chrome lub Edge na macOS, Linuksie i ChromeOS działają tak samo jak na Windows. Odzyskiwanie, czyli pełna kopia i przywracanie, wymaga programu dla Windows lub aplikacji na Androida. Safari nie połączy się z radiem, bo nie ma Web Serial. Nie próbowaliśmy sm00Z z Firefoksem. Windows może wymagać sterownika Twojego kabla programującego. Program dla Windows nie potrzebuje przeglądarki.</p></details>
 		<details class="faq-item"><summary>Skąd pochodzi kodek głosu AMBE?</summary><p>Z Twojego własnego radia. Strona nigdy nie przechowuje ani nie wysyła zastrzeżonego kodeka AMBE: instalator odczytuje go z kopii zapasowej radia lub z pliku oprogramowania Baofeng i łączy go w Twojej przeglądarce.</p></details>
 		<details class="faq-item"><summary>Czy to otwarte oprogramowanie?</summary><p>Tak. Firmware i CPS są na licencji GPL-3.0-or-later. Każde wydanie zawiera swój kod źródłowy. sm00Z to fork N2UGS CPS i N2UGS Firmware, oparty na RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) i RadioWorks (W2WFP).</p></details>
 		<details class="faq-item"><summary>Gdzie uzyskać pomoc dotyczącą oprogramowania lub CPS dla DM-32UV?</summary><p>Zacznij od poradnika rozwiązywania problemów na tej stronie. Jeśli nie pomoże, zapisz raport przyciskiem <b>Zgłoś problem</b> i dołącz go do nowego zgłoszenia (issue) na github.com/sm00z/cps/issues. N2UGS, RadioFoundry i inne projekty nie wspierają sm00Z: prosimy, nie pytaj ich.</p></details>
@@ -251,9 +253,9 @@
 		<ul>
 			<li><b>sm00Z</b>, autorstwa sm00Z Project: oprogramowanie tylko do odbioru, priorytety grup, nagrywanie i dziennik połączeń, strefy podążające za stacją, większy codeplug, Recovery i aplikacja na Androida.</li>
 			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: oprogramowanie i edytor, których forkiem jest sm00Z: Connect Plus, MDC-1200, Mapa APRS, kolory stref i wygląd tego CPS.</li>
-			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: pierwotny instalator webowy i edytor codeplugu (MIT).</li>
-			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: baza oprogramowania (GPL-3.0).</li>
-			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25, NXDN i strona, z której wyrosła ta.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: baza oprogramowania oraz pierwotny instalator webowy i edytor codeplugu (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 w DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: tranking P25 i NXDN, D-STAR, odbiorniki statków i samolotów oraz strona, z której wyrosła ta.</li>
 			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: listy skanowania, kanały systemów, style wyświetlania, dźwięk i importer RadioReference.</li>
 		</ul>
 		<p><a href="../credits/" hreflang="en">Wszyscy autorzy i licencje →</a></p>
@@ -267,12 +269,12 @@
 		<p class="footer-brand">sm00Z · autor: sm00Z Project, dla DM-32UV</p>
 		<p>Fork N2UGS CPS i N2UGS Firmware, oparty na RadioFoundry, Open25, NXDN-P25-DM32 i RadioWorks. GPL-3.0-or-later. Bez związku z Baofeng.</p>
 		<p class="unchecked">Tego tłumaczenia nie sprawdził jeszcze rodzimy użytkownik języka. W razie wątpliwości obowiązuje tekst angielski: <a href="../index.html" hreflang="en">Angielski</a></p>
-		<p class="build-stamp">sm00Z CPS v3.7.0 · sm00Z Firmware 2026.12.30-cp29-sm00Z-v3.7.0 · <time datetime="2026-12-30T05:23Z">2026-12-30 05:23 UTC</time></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
 	</div>
 </footer>
 <script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
 <script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
 
-<script type="module" src="../static/js/pwa.js?v=64da562662"></script>
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
 </body>
 </html>

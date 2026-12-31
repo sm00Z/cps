@@ -10,7 +10,7 @@ const page = await browser.newPage({ viewport: { width: 1568, height: 900 } });
 const bad = [];
 const check = (what, ok) => { if (!ok) bad.push(what); console.log(`${ok ? "ok  " : "FAIL"} ${what}`); };
 page.on("pageerror", (e) => bad.push(e.message));
-await page.goto("http://127.0.0.1:47325/codeplug/#sim", { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/#sim`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 const open = async () => { await page.locator("input[type=file]").first().setInputFiles([]); await page.locator("input[type=file]").first().setInputFiles(file); await page.waitForTimeout(1500); };
 const ask = page.locator("dialog[open]", { hasText: "You have unsaved changes" });

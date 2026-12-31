@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // sm00Z: one search for the whole codeplug: pages, their sections and settings, what a table's columns are, channels, zones,
 // talk groups, contacts, systems and scan lists. Choosing a line opens the place and marks it. No radio is asked
-import { h, t } from "../flasher/dom.js?v=6342bea025";
+import { h, t } from "../flasher/dom.js?v=cf4334354d";
 
 const MAX = 8, MAX_ONE = 40;	// lines of a kind, and when only one kind was found
 const plain = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’]/g, "'");

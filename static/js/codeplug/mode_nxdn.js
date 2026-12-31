@@ -12,6 +12,9 @@ export const RAN_MAX = 63, TX_RAN_SET = 0x80, TX_RAN_DEFAULT = 1, RATE_4800 = 0x
 export const NO_GROUP = 0x08;
 // W2WFP (w2wfp.md 12): byte 0 bit 4, send RTCH frames (a Kenwood in repeat mode), else RDCH
 export const RTCH = 0x10;
+// Byte 5 (nxdn-trunking.md 4): Type-C trunked, the RX frequency is the site's control channel; bit 1 follows every group. In the
+// params trunk: 0 off, 1 the channel's group, 2 every group. The channel plan behind it (bytes 6-11) stays as it is
+export const TRUNK = 0x01, TRUNK_ALL = 0x02;
 export const UNIT_MAX = 65519, ID_ALL = 0xFFFF;
 export const SCRAMBLER_ALG = 1, SCRAMBLER_KIND = 8, SCRAMBLER_MARK = 2, SCRAMBLER_SEED_MAX = 32767;
 
@@ -37,6 +40,7 @@ export function decodeConv(b) {
 		squelch: (f & 3) === 1 ? 1 : 0,
 		...((f & NO_GROUP) !== 0 ? { noGroup: true } : {}),
 		...((f & RTCH) !== 0 ? { rtch: true } : {}),
+		...((u8(b, 5) & TRUNK) !== 0 ? { trunk: (u8(b, 5) & TRUNK_ALL) !== 0 ? 2 : 1 } : {}),
 		rxRan: rx,
 		txRan: (t & 0xC0) === TX_RAN_SET ? t & RAN_MAX : txDefault(rx),
 		// AES-256 (docs/spec/air-encryption.md): byte 3 bit 0 and the key id (6 bits) in byte 4; shorter blocks are clear
@@ -46,7 +50,7 @@ export function decodeConv(b) {
 }
 
 export function encodeConv(p, prev = null) {
-	const v = grow(prev, 5);
+	const v = grow(prev, p.trunk ? 6 : 5);
 	const rx = p.rxRan >= 0 && p.rxRan <= RAN_MAX ? p.rxRan : 0;
 	v[0] = (v[0] & ~(7 | NO_GROUP | RTCH)) | (p.squelch === 1 ? 1 : 0) | (p.rate9600 ? 0 : RATE_4800) | (p.noGroup ? NO_GROUP : 0) |
 		(p.rtch ? RTCH : 0);
@@ -54,6 +58,7 @@ export function encodeConv(p, prev = null) {
 	v[2] = p.txRan === txDefault(rx) ? 0 : TX_RAN_SET | (p.txRan & RAN_MAX);
 	v[3] = (v[3] & ~1) | (p.aes ? 1 : 0);
 	v[4] = p.aes ? p.keyId & 0x3F : 0;
+	if (v.length > 5) v[5] = (v[5] & ~(TRUNK | TRUNK_ALL)) | (p.trunk ? TRUNK : 0) | (p.trunk === 2 ? TRUNK_ALL : 0);
 	return v;
 }
 
@@ -77,13 +82,15 @@ export const nxdnKind = {
 	defaultTx: true,
 	recordFields: ["contact", "dmrId"],
 	flags: {},
-	// in the params only when set (W2WFP): no group calls, the RTCH frame type
-	optionalParams: ["noGroup", "rtch"],
+	// in the params only when set (W2WFP): no group calls, the RTCH frame type; Type-C trunking
+	optionalParams: ["noGroup", "rtch", "trunk"],
 	newParams: () => ({ rate9600: true, squelch: 0, rxRan: 0, txRan: TX_RAN_DEFAULT, aes: false, keyId: 0 }),
 	decode: decodeConv,
 	encode: encodeConv,
 	fields: () => [
 		{ key: "rate9600", label: "editor.nxdn.rate", type: "select", options: () => [[true, "editor.nxdn.rate9600"], [false, "editor.nxdn.rate4800"]] },
+		{ key: "trunk", label: "editor.nxdn.trunk", type: "select", options: () => [[0, "editor.nxdn.trunk0"], [1, "editor.nxdn.trunk1"], [2, "editor.nxdn.trunk2"]],
+			help: "editor.nxdn.trunk_help" },
 		{ key: "squelch", label: "editor.nxdn.squelch", type: "select", options: () => [[0, "editor.nxdn.squelch0"], [1, "editor.nxdn.squelch1"]] },
 		ranField("rxRan", "editor.nxdn.rx_ran", { help: "editor.nxdn.ran_any" }),
 		// blank: the RX RAN, RAN 1 when that is every RAN

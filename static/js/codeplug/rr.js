@@ -18,15 +18,15 @@
 // system the same way (importDmrSite); what the radio can't follow comes in as plain channels (importDmrPlain). The page
 // reader follows W2WFP's of 2026-12-18 (MIT).
 
-import { parse as parseCsv, stringify as toCsv, detect as detectTable, importTable } from "./csv.js?v=fc31b44370";
+import { parse as parseCsv, stringify as toCsv, detect as detectTable, importTable } from "./csv.js?v=04d767acd6";
 import { parseTone } from "./fields.js?v=33f6aa5be1";
 import { WIDE_AT } from "./image.js?v=366cf1638f";
-import { LIMITS } from "./records.js?v=bd56aeb626";
-import { encode, listenBand, newChannel, newContact, numberAll } from "./model.js?v=3f12303f08";
+import { LIMITS } from "./records.js?v=006aa153a2";
+import { encode, listenBand, newChannel, newContact, numberAll } from "./model.js?v=0f65274942";
 import { decodeArea } from "./kv.js?v=c63016a2a8";
-import { CTL_MAX, MODE_LIMITS, newSystem, setKind, syncModes } from "./channelmodes.js?v=4ded2715ff";
+import { CTL_MAX, MODE_LIMITS, newSystem, setKind, syncModes } from "./channelmodes.js?v=13b155988e";
 import { NAC_ANY } from "./mode_p25.js?v=5e84355141";
-import { fits, protoFor, SYSTEMS_MAX, TRUNK } from "./kpg.js?v=5ac2ab164e";
+import { fits, protoFor, SYSTEMS_MAX, TRUNK } from "./kpg.js?v=00759328c9";
 
 export class RrError extends Error {
 	constructor(code, params = {}) {

@@ -5,7 +5,7 @@
 import { apply } from "../theme.js?v=de3569290d";
 import { mark } from "../mark.js?v=69a9f06cdc";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
-import { inApp, appInfo } from "../flasher/phoneapp.js?v=c8dfc01679";
+import { inApp, appInfo } from "../flasher/phoneapp.js?v=fe2058ac57";
 
 const ICONS = {
 	home: "M3 11 12 4l9 7v9h-6v-6H9v6H3z", radio: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z", codeplug: "M4 6h16M4 12h16M4 18h16",

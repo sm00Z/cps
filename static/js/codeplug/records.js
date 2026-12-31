@@ -11,7 +11,7 @@ import {
 } from "./fields.js?v=33f6aa5be1";
 import { decodeArea, getKey, getValue, getRecord, KEYS, RECORD_KEYS } from "./kv.js?v=c63016a2a8";
 import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
-import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=e22e6ecbf8";	// scanner fork
+import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=075c620c87";	// scanner fork
 import { ALERT_SOUNDS_KEY, decodeAlertSounds } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
 import { WEATHER_PLACES_KEY, decodeWeatherPlaces } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
 import { LOCAL_CODES_KEY, TEN_CODES_KEY, decodeLocalCodes, decodeTenCodes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z

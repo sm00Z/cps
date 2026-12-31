@@ -5,7 +5,7 @@ import { out } from "./out.mjs";
 const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ["--no-sandbox"] });
 const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 } })).newPage();
 const issues=[]; page.on("pageerror", e=>issues.push(e.message)); page.on("console", m=>{ if (m.type()==="error") issues.push(m.text().slice(0,150)); });
-await page.goto("http://127.0.0.1:47325/codeplug/", { waitUntil: "networkidle" }); await page.evaluate(()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close()));
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/`, { waitUntil: "networkidle" }); await page.evaluate(()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close()));
 await page.locator('input[type=file]').first().setInputFiles(process.argv[2]); await page.waitForTimeout(2000);
 await page.click('[data-tab="w2scan"]'); await page.waitForTimeout(400);
 const pri = () => page.locator(".w2-box", { hasText: "Priority 1" }).locator("select");

@@ -11,7 +11,8 @@ RadioFoundry, by The RadioFoundry Authors
   The web flasher, the codeplug editor and the site they came from. MIT. https://github.com/radiofoundry/radiofoundry
 
 DM32 Web CPS & Flasher (the Open25-DM32 site), by lyra XE1POC
-  DM-32UV only, the firmware on the site itself, P25 and NXDN. MIT. https://github.com/donttellmeimcute/dm32-web-cps-flasher
+  DM-32UV only, the firmware on the site itself, P25 and NXDN. MIT (static/js/codeplug/mode_m17.js:
+  GPL-3.0-or-later). https://github.com/donttellmeimcute/dm32-web-cps-flasher
 
 RadioWorks, by W2WFP
   Scan lists, personalities, talk groups and folders, the RadioReference importer, key assignment, display styles, audio.
@@ -22,7 +23,7 @@ N2UGS CPS, by N2UGS
   https://github.com/einsteine77/n2ugs-cps
 
 WaveX, by the WaveX authors (uv32-wavex)
-  The look of the WaveX display style, drawn with other code. https://github.com/uv32-wavex/wavex-dm32
+  The look of the WaveX display style, drawn with other code. GPL-3.0. https://github.com/uv32-wavex/wavex-dm32
 
 mbelib, by the mbelib author
   The P25 voice decoder that plays recordings (static/js/codeplug/imbe.js) is based on it. ISC (LICENSES/ISC-mbelib.txt).
@@ -42,7 +43,7 @@ GCC 14.2.0, GNU Binutils 2.42 and newlib 4.4.0, in the Windows program (resource
   The compiler behind Build your own firmware, built for C-SKY by the firmware's tools/build-csky-toolchain.sh, unchanged.
   GCC and Binutils: GPL-3.0-or-later (GCC's own library with the GCC Runtime Library Exception 3.1); newlib: BSD and
   other permissive licenses. https://gcc.gnu.org, https://www.gnu.org/software/binutils, https://sourceware.org/newlib
-  The compiler's source is in the release too (sm00Z-Compiler-Sources-3.7.0.tar).
+  The compiler's source is in the release too (sm00Z-Compiler-Sources-3.8.0.tar).
   The firmware's source, from which the builder works, is the sm00Z source of the same version. GPL-3.0-or-later.
 
 Map data: (c) OpenStreetMap contributors, Open Database License, https://www.openstreetmap.org/copyright

@@ -5,7 +5,7 @@
 // between cells. Only the cell being edited holds an input. sm00Z: a long table (4,000 channels, 10,000 contacts) draws only
 // the rows near the ones in view, with room above and below for the rest; the filter finds the others.
 
-import { h } from "../flasher/dom.js?v=6342bea025";
+import { h } from "../flasher/dom.js?v=cf4334354d";
 import { afterPress, flush, pressed } from "./press.js?v=a01ed26db0";
 
 // The row's edit button icon: a pencil drawn in the text color, so it follows the theme.

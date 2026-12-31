@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The app's licenses and credits: the files its build packs into licenses/ (sm00z/android: LICENSE, NOTICE, LICENSES/) and
 // the firmware's in firmware/LICENSES/
-import { shell } from "./shell.js?v=710f9ebe9c";
+import { shell } from "./shell.js?v=93d54ecfee";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 
 shell("more", "app.lic.title", "phone/more.html");

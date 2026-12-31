@@ -25,6 +25,8 @@ saved codeplug go to `sm00z/qa/out/` (git-ignored, never packaged); set `QA_OUT=
 | firstinstall | another radio on the cable after the check starts from nothing; a backup of another radio is asked about or refused; the rules of a first installation: a classic radio, a newer one (NRFB), an unknown one, other firmware, Baofeng's file for the wrong kind, update mode, and how the backup is checked in a browser and in the program |
 | t3 | open a codeplug, save it, byte-identical round trip ("diff bytes 0") |
 | openask | (the example codeplug) nothing replaces unsaved changes without a question, also while a cell is typed in; a second read says nothing changed |
+| csvask | (the example codeplug) a CSV table with fewer rows: asked, canceled, kept, removed, undone; the note after saving for qdmr; the message without a cable |
+| guidepics | (the manual's pictures, a folder, the start screen) not a check: takes the pictures of the site's guides |
 | gridedit | (the example codeplug, a folder for pictures) the tables: one-click editing, lists, locked cells, the right-click menu, copy and paste |
 | bulkedit | Bulk Edit with a value one row can't take changes none of them |
 | radios | two practice radios on one cable: a codeplug read from one goes to the other whole and says what goes, Undo after a write is written, what the radio changed itself stays, a change made in its menus is said before a write |

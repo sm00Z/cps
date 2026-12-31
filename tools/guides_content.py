@@ -6,10 +6,12 @@
 # one of sm00Z's own. Facts about other projects come from their own pages, on the date the comparison names.
 
 # Pictures in static/img/guides (.webp) and their sizes
-SIZES = {"flash-tasks": (1280, 720), "flash-firmware": (1280, 720), "flash-connect": (1280, 720), "flash-power": (1280, 720),
-	"flash-backup": (1280, 720), "flash-install": (1280, 720), "flash-warning": (1280, 720), "editor-dark": (1280, 800),
-	"editor-light": (1280, 800), "channel-dialog": (1280, 800), "aprs-map-tab": (814, 1262), "radio-screens": (1280, 364),
-	"trunk-screens": (1025, 364), "fire-page": (266, 364), "flash-check": (1280, 720), "boot-screen": (442, 375)}
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+SIZES = {}
+for _p in (ROOT / "static/img/guides").glob("*.webp"):	# (width, height) from the file itself: a picture taken again has its own size
+	_b = _p.read_bytes()[:30]
+	SIZES[_p.stem] = tuple(int.from_bytes(_b[i:i + 2], "little") & 0x3FFF for i in (26, 28)) if _b[12:16] == b"VP8 " else None
 
 
 def fig(name, alt, cap, maxw=None):
@@ -73,15 +75,15 @@ PAGES.append(dict(slug="guides/how-to-flash-dm-32uv", by="n2ugs", nav="How to fl
 	desc="Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.",
 	image="flash-install", read="6 min", proficiency="Beginner",
 	related=["guides/program-dm-32uv-cps", "guides/dm-32uv-troubleshooting", "compare"],
-	faq=[("Can I still transmit with sm00Z?", "No. sm00Z only receives, and PTT does nothing. To talk again, restore your backup or install a firmware that transmits."),
-		("Can flashing brick my DM-32UV?", "The installer never writes the radio's bootloader. A radio that stops working can be connected again and installed once more, or restored from your backup. An install that stopped partway can be run again."),
+	faq=[("Can I still transmit with sm00Z?", "No. sm00Z only receives, and PTT sends nothing. To talk again, restore your backup or install a firmware that transmits."),
+		("Can flashing brick my DM-32UV?", "The installer never writes the radio's bootloader. A radio that stops working can be connected again and installed once more, or restored from your backup. An install that stopped partway can be run again. The newer DM-32UVs (Baofeng's version NRFB.01.050 or later) are an exception: sm00Z has never been tested on them, and nobody has tried going back."),
 		("Do I lose my channels?", "An update keeps your channels, settings, calibration and voice codec. Coming from Baofeng's firmware, the flasher brings your channels over after the install. Keep the backup in any case."),
 		("Does it work on a Mac or Chromebook?", "The flasher and the editor run in Chrome or Edge on Windows, macOS, Linux and ChromeOS. Recovery, the full backup and restore, needs the Windows program or the Android app."),
 		("Where does the AMBE voice codec come from?", "From your own radio, or from a Baofeng firmware file you pick. The flasher adds it on your computer. It is never part of the download and is never uploaded."),
 		("How do I go back to Baofeng's firmware?", "Restore the backup you made before the first install. See <a href='../dm-32uv-troubleshooting/#restore'>Troubleshooting</a>.")],
 	body=f"""<p class="lead">This guide puts sm00Z on a Baofeng DM-32UV with the <a href="{FLASH}">flasher</a>. It backs up the radio first and checks the result. Plan about 15 minutes, and up to 25 more for a full backup.</p>
 <div class="notice warn"><p><strong>sm00Z only receives.</strong> After the install the radio can't transmit, not even in an emergency. Keep another radio if you need to talk.</p></div>
-<div class="tldr"><p><strong>First install in short:</strong> open the <a href="{FLASH}">flasher</a> → <strong>Install</strong> → <strong>Baofeng DM-32UV</strong> → <strong>Next</strong> → <strong>Choose Cable</strong> → turn the radio off, then on → <strong>Back Up and Verify</strong> → <strong>Install</strong> → turn the radio off and on → <strong>Check Again</strong>.</p></div>
+<div class="tldr"><p><strong>First install in short:</strong> open the <a href="{FLASH}">flasher</a> → <strong>Install</strong> → <strong>Baofeng DM-32UV</strong> → <strong>Next</strong> → <strong>Choose Cable</strong> → turn the radio off, then on → <strong>Back Up and Verify</strong> → <strong>Next</strong> → tick the boxes → <strong>Install</strong> → turn the radio off and on → <strong>Check Again</strong>.</p></div>
 <p><strong>Install or Update?</strong> Turn the radio on. If it shows sm00Z, you want <a href="#update">Update</a>: about 2 minutes, and your channels stay. If it has Baofeng's firmware or another project's, or no longer starts, you want <strong>Install</strong>: this guide.</p>
 <h2 id="need">What you need</h2>
 <ul>
@@ -93,7 +95,7 @@ PAGES.append(dict(slug="guides/how-to-flash-dm-32uv", by="n2ugs", nav="How to fl
 <div class="notice info"><p><strong>Want to try it without a radio?</strong> The flasher has a practice mode with a simulated radio. The pictures below were taken in it.</p></div>
 <h2 id="backup-first">Make a full backup first</h2>
 <p>In the Windows program or the Android app, open <strong>Recovery</strong> and make a full backup. It saves everything in the radio, and restoring it puts the radio back exactly as it was. It takes up to about 25 minutes. The <a href="{{root}}guides/sm00z-upgrade/">upgrade guide</a> has the steps.</p>
-<p>In a browser there is no Recovery. The flasher's own backup, step 5 below, holds the firmware, the codec and the calibration.</p>
+<p>In a browser there is no Recovery. In step 5 below also tick <strong>All channels and settings</strong>: the file is then a full backup, and Recovery in the Windows program or the Android app can put the whole radio back from it. Without that tick it holds only the firmware, the codec and the calibration.</p>
 <h2 id="steps">First install, step by step</h2>
 <h3 id="step-1">1. Read the notes and choose Install</h3>
 <p>Open the <a href="{FLASH}">flasher</a>. It first says what can go wrong. The important line: the installer never writes the radio's bootloader, so the radio can be recovered.</p>
@@ -114,7 +116,7 @@ PAGES.append(dict(slug="guides/how-to-flash-dm-32uv", by="n2ugs", nav="How to fl
 <p>If the flasher doesn't know the radio's firmware, it stops here and writes nothing. If yours is one of the <strong>newer DM-32UVs (NRFB.01.050)</strong>, it says so: sm00Z has never been tested on them, and you need a full backup and a typed sentence to go on.</p>
 {fig("flash-backup", "Back Up and Verify, reading the program memory", "Each part takes up to two minutes.")}
 <h3 id="step-6">6. Install</h3>
-<p>Read the three boxes and tick each one: the radio can't transmit afterward, there is no warranty, and listening and recording laws are yours to follow. Then select <strong>Install</strong>. Every block is checked as it is written. Don't unplug the cable or turn the radio off while the bar moves.</p>
+<p>Select <strong>Next</strong>. Read the boxes and tick each one: the radio can't transmit afterward, there is no warranty, and listening and recording laws are yours to follow. A radio with another project's firmware has a fourth box. Then select <strong>Install</strong>. Every block is checked as it is written. Don't unplug the cable or turn the radio off while the bar moves.</p>
 {fig("flash-install", "Installation complete and verified", "Three green flashes on the radio mean it is done.")}
 <h3 id="step-7">7. Turn the radio off and on, then Check Again</h3>
 <p>The page now says the radio doesn't respond. That is normal on the DM-32UV. Turn the radio <strong>off and on</strong>, wait for its Home screen, and select <strong>Check Again</strong>. You should see "sm00Z is running". Coming from Baofeng's firmware, the flasher then brings your channels over.</p>
@@ -125,7 +127,7 @@ PAGES.append(dict(slug="guides/how-to-flash-dm-32uv", by="n2ugs", nav="How to fl
 <ol class="steps-big">
 <li>On the radio choose an FM channel. Stop any scan and turn dual watch off.</li>
 <li>In the flasher choose <strong>Update</strong>, then <strong>Connect</strong>.</li>
-<li>Check that the <strong>Firmware</strong> line shows the new sm00Z version, then select <strong>Update</strong>.</li>
+<li>Check that the <strong>Firmware</strong> line shows the new sm00Z version, then select <strong>Update</strong>. If the page says there's no recent full backup, make one, or select <strong>Install</strong> to go on.</li>
 <li>Turn the radio off and on, wait for its Home screen, and select <strong>Check Again</strong>.</li>
 <li>Coming from v1.2 or older, select <strong>Move my codeplug</strong>. It saves a copy, moves the codeplug to its new, larger place, and checks it. Then leave the radio on for 5 minutes.</li>
 </ol>
@@ -142,8 +144,8 @@ PAGES.append(dict(slug="guides/program-dm-32uv-cps", by="n2ugs", nav="Program it
 	related=["guides/how-to-flash-dm-32uv", "guides/dm-32uv-p25-dmr-trunking", "guides/dm-32uv-aprs-map"],
 	faq=[("Do I need Windows?", "No. The editor runs in Chrome or Edge on Windows, macOS, Linux and ChromeOS. There is also a Windows program and an Android app."),
 		("Which languages does it have?", "Twelve: English, Spanish, German, Greek, Filipino, French, Italian, Malay, Polish, Portuguese, Russian and Serbian. The radio's own menus are in English or Spanish."),
-		("Can I import channels from CHIRP or a spreadsheet?", "Yes. The editor opens CSV files, CHIRP CSV and qdmr YAML, and saves CSV and YAML too. Imported channels are always receive only."),
-		("Can I keep my codeplug as a file?", "Yes. Open and save .bin files. The editor page also offers itself as a single file that works offline."),
+		("Can I import channels from CHIRP or a spreadsheet?", "Yes. The editor opens CSV files, CHIRP CSV and qdmr YAML, and saves CSV and YAML too. A qdmr file holds FM and DMR channels only. sm00Z never transmits, whatever an imported channel says."),
+		("Can I keep my codeplug as a file?", "Yes. Open and save .bin files. The editor page also offers a .zip that works offline, for files only: it can't reach a radio."),
 		("Can it program the stock firmware?", "It is made for sm00Z. When you install sm00Z over Baofeng's firmware, the flasher brings your channels over.")],
 	body=f"""<p class="lead">sm00Z CPS is a free codeplug editor. A codeplug is everything you program into the radio: channels, zones, talkgroups and systems. The editor reads it from the radio, changes it, and writes it back, or works on files. Your codeplug stays on your computer.</p>
 <div class="tldr"><p><strong>Short version:</strong> open the <a href="{EDITOR}">codeplug editor</a> → <strong>Read from Radio</strong> → change what you want → look at <strong>Problems</strong> → save a file → <strong>Write to Radio</strong>.</p></div>
@@ -152,27 +154,27 @@ PAGES.append(dict(slug="guides/program-dm-32uv-cps", by="n2ugs", nav="Program it
 <p>Connect the cable, turn the radio on and open the <a href="{EDITOR}">editor</a>. Select <strong>Read from Radio</strong> and pick the cable's port if a list opens. Always read first, so changes made on the radio aren't lost. Then save the file: it is your copy.</p>
 <h2 id="tabs">2. Find your way around</h2>
 <table><thead><tr><th>Group</th><th>What it holds</th></tr></thead><tbody>
-<tr><td>Radio</td><td>The radio's settings in eight pages: Sound, Display, Buttons &amp; keys, Listening, Scanning, Power, Location &amp; clock, Start screen &amp; name</td></tr>
-<tr><td>Memory</td><td>Channels, zones and scan lists, and how much room is left</td></tr>
-<tr><td>Talk groups</td><td>Talkgroups and contacts, which ones a channel follows, their priorities, and RX group lists</td></tr>
-<tr><td>Trunking</td><td>Trunked systems with their sites and control channels</td></tr>
+<tr><td>Radio</td><td>The radio's settings in nine pages: Sound, Display, Buttons &amp; keys, Listening, Alerts, Scanning, Power, Location &amp; clock, Start screen &amp; name</td></tr>
+<tr><td>Memory</td><td>Channels, zones and scan lists</td></tr>
+<tr><td>Talk groups</td><td>Talkgroups, contacts, RX group lists, ID ranges, MDC units, the DMR ID database and fire tones</td></tr>
+<tr><td>Trunking</td><td>Trunked systems with their sites and control channels, the talk groups a channel follows, and priorities</td></tr>
 <tr><td>APRS</td><td>What the radio does with APRS, and the street map you build and write to it</td></tr>
 <tr><td>Calls</td><td>Recordings and the call log from the radio, and what it records</td></tr>
-<tr><td>Check</td><td>Problems: everything that isn't right, found before you write</td></tr>
+<tr><td>Check</td><td>Problems: everything that isn't right, found before you write. Room: how full the codeplug is</td></tr>
 </tbody></table>
-<p>Fire tone departments have their own page too. See <a href="{{root}}guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a>.</p>
+<p>For fire tone departments see <a href="{{root}}guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a>.</p>
 <h2 id="channels">3. Add or edit a channel</h2>
-<p>Open a channel to set its frequency, mode, tone or talkgroup. For FM, enter a CTCSS tone such as <code>88.5</code> or a DCS code such as <code>D023N</code>. There are no power, PTT or transmit fields: every channel is receive only.</p>
+<p>Open a channel to set its frequency, mode, tone or talkgroup. For FM, enter a CTCSS tone such as <code>88.5</code> or a DCS code such as <code>D023N</code>. There are no power or PTT fields: sm00Z never transmits. TX MHz on a DMR channel only tells the radio that it is a repeater.</p>
 {fig("channel-dialog", "The channel form", "The channel form shows only the fields of the chosen mode.")}
 <h2 id="import">4. Import instead of typing</h2>
 <ul>
-<li><strong>RadioReference:</strong> copy a page and paste it. The editor adds the talkgroups, or a whole P25 trunked system with its sites, control channels and a zone for each heading. DMR trunked system pages can't be imported.</li>
-<li><strong>Files:</strong> CSV, CHIRP CSV and qdmr YAML.</li>
+<li><strong>RadioReference:</strong> copy a page and paste it. The editor adds the talkgroups, or a whole P25 trunked system with its sites, control channels and a zone for each heading. A DMR trunked system (Tier III, Connect Plus, or Capacity Plus of one site) comes in one site at a time.</li>
+<li><strong>Files:</strong> CHIRP CSV adds its channels. A CSV table of this editor asks before it removes entries that aren't in it. A qdmr YAML file replaces your channels, zones, contacts and lists, so save first.</li>
 </ul>
 <h2 id="priorities">5. Set priorities</h2>
-<p>On <strong>Priorities</strong> choose which talkgroups matter most. A Priority 1 call interrupts lower ones. A locked out talkgroup is never played. See <a href="{{root}}guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a>.</p>
+<p>On <strong>Priorities</strong> choose which talkgroups matter most. A Priority 1 call interrupts lower ones. A locked out talkgroup is skipped. See <a href="{{root}}guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a>.</p>
 <h2 id="settings">6. Change the radio's settings</h2>
-<p>A setting starts as <strong>Radio's own</strong> or <strong>Not set</strong>: the radio keeps what is set on it. Choose a value and the radio takes it once, at the next write. You can still change it on the radio later.</p>
+<p>Most settings start as <strong>Radio's own</strong> or <strong>Not set</strong>: the radio keeps what is set on it. Choose a value and the radio takes it when you write. You can still change it on the radio. The next write that changes any of these settings sets all the values chosen here again.</p>
 <h2 id="problems">7. Check, save and write</h2>
 <ol class="steps-big">
 <li>Open <strong>Problems</strong>. It lists what won't work, such as a trunked system without a control channel or a tone that isn't valid.</li>
@@ -181,7 +183,7 @@ PAGES.append(dict(slug="guides/program-dm-32uv-cps", by="n2ugs", nav="Program it
 </ol>
 <p>The radio keeps the old codeplug until the new one is complete, so a pulled cable does no harm.</p>
 <h2 id="recordings">8. Listen to the recordings</h2>
-<p>sm00Z records the P25 and DMR calls it plays. On <strong>Recordings</strong> the editor reads them from the radio, plays them, and saves them as WAV files. It can save the call log as well. <strong>What to record</strong> chooses the talkgroups when the radio is set to Manual.</p>
+<p>sm00Z records the P25 and DMR calls it plays, and the FM and AM channels you choose (experimental). On <strong>Recordings</strong> the editor reads them from the radio, plays them, and saves them as WAV files. It can save the call log as well. <strong>What to record</strong> chooses the talkgroups when the radio is set to Manual.</p>
 <h2 id="limits">How much fits</h2>
 <p>4,000 channels, 500 zones and 10,000 contacts. The <strong>Room</strong> page shows what is used.</p>
 <h2 id="offline">Use it offline</h2>
@@ -197,7 +199,7 @@ PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 a
 	image="radio-screens", read="8 min", proficiency="Intermediate",
 	related=["guides/program-dm-32uv-cps", "guides/how-to-flash-dm-32uv", "compare"],
 	faq=[("Does the DM-32UV do P25 trunking?", "With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."),
-		("Can it follow 700 or 800 MHz systems?", "No. The radio is made for 136 to 174 and 400 to 480 MHz. A setting for receiving past those bands exists, but it is experimental, the radio may be deaf there, and it isn't meant for trunking."),
+		("Can it follow 700 or 800 MHz systems?", "700 and 800 MHz are experimental. Turn on RX past bands (Settings > Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet."),
 		("Does it follow P25 Phase 2?", "Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1."),
 		("Is Connect Plus supported?", "Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not."),
 		("Does the radio register on the system?", "No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site."),
@@ -228,15 +230,16 @@ PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 a
 <tr><td>FINDING</td><td>It looks for a control channel</td></tr>
 <tr><td>ROAMING</td><td>It looks at other sites</td></tr>
 <tr><td>NO SITE</td><td>None of the channel's sites is heard here</td></tr>
-<tr><td>PATCH</td><td>The call is on a patch that holds one of your Priority 1 talkgroups</td></tr>
+<tr><td>PATCH and a number</td><td>The call is on a patch that holds one of your Priority 1 talkgroups</td></tr>
+<tr><td>PHASE 1, PHASE 2 (or PH 1, PH 2)</td><td>How the call is sent</td></tr>
 </tbody></table>
 <p>During a call, Home shows the talkgroup, who is talking, the call's priority and the signal.</p>
 <h2 id="strongest">It stays on the strongest site</h2>
-<p>The radio compares the sites when it starts, and looks for a stronger one between calls. It moves only when the other is over 6 dB stronger, twice. So it doesn't jump between two alike.</p>
+<p>The radio compares the sites when it starts, and looks for a stronger one between calls. It moves only when the other is over 6 dB stronger: twice, or once when the site it has is weak. So it doesn't jump between two alike.</p>
 <h2 id="priorities">Priorities, lockouts and patches</h2>
 <ul>
 <li><strong>Priority 1, 2 and 3:</strong> a Priority 1 call interrupts lower ones and turns the light red.</li>
-<li><strong>Lock out:</strong> the talkgroup is never played.</li>
+<li><strong>Lock out:</strong> the talkgroup is skipped.</li>
 <li><strong>Patches:</strong> when a dispatcher joins talkgroups and one of them is your Priority 1, the radio follows the patch.</li>
 </ul>
 <p>Set them in the editor under <strong>Priorities</strong>, or on the radio in the menu, <kbd>9</kbd> Priority.</p>
@@ -252,7 +255,7 @@ PAGES.append(dict(slug="guides/dm-32uv-p25-dmr-trunking", by="n2ugs", nav="P25 a
 <p>A zone you pick by hand stays. <strong>Zones › Resume following</strong>, or turning the radio off and on, goes back to automatic.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>VHF and UHF only, not 700 or 800 MHz.</li>
+<li>Made for VHF and UHF. 700 and 800 MHz are experimental. Turn on RX past bands (Settings › Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet.</li>
 <li>P25 systems with a Phase 2 control channel aren't followed.</li>
 <li>No encrypted calls.</li>
 <li>One call at a time: the radio has one receiver.</li>
@@ -277,11 +280,11 @@ PAGES.append(dict(slug="guides/dm-32uv-aprs-map", by="n2ugs", nav="APRS and the 
 <ul>
 <li><strong>Receives APRS</strong> on FM and positions over DMR. It doesn't send any.</li>
 <li><strong>APRS Map:</strong> streets around you, with the stations drawn with their symbols and calls.</li>
-<li><strong>Tracking:</strong> the radio tunes to the APRS frequency while the map is open, and gives your channel back when you leave.</li>
+<li>The map asks first: choose <strong>Tracking</strong> and the radio tunes to the APRS frequency while the map is open, and gives your channel back when you leave. <strong>My position</strong> leaves your channel alone.</li>
 <li><strong>Rings</strong> with distance and direction when no map is loaded.</li>
 </ul>
 <h2 id="build">Build and write a map</h2>
-{fig("aprs-map-tab", "The APRS Map page in the sm00Z editor", "The editor's APRS Map page.", maxw=420)}
+{fig("aprs-map-tab", "The APRS Map page in the sm00Z editor", "The editor's APRS Map page.")}
 <ol class="steps-big">
 <li>Open the <a href="{EDITOR}">editor</a> and its <strong>APRS Map</strong> page.</li>
 <li><strong>Search for a place</strong> and choose a <strong>radius</strong>.</li>
@@ -290,7 +293,7 @@ PAGES.append(dict(slug="guides/dm-32uv-aprs-map", by="n2ugs", nav="APRS and the 
 <li>Save it as an <code>.n2map</code> file to use again.</li>
 </ol>
 <h2 id="radio">Open it on the radio</h2>
-<p>Press <kbd>OK</kbd>, <kbd>6</kbd> Tools, and choose <strong>APRS Map</strong>, the last row. Or give a button the function APRS Map in the editor, under <strong>Buttons &amp; keys</strong>. <kbd>OK</kbd>, <kbd>6</kbd>, <kbd>8</kbd> APRS opens the list of stations heard.</p>
+<p>Press <kbd>OK</kbd>, <kbd>6</kbd> Tools, and choose <strong>APRS Map</strong>, the last row. Or give a button the function APRS Map in the editor, under <strong>Buttons &amp; keys</strong>. <kbd>OK</kbd>, <kbd>6</kbd>, <kbd>8</kbd>, <kbd>1</kbd> opens the list of stations heard.</p>
 <div class="notice info"><p>The map shares its space with the recordings. With a full map about 2½ hours of P25 calls fit instead of about 3½.</p></div>
 <p class="small muted">Map data © OpenStreetMap contributors.</p>
 """))
@@ -299,29 +302,29 @@ PAGES.append(dict(slug="guides/dm-32uv-aprs-map", by="n2ugs", nav="APRS and the 
 PAGES.append(dict(slug="guides/dm-32uv-fire-tones-mdc1200", by="n2ugs", nav="Fire tones and MDC-1200", crumb="Fire tones and MDC-1200",
 	title="Fire Tone Paging (Quick Call II) and MDC-1200 on the Baofeng DM-32UV",
 	h1="Fire tones and MDC-1200 on the DM-32UV",
-	desc="A beep, a red card and a flashing light on your Baofeng DM-32UV when a fire or EMS department is paged with Quick Call II tones, and the MDC-1200 unit ID of who is talking.",
+	desc="A sound, a red screen and a flashing light on your Baofeng DM-32UV when a fire or EMS department is paged with Quick Call II tones, and the MDC-1200 unit ID of who is talking.",
 	image="fire-page", read="4 min", proficiency="Intermediate",
 	related=["guides/program-dm-32uv-cps", "guides/dm-32uv-p25-dmr-trunking", "guides/how-to-flash-dm-32uv"],
-	faq=[("Can the DM-32UV decode fire pager tones?", "With sm00Z, yes. Add the departments in the editor and choose the FM channels that listen for them."),
+	faq=[("Can the DM-32UV decode fire pager tones?", "With sm00Z, yes. Add the departments in the editor and choose the channels that listen for them: FM, and experimentally P25, DMR and NXDN."),
 		("How many departments can one channel watch?", "Up to 32."),
 		("Can it replace my pager?", "Don't rely on it for that. It hears a page only while it is on the right channel, with a good signal and a charged battery."),
 		("Does it hear pages sent as touch tones?", "Yes, 1 to 8 digits, since v3.7.0."),
 		("Can a channel stay quiet until it is paged?", "Yes. On Fire Tones choose Quiet until paged for the channel."),
-		("Does it show MDC-1200 unit IDs?", "Yes, on FM channels with MDC decode on. It shows the unit's ID, in hex.")],
-	body=f"""<p class="lead">sm00Z can tell you when a department is paged on an FM channel, and show the unit ID that many analog radios send. It only listens to both.</p>
+		("Does it show MDC-1200 unit IDs?", "Yes, on FM channels with Decode MDC IDs on. It shows the unit's ID, in hex, or the name you give it on the MDC Units page.")],
+	body=f"""<p class="lead">sm00Z can tell you when a department is paged on an FM channel (experimentally also in P25, DMR and NXDN voice), and show the unit ID that many analog radios send. It only listens to both.</p>
 <h2 id="fire">Fire and EMS tones (Quick Call II)</h2>
-<p>Many fire and EMS departments are paged with two tones, one after the other, or with one long tone. When one of your departments is paged, the radio beeps, flashes its light red and shows a red card with the department's name.</p>
-{fig("fire-page", "The Home screen with a red card: Fire/EMS page, Engine 1", "The red card at the bottom names the department.", maxw=266)}
+<p>Many fire and EMS departments are paged with two tones, one after the other, or with one long tone. When one of your departments is paged, the radio sounds an alert, flashes its light red and fills the screen in red with the department's name, until you press <kbd>OK</kbd>. The page stays in <strong>Tools › Alerts</strong>.</p>
+{fig("fire-page", "A red screen: Fire/EMS page, Engine 1", "The page fills the screen and names the department.", maxw=266)}
 <ol class="steps-big">
 <li>In the <a href="{EDITOR}">editor</a> open <strong>Fire Tones</strong> and add a department.</li>
 <li>Enter <strong>Tone A</strong> and <strong>Tone B</strong> in Hz (250 to 3200), or leave tone B empty for one long tone. Lengths go from 0.1 to 25.5 seconds. The built-in <strong>Quick Call II tone chart</strong> lists the standard tones, and <strong>Play</strong> lets you hear them.</li>
-<li>Choose the FM <strong>channels</strong> that listen for it. A channel can watch 32 departments.</li>
+<li>On <strong>Channels</strong>, choose the department in the form of each channel that listens for it. A channel can watch 32 departments.</li>
 <li>Look at <strong>Problems</strong>: it warns when two tones are too close to tell apart, or when no channel listens for a department.</li>
 <li><strong>Write to Radio.</strong></li>
 </ol>
 <p><strong>Don't know the tones?</strong> Turn on <strong>Settings › Audio › Learn pager tones</strong> on the radio. It keeps the tones it hears, and the Fire Tones page lists them after you read the radio.</p>
 <h2 id="mdc">MDC-1200: see who is talking</h2>
-<p>Turn on MDC decode for an FM channel in the editor. When a radio sends its ID, Home shows it for 3 seconds, in hex.</p>
+<p>Check <strong>Decode MDC IDs</strong> for an FM channel in the editor. When a radio sends its ID, Home shows it until 3 seconds after the transmission: in hex, or by the name you give it on the <strong>MDC Units</strong> page.</p>
 <div class="notice"><p>In some places the law limits what you may listen to. Know your local rules.</p></div>
 """))
 
@@ -335,7 +338,7 @@ PAGES.append(dict(slug="guides/dm-32uv-troubleshooting", by="n2ugs", nav="Troubl
 	faq=[("The radio's screen is dark and its light blinks yellow. Is it broken?", "No. It is in update mode, waiting for the computer. Choose Radio Stuck in Update Mode in the flasher, or turn the radio off and on."),
 		("The flasher says the radio doesn't respond after an update.", "That is normal on the DM-32UV. Turn the radio off and on, wait for its Home screen, and select Check Again."),
 		("An install stopped halfway. Is my radio bricked?", "No. The installer never writes the bootloader. Leave the cable in and select Try Again."),
-		("PTT does nothing.", "Right: sm00Z only receives. To transmit, go back to a firmware that can."),
+		("The radio doesn't transmit.", "Right: sm00Z only receives. PTT stops a scan and silences the radio while you hold it, nothing more. To transmit, go back to a firmware that can."),
 		("How do I restore Baofeng's firmware?", "Restore the backup you made before the first install, with Recovery or with Restore in the flasher.")],
 	body=f"""<p class="lead">Most problems come from the cable, another program that uses it, or a radio that needs to be turned off and on. The installer never writes the bootloader, so a failed install can be repeated.</p>
 <h2 id="first">Try this first</h2>
@@ -349,12 +352,15 @@ PAGES.append(dict(slug="guides/dm-32uv-troubleshooting", by="n2ugs", nav="Troubl
 <table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
 <tr><td>No port in the list</td><td>Select <em>Show All Serial Ports</em>. Try another USB port. Is it the programming cable for the speaker-mic jack?</td></tr>
 <tr><td>Port is busy</td><td>Another program still has the cable. Close it, or end it in Task Manager</td></tr>
-<tr><td>The browser can't connect at all</td><td>Use Chrome or Edge on a computer. Firefox and Safari can't use the cable. On an Android phone use the sm00Z app</td></tr>
+<tr><td>The browser can't connect at all</td><td>Use Chrome or Edge on a computer. Safari can't use the cable, and we haven't tried sm00Z with Firefox. On an Android phone use the sm00Z app</td></tr>
 <tr><td>The radio doesn't answer</td><td>Choose an FM channel, stop any scan, turn dual watch off, then turn the radio off and on</td></tr>
 </tbody></table>
 <h2 id="failed">Problems with an install or update</h2>
 <table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
 <tr><td>It stopped partway, or the radio stays dark</td><td>Leave the cable in and select <strong>Try Again</strong>. If that fails, open <strong>Flasher › Troubleshooting</strong>. It looks at the radio without changing it, and says what to do</td></tr>
+<tr><td>The flasher doesn't know this radio or its firmware</td><td>It writes nothing, and there is no way around that. Your radio is as it was. Save the report it offers: it helps to add that version</td></tr>
+<tr><td>Stop and read this</td><td>Your radio is one of the <a href="{{root}}guides/dm-32-vs-dm-32uv-vs-uv-32/#newer">newer ones</a>. sm00Z has never been tested on it</td></tr>
+<tr><td>A backup or an install fails again and again</td><td>Cables with a CH340 chip can be unreliable. Try one with an FTDI, CP210x or PL2303 chip</td></tr>
 <tr><td>No answer after the update</td><td>Turn the radio off and on, wait for its Home screen, select <strong>Check Again</strong>. If the power knob does nothing, take the battery out for a few seconds</td></tr>
 <tr><td>The codeplug was not moved</td><td>The radio still uses the one it has. Turn it off and on and select <strong>Move my codeplug</strong> again</td></tr>
 <tr><td>No channels on the radio</td><td>Open your saved codeplug file in the editor and select <strong>Write to Radio</strong></td></tr>
@@ -364,7 +370,7 @@ PAGES.append(dict(slug="guides/dm-32uv-troubleshooting", by="n2ugs", nav="Troubl
 <h2 id="fixer">Let the flasher find out what is wrong</h2>
 <p><strong>Troubleshooting</strong> in the <a href="{FLASH}">flasher</a> asks what you see and names the simple things to try. Then it checks the radio over the cable: its start-up area, firmware, voice codec and factory calibration. The check only reads. Then it recommends one repair. If that doesn't help, open Troubleshooting again: it remembers what you tried and goes on with the next one.</p>
 <h2 id="update-mode">Stuck in update mode</h2>
-<p>In update mode the screen stays dark and the light on top blinks yellow. Choose <strong>Radio Stuck in Update Mode</strong> in the <a href="{FLASH}">flasher</a>. It restarts the radio without a backup or an install.</p>
+<p>In update mode the screen stays dark, or says "PC Loader Connected", and the light on top blinks yellow. Choose <strong>Radio Stuck in Update Mode</strong> in the <a href="{FLASH}">flasher</a>. It restarts the radio without a backup or an install.</p>
 <h2 id="recovery">Recovery: put everything back</h2>
 <p><strong>Recovery</strong> is in the menu of the Windows program and in the Android app. It works even when the firmware won't start. On Windows there is also a separate small program with the same page, <strong>sm00Z Rescue</strong>.</p>
 <ol class="steps-big">
@@ -381,7 +387,7 @@ PAGES.append(dict(slug="guides/dm-32uv-troubleshooting", by="n2ugs", nav="Troubl
 <tr><td>Keys locked</td><td>Hold <kbd>*</kbd></td></tr>
 <tr><td>A trunked channel stays on FINDING or NO SITE</td><td>You may be out of range of that zone's sites. Try another zone, or <strong>Zones › Resume following</strong></td></tr>
 <tr><td>A talkgroup is never heard</td><td>Is it locked out? Is it in the channel's list? Are its calls encrypted? Hold <kbd>#</kbd> and check that <strong>All talkgroups</strong> is chosen</td></tr>
-<tr><td>Nothing is recorded</td><td><strong>Settings › Listening › Record calls</strong>. P25 and DMR calls are recorded. FM and air band channels need a share of the space first</td></tr>
+<tr><td>Nothing is recorded</td><td><strong>Settings › Listening › Record calls</strong>. P25 and DMR calls are recorded. FM and air band channels need two things: a share of the space (<strong>Space for FM/AM</strong> on the same page), and <strong>Record its calls</strong> on the channel</td></tr>
 </tbody></table>
 <h2 id="report">Still stuck?</h2>
 <p>When a step fails, the page offers a report. It shows you the whole text first. Then it is saved on your computer as <code>sm00z-report-….txt</code> and isn't sent anywhere. Your channels, names, IDs, positions, serial numbers and folders are left out. Attach it to a new issue at github.com/sm00z/cps/issues, and say what you did last. Issues are public. The <a href="{MANUAL}">sm00Z Manual</a> has a longer list of problems.</p>
@@ -395,13 +401,13 @@ PAGES.append(dict(slug="guides/dm-32-vs-dm-32uv-vs-uv-32", by="n2ugs", nav="DM-3
 	desc="The Baofeng DM-32 and DM-32UV are the same DMR radio. The UV-32 looks alike but is analog only. How to tell them apart, and which one sm00Z runs on.",
 	image="boot-screen", read="3 min", proficiency="Beginner",
 	related=["guides/how-to-flash-dm-32uv", "compare", "guides/program-dm-32uv-cps"],
-	faq=[("Are the DM-32 and DM-32UV the same radio?", "Yes. Baofeng sells the same DMR handheld under both names, and sm00Z works on both."),
+	faq=[("Are the DM-32 and DM-32UV the same radio?", "Yes. Baofeng sells the same DMR handheld under both names, and sm00Z runs on both. One exception: newer ones, whose own firmware is NRFB.01.050 or later, have another receiver part. sm00Z has never been tested on them."),
 		("Will sm00Z work on the UV-32?", "No. The UV-32 is a different, analog-only radio."),
 		("How can I tell if mine is a DM-32?", "Look for DMR in the radio's menus and channel modes, and check the model on the label under the battery.")],
 	body=f"""<p class="lead"><strong>DM-32 and DM-32UV are the same DMR radio.</strong> The <strong>UV-32 is a different, analog-only radio</strong> that looks almost the same.</p>
 <table><thead><tr><th></th><th>DM-32 / DM-32UV</th><th>UV-32</th></tr></thead><tbody>
 <tr><td>Digital DMR</td><td>Yes</td><td>No, analog FM only</td></tr>
-<tr><td>sm00Z firmware</td><td>Yes</td><td>No</td></tr>
+<tr><td>sm00Z firmware</td><td>Yes. Never tested on <a href="#newer">newer ones (NRFB)</a></td><td>No</td></tr>
 <tr><td>sm00Z CPS</td><td>Yes</td><td>No</td></tr>
 </tbody></table>
 <h2 id="tell">How to tell which one you have</h2>
@@ -410,6 +416,8 @@ PAGES.append(dict(slug="guides/dm-32-vs-dm-32uv-vs-uv-32", by="n2ugs", nav="DM-3
 <li><strong>The label</strong> under the battery names the model.</li>
 <li><strong>The box or listing:</strong> DMR, digital or Tier II means a DM-32 / DM-32UV.</li>
 </ul>
+<h2 id="newer">Newer DM-32UVs (NRFB)</h2>
+<p>Radios that come with Baofeng's version <strong>NRFB.01.050</strong> or later have another receiver part. sm00Z has never been tested on them: the radio may not receive afterward, and nobody has tried going back. The name and the label don't tell the two kinds apart. The flasher does while Baofeng's firmware is on it: it reads the version from the radio, and warns you before it writes anything. With another project's firmware on it, it can't tell, and only asks.</p>
 <h2 id="what-changes">What sm00Z changes on a DM-32UV</h2>
 <div class="notice warn"><p><strong>The radio becomes receive only.</strong> It can't transmit with sm00Z. If you want to talk, choose another firmware: see the <a href="{{root}}compare/">comparison</a>.</p></div>
 <p>sm00Z replaces Baofeng's firmware and keeps the radio's calibration and voice codec. The radio then follows P25, DMR Tier III, Connect Plus and Capacity Plus trunked systems, records P25 and DMR calls, and hears NXDN, D-STAR, M17, System Fusion, AM airband and APRS as well as FM and DMR.</p>
@@ -418,7 +426,7 @@ PAGES.append(dict(slug="guides/dm-32-vs-dm-32uv-vs-uv-32", by="n2ugs", nav="DM-3
 """))
 
 # ------------------------------------------------------------------ comparison
-CHECKED = "December 30, 2026"
+CHECKED = "December 31, 2026"
 
 
 def row(cls, *cells):
@@ -431,22 +439,22 @@ def src(url, text="Source"):
 
 
 ROWS = (
-	("us", "sm00Z v3.7.0", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, FM, AM airband, broadcast FM, APRS; experimental: D-STAR, M17, YSF, POCSAG, AIS, ACARS, weather alerts",
-		"P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus. Experimental: P25 Phase 2 voice, Capacity Plus", "P25 and DMR calls, about 3½ hours of P25, with a call log; FM and AM channels experimental",
+	("us", "sm00Z v3.8.0", "<strong>Receive only</strong>", "P25, DMR with text messages, NXDN, FM, AM airband, broadcast FM, APRS; experimental: D-STAR, M17, YSF, POCSAG, AIS, ACARS, weather alerts. Satellites and SSTV pictures only in a firmware you build (experimental)",
+		"P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus. Experimental: P25 Phase 2 voice, Capacity Plus, NXDN Type-C", "P25 and DMR calls, about 3½ hours of P25, with a call log; FM and AM channels experimental",
 		"sm00Z CPS: Windows program, Chrome or Edge, Android app", "GPL-3.0-or-later", '<a href="{root}guides/sm00z-features/">Features</a>'),
 	("", "N2UGS Firmware cp37", "Both", "P25, DMR, NXDN, D-STAR, M17 with text messages, YSF with WIRES-X (experimental), FM, AM airband, APRS",
 		"P25 Phase 1; Phase 2 receive only, experimental; DMR Tier III and Connect Plus", "Not listed", "N2UGS CPS and flasher in the browser", "Firmware GPL-3.0-or-later, CPS MIT", src("https://github.com/einsteine77/n2ugs-cps")),
-	("", "RadioFoundry (no numbered releases)", "Both", "P25, DMR, NXDN, YSF, FM, AM airband, broadcast FM",
+	("", "RadioFoundry (no numbered releases)", "Both", "P25, DMR, NXDN, YSF, FM, AM airband, broadcast FM, APRS",
 		"P25 Phase 1 and 2; DMR Tier III. Its table has no radio check of them on the DM-32UV yet", "Not listed", "Web installer and editor; works with qdmr", "MIT", src("https://github.com/radiofoundry/radiofoundry")),
-	("", "NXDN-P25-DM32 2026.12.28, by lyra XE1POC", "Both", "P25, DMR, NXDN, M17, YSF, D-STAR, broadcast FM; experimental: dPMR, ACARS, POCSAG",
-		"P25 Phase 1, DMR Tier III, NXDN Type-C; Capacity Plus experimental, not yet tried with a real repeater. Separate builds for P25 Phase 2 and TETRA",
+	("", "NXDN-P25-DM32 2026.12.31, by lyra XE1POC", "Both", "P25, DMR, NXDN, M17, YSF with WIRES-X, D-STAR, FM, AM, broadcast FM, APRS, AIS, satellites; experimental: dPMR, ACARS, VDL2, POCSAG",
+		"P25 Phase 1, DMR Tier III, NXDN Type-C; Capacity Plus experimental, not yet tried with a real repeater. Separate builds for P25 Phase 2, and for TETRA with LoRa APRS",
 		"Replay of DMR calls", "Web CPS and flasher, Spanish and English", "GPL-3.0-or-later", src("https://github.com/donttellmeimcute/DM32-nxdn-p25")),
-	("", "OpenDMR 0.13.3", "Both; TETRA receive only", "DMR, P25, NXDN, M17, YSF, D-STAR, TETRA, FM", "P25 Phase 1, receive only", "Not listed",
+	("", "OpenDMR 0.13.4", "Both; TETRA receive only", "DMR, P25, NXDN, M17, YSF, D-STAR, TETRA, FM, AM, broadcast FM, APRS, ACARS, weather alerts, satellites, SSTV", "P25 Phase 1, receive only", "Not listed",
 		"Its own CPS and flasher, an HTML page", "Its own terms, non-commercial", src("https://github.com/va3bpf/OpenDMR")),
-	("", "WaveX 1.8", "Both", "DMR, P25, NXDN, YSF with WIRES-X, M17, D-STAR, dPMR, FM, AM airband, broadcast FM, APRS, POCSAG and FLEX pagers, weather alerts, SSTV", "Receive: P25, DMR Tier III, NXDN. Says not checked on a live system", "Not listed",
+	("", "WaveX 1.8", "Both; also a listen-only build", "DMR, P25, NXDN, YSF with WIRES-X, M17, D-STAR, dPMR, FM, AM airband, broadcast FM, APRS, POCSAG and FLEX pagers, weather alerts, SSTV", "Receive: P25, DMR Tier III, NXDN. Says not checked on a live system", "Not listed",
 		"WaveX CPS; installs from the browser", "GPL-3.0", src("https://github.com/uv32-wavex/wavex-dm32")),
-	("", "RadioWorks P2.5.0, by W2WFP", "Both", "DMR, P25, NXDN, FM", "P25, receive", "Not listed", "RadioWorks CPS for Windows and macOS", "MIT", src("https://github.com/w2wfp/radioworks")),
-	("", "Baofeng's own firmware", "Both", "DMR Tier I and II, FM; receives AM airband and broadcast FM", "Not listed", "Digital recording, 10 hours (Baofeng's figure)",
+	("", "RadioWorks P2.5.2, by W2WFP", "Both", "DMR, P25, NXDN, FM, AM airband, broadcast FM, APRS, MDC-1200 and two-tone pages", "P25 Phase 1 and 2, DMR Tier III, Capacity Plus and Linked Capacity Plus; beta: Connect Plus (receive only), Capacity Max", "Not listed", "RadioWorks CPS for Windows and macOS", "MIT", src("https://github.com/w2wfp/radioworks")),
+	("", "Baofeng's own firmware", "Both", "DMR Tier I and II, FM, digital APRS; receives AM airband, broadcast FM and NOAA weather with alerts", "Not listed", "Digital recording, 10 hours (Baofeng's figure)",
 		"Baofeng's CPS; NeonPlug, below", "Proprietary", src("https://www.baofengradio.com/products/dm-32uv")),
 )
 WHAT = "\n".join(row(*r[:6]) for r in ROWS)
@@ -457,9 +465,9 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 	h1="Baofeng DM-32UV firmware compared",
 	desc="sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng's own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.",
 	read="5 min", related=["guides/how-to-flash-dm-32uv", "guides/dm-32uv-p25-dmr-trunking", "changelog"],
-	faq=[("Which one is for listening only?", "sm00Z. It has no way to transmit. All the others can."),
+	faq=[("Which one is for listening only?", "sm00Z. Every way to transmit is left out of it. The others are made to transmit; WaveX also offers a listen-only build."),
 		("Which one should I use to talk?", "Any of the others, with the license your area requires. N2UGS's firmware is the closest to sm00Z: sm00Z is made from it."),
-		("Which ones receive P25 trunked systems?", "sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. sm00Z, N2UGS, RadioFoundry and NXDN-P25-DM32 also list Phase 2. Baofeng's firmware has no P25."),
+		("Which ones receive P25 trunked systems?", "sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32 and RadioWorks also list Phase 2. Baofeng's firmware has no P25."),
 		("Can I switch between them?", "Yes. Make a full backup first. Each one keeps channels its own way, so expect to program the radio again with that project's software.")],
 	body=f"""<p class="lead">Several free firmware projects run on the Baofeng DM-32UV. This table shows what each one says it does.</p>
 <div class="tldr"><p><strong>Who wrote this:</strong> the sm00Z Project, which makes sm00Z. Judge accordingly. The facts come from each project's own page, checked on <strong>{CHECKED}</strong>. We didn't test the other projects. "Not listed" means their page doesn't mention it, not that it can't be there. These projects change every few days: follow the source link for the latest.</p></div>
@@ -478,19 +486,33 @@ PAGES.append(dict(slug="compare", by="sm00z", nav="Firmware compared", crumb="DM
 <li><strong>You only want to listen,</strong> mostly to P25 trunked systems on VHF or UHF: sm00Z. It has priorities, recordings and a zone that follows you, and no key can transmit by mistake.</li>
 <li><strong>You want to talk too,</strong> with much the same screens: N2UGS Firmware.</li>
 <li><strong>You have several kinds of radio,</strong> or want to write firmware yourself: RadioFoundry. It runs on many DMR radios.</li>
-<li><strong>You want to try the newest experiments,</strong> such as TETRA receive: NXDN-P25-DM32 or OpenDMR. For satellites and SSTV: WaveX.</li>
-<li><strong>You use WIRES-X rooms:</strong> WaveX or N2UGS Firmware.</li>
+<li><strong>You want to try the newest experiments,</strong> such as TETRA receive: NXDN-P25-DM32 or OpenDMR. For satellites and SSTV: WaveX, OpenDMR or NXDN-P25-DM32. To receive only: sm00Z, in a firmware you build (experimental).</li>
+<li><strong>You use WIRES-X rooms:</strong> WaveX, NXDN-P25-DM32 or N2UGS Firmware.</li>
 <li><strong>You want what Baofeng supports:</strong> stay with its firmware.</li>
 </ul>
 <h2 id="same">What they share</h2>
 <p>These projects build on each other. sm00Z is a fork of N2UGS Firmware, which grew from RadioFoundry, Open25-DM32, NXDN-P25-DM32 and RadioWorks. The <a href="{{root}}credits/">credits</a> name them all.</p>
 <h2 id="before">Before you change firmware</h2>
-<p>All of these are made by volunteers and come without a warranty. Make a full backup of the radio first. With one from <strong>Recovery</strong> you can always go back to exactly what you had.</p>
+<p>The free ones are made by volunteers and come without a warranty. Make a full backup of the radio first. With one from <strong>Recovery</strong> you can always go back to exactly what you had.</p>
 <p>Found a mistake in this table? Then the project's own page is right.</p>
 """))
 
 # ------------------------------------------------------------------ changelog
 RELEASES = (
+	("v3.8.0", "2026-12-31", "December 31, 2026", "Satellites and pictures by radio for a firmware of your own, names that are no longer cut off, and corrected documents.", (
+		"Satellites: when the space station and up to 9 others pass over you, a reminder before a pass, and the frequency followed during it. Only in a firmware you build. Experimental.",
+		"SSTV pictures: 10 formats, drawn on the screen as they come in, the last 10 kept on the radio. Only in a firmware you build. Experimental.",
+		"No name or setting is cut in the middle on the radio's screen any more, in English or Spanish, in any display style.",
+		"Fixed: the time of recordings goes on when GPS is lost, and is no longer a day off around midnight.",
+		"Fixed: Record calls set to Priority only kept no P25 Phase 2 call, and Manual looked for the wrong talk groups in them.",
+		"sm00Z CPS: two radio settings are new there. Trunk for NXDN channels follows an NXDN Type-C trunked system (experimental), and Reply window for DMR is how long the radio stays with a call's talkgroup.",
+		"Fixed: on a trunked NXDN channel that wasn't marked RX Only, the radio kept trying to register, which it can't: nothing was ever sent, but it interrupted what it heard.",
+		"sm00Z CPS: opening a CSV table with fewer rows asks whether to keep or remove the other entries. Before, it removed them.",
+		"sm00Z CPS: a codeplug saved for qdmr holds FM and DMR channels only, and says how many others it left out. Before, they were saved wrongly.",
+		"Recovery and sm00Z Rescue also recognize RT Systems and AIOC cables, as the flasher does.",
+		"Flasher and Recovery say when the computer answered the radio too late, instead of blaming the cable. The flasher no longer gives steps for a USB network mode this radio doesn't have.",
+		"The manual, the guides, the comparison and the website were checked line by line against the firmware. Corrected, among others: 700 and 800 MHz (experimental, not impossible), Receive sensitivity, what a startup PIN protects, and what an import replaces.",
+		"The remaining English texts of the CPS and the app are translated.")),
 	("v3.7.0", "2026-12-30", "December 30, 2026", "The biggest update so far: more to listen to, an alert list, and a firmware you can put together yourself.", (
 		"P25 Phase 2 calls on trunked systems are heard, recorded and logged. Experimental.",
 		"System Fusion (YSF) on ham repeaters, both kinds of voice. Motorola Capacity Plus, one site. Both experimental.",

@@ -4,13 +4,13 @@
 // then a look at the radio over the cable that writes nothing, and one recommended repair (fixrules.js). It remembers
 // what was tried, also when the repair was made on another page, and goes on with the next one when it didn't help.
 // The repairs themselves are the flasher's own tasks and Recovery; nothing is written to the radio from here.
-import { t, h, button, panel, notice, progressBar, spinner } from "./dom.js?v=6342bea025";
-import { errorNotice, reportDialog } from "../report.js?v=b6c9c1dc82";
+import { t, h, button, panel, notice, progressBar, spinner } from "./dom.js?v=cf4334354d";
+import { errorNotice, reportDialog } from "../report.js?v=192a66285b";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { inApp } from "./phoneapp.js?v=c8dfc01679";
+import { inApp } from "./phoneapp.js?v=fe2058ac57";
 import { inCps, recoveryHref } from "../program.js?v=e6fda6b9c6";
 import { SEES, needsCheck, state, ways, recommend } from "./fixrules.js?v=1da04cde89";
-import * as c7ui from "./c7000ui.js?v=c4825b8b28";
+import * as c7ui from "./c7000ui.js?v=a4e2162091";
 
 export const FIX_STEPS = ["see", "look", "repair"];
 const STORE = "sm00z-fixer";

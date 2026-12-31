@@ -22,7 +22,7 @@ await page.exposeFunction("qaFrame", (hex) => { frames.add(hex); });
 await page.exposeFunction("qaBusy", () => {});
 await page.exposeFunction("qaSaved", (name, b64) => { saved.push({ name, bytes: Buffer.from(b64, "base64") }); });
 await page.addInitScript(appSide);
-const base = "http://127.0.0.1:47325";
+const base = (process.env.QA_BASE || "http://127.0.0.1:47325");
 let n = 0;
 const shot = async (name) => { await page.waitForTimeout(250); await page.screenshot({ path: out(`${size}p-${String(++n).padStart(2, "0")}-${name}.png`) }); };
 const wide = [];
@@ -248,7 +248,36 @@ async function names() {
 	await open(); await page.locator(".ed-toolbar input[type=file]").setInputFiles(named); await page.getByText(/^Opened/).waitFor();
 	const count = (await model()).iddb.count; assert.ok(count > 0, `the file's names are kept (${count})`);
 }
-const runs = { sections, records, talkgroups, calls, names };
+// Satellites and SSTV pictures, with a radio that has them: the app gets the orbit data, a picture is saved, one deleted
+async function space() {
+	await open("#sim-calls");
+	await button("Get the list from the radio").click(); await page.locator(".phone-calls .row").first().waitFor();	// connects
+	await page.locator(".app-nav a[data-place=codeplug]").click();
+	await go("satellites"); await shot("satellites"); await fits("satellites");
+	const text = () => page.locator(".satellites").innerText(), tick = async (n) => { await page.locator(`tr[data-sat="${n}"] input`).click(); await page.waitForTimeout(200); };
+	await tick(25544); await tick(67291);
+	const answers = (a) => page.evaluate((x) => { window.__qa.orbits = x; }, a), asked = () => page.evaluate(() => window.__qa.orbitsAsked);
+	const HEAD = "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT";
+	const line = (name, n) => `${name},2026-001A,${new Date(Date.now() - 2.2 * 864e5).toISOString().slice(0, 23)}000,15.5,.0006,51.6,52.6,180.8,179.2,0,U,${n},999,1,0,.65E-4,0`;
+	await button("Update the orbit data").click(); await page.getByText(/didn.t answer/).first().waitFor();
+	await answers([403, ""]); await button("Update the orbit data").click(); await page.getByText(/celestrak\.org refused/).first().waitFor();
+	await answers([200, [HEAD, line("ISS (ZARYA)", 25544), line("SO-50", 27607)].join("\r\n")]); await button("Update the orbit data").click(); await page.getByText(/Not in this file: RS95S/).first().waitFor();
+	assert.match(await text(), /2 days old/); await shot("satellites-data"); await fits("satellites with data");
+	await answers([200, [HEAD, line("RS95S", 67291)].join("\r\n")]); await button("Get RS95S by itself").click(); await page.waitForTimeout(400);
+	assert.deepEqual(await asked(), ["amateur", "amateur", "amateur", "67291"]); assert.ok(!/No data yet/.test(await text()));
+	await button("Update the orbit data").click(); await page.getByText(/can be asked for again from/).first().waitFor(); assert.equal((await asked()).length, 4, "not asked again");
+	await page.locator('tr[data-sat="25544"]').getByRole("button", { name: "Edit" }).click(); await shot("satellite"); await fits("satellite form"); await back();
+	const m = await model(); assert.deepEqual(m.satellites.map((s) => [s.catalog, !!s.orbit]), [[25544, true], [67291, true]]);
+	// the pictures
+	await go("sstv"); await fits("pictures empty"); await button("Get the pictures from the radio").click(); await page.locator(".pic").nth(2).waitFor(); await shot("pictures"); await fits("pictures");
+	const pic = page.locator(".pic"), had = saved.length;
+	await pic.nth(0).getByRole("button", { name: "Save" }).click(); await page.waitForTimeout(500);
+	assert.equal(saved.length, had + 1); assert.match(saved.at(-1).name, /^SSTV .*PD120\.png$/); assert.equal(saved.at(-1).bytes.subarray(1, 4).toString(), "PNG");
+	await button("Save all").click(); await page.waitForTimeout(500); assert.equal(saved.at(-1).name, "SSTV 3 pictures.zip");
+	await pic.nth(1).getByRole("button", { name: "Delete" }).click(); await shot("picture-delete"); await top().getByRole("button", { name: "Delete" }).click(); await page.waitForTimeout(500); assert.equal(await pic.count(), 2);
+	await button("Get them again").click(); await page.waitForTimeout(500); assert.equal(await pic.count(), 2, "gone from the radio too");
+}
+const runs = { space, sections, records, talkgroups, calls, names };
 await runs[only || "sections"]().catch(async (e) => { await shot("failed"); console.log(issues.join("\n")); throw e; });
 assert.ok(await page.evaluate(() => [...document.querySelectorAll(".app-nav a")].every((x) => x.getBoundingClientRect().bottom <= innerHeight)), "all of the navigation is on the screen");
 assert.deepEqual([wide, issues], [[], []]);

@@ -101,7 +101,7 @@ def ld(lang, sub, title, desc):
 	cps = {"@type": "WebApplication", "name": "sm00Z CPS", "softwareVersion": CPS_VER, **at(sub), "description": desc,
 		"applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux, ChromeOS",
 		"browserRequirements": "Chrome or Edge with Web Serial", "isAccessibleForFree": True, "offers": free, "inLanguage": TAG[lang],
-		"license": "https://opensource.org/license/mit", "author": project, "isBasedOn": based}
+		"license": "https://www.gnu.org/licenses/gpl-3.0.html", "author": project, "isBasedOn": based}
 	g = [cps]
 	if sub == "":
 		g.append({"@type": "SoftwareApplication", "name": "sm00Z Firmware for the Baofeng DM-32UV", "softwareVersion": FW["version"],
@@ -149,7 +149,8 @@ FAQ = [("q_free", "a_free"), ("q_tx", "a_tx"), ("q_same", "a_same"), ("q_adds", 
 	("q_codec", "a_codec"), ("q_open", "a_open"), ("q_help", "a_help")]
 CARDS = ("trunk", "prio", "rec", "zone", "aprs", "scan", "page", "disp")
 UPDATE, INSTALL, AFTER = ("u_1", "u_2", "u_backup", "u_3", "u_go", "u_about"), ("i_1", "i_2", "i_mode", "i_backup", "i_codec", "i_go"), ("a_move", "a_read", "a_map", "a_wrong")
-MODES = (("P25", "p25"), ("DMR", "dmr"), ("NXDN", "nxdn"), ("M17", "m17"), ("D-STAR", "dstar"), ("FM", "fm"), ("AM", "am"))
+MODES = (("P25", "p25"), ("DMR", "dmr"), ("NXDN", "nxdn"), ("M17", "m17"), ("D-STAR", "dstar"), ("System Fusion", "ysf"), ("FM", "fm"),
+	("AM", "am"), ("FM radio", "wfm"))
 GUIDES = (("guides/sm00z-manual/", "g_manual"), ("guides/how-to-flash-dm-32uv/", "g_flash"), ("guides/program-dm-32uv-cps/", "g_cps"),
 	("guides/dm-32uv-p25-dmr-trunking/", "g_trunk"), ("guides/dm-32uv-aprs-map/", "g_aprs"), ("guides/dm-32uv-fire-tones-mdc1200/", "g_fire"),
 	("compare/", "g_compare"))

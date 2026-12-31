@@ -5,24 +5,23 @@
 // #sim (rescue/test/sim.js, not in the packaged program): a simulated radio, for the browser check.
 
 import { SerialStream } from "../../static/js/flasher/link.js?v=20c2d8d6ad";
-import { Stub, StubError, ROM_REPEAT, SECTOR, stubImages } from "../../static/js/flasher/stub.js?v=283276bb1b";
-import { usbSerialChip } from "../../static/js/flasher/adapter.js?v=d8f3b5cc29";
+import { Stub, StubError, ROM_REPEAT, SECTOR, stubImages } from "../../static/js/flasher/stub.js?v=0905a57d60";
+import { usbSerialChip, CABLES } from "../../static/js/flasher/adapter.js?v=d8f3b5cc29";
 import { serialApi } from "../../static/js/flasher/usbserial.js?v=576cbf4bc4";
-import { inApp, mayWrite, appInfo, rescueHost } from "../../static/js/flasher/phoneapp.js?v=c8dfc01679";
+import { inApp, mayWrite, appInfo, rescueHost } from "../../static/js/flasher/phoneapp.js?v=fe2058ac57";
 import { zip } from "../../static/js/flasher/zip.js?v=1a8b14e683";
 import { inCps, siteTop, recoveryWords } from "../../static/js/program.js?v=e6fda6b9c6";
-import { LANG, LANGS, t, choose } from "./words.js?v=5cea13341f";
+import { LANG, LANGS, t, choose } from "./words.js?v=46711d6a3b";
 import * as L from "./library.js?v=27e7ea01bc";
-import * as R from "./rescue.js?v=c624deba2b";
+import * as R from "./rescue.js?v=6a7c032012";
 
-const CABLES = [0x0403, 0x1A86, 0x10C4, 0x067B].map((usbVendorId) => ({ usbVendorId }));
 const ROM_WAIT = 120000;
 const main = document.getElementById("main"), logEl = document.getElementById("log");
 const sim = location.hash.startsWith("#sim") ? await import("../test/sim.js").then((m) => m.start(location.hash)) : null;
 // inside the sm00Z Android app (static/js/flasher/phoneapp.js): the app's frame, files and words
 if (inApp) {
 	document.body.classList.add("app-rescue");
-	(await import("../../static/js/phone/shell.js?v=710f9ebe9c")).shell("radio", "rescue.app.title", "phone/radio.html", t);
+	(await import("../../static/js/phone/shell.js?v=93d54ecfee")).shell("radio", "rescue.app.title", "phone/radio.html", t);
 }
 // inside sm00Z CPS: its top with the menu, and its words
 if (inCps) {

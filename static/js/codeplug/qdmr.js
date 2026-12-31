@@ -6,7 +6,7 @@
 // was left out. The mapping was learned from qdmr's manual and from files qdmr writes and reads, never its source.
 
 import { parse, stringify, flow, Tag } from "./yaml.js?v=31fa7d6af5";
-import { OLD_LIMITS } from "./records.js?v=bd56aeb626";
+import { OLD_LIMITS } from "./records.js?v=006aa153a2";
 import { parseTone } from "./fields.js?v=33f6aa5be1";
 
 export class QdmrError extends Error {
@@ -375,19 +375,25 @@ export function exportQdmr(m) {
 	const note = (code, n = 1) => notes.set(code, (notes.get(code) || 0) + n);
 	const g = m.general;
 	const num = (list) => new Map(list.map((x, i) => [x, i + 1]));
+	// sm00Z: qdmr has FM and DMR channels only. A trunked, P25, NXDN, AM … channel is stored with an FM or DMR one's fields as a
+	// stand-in: written as that, it would come back as a wrong channel. Left out and said, with the talk groups of other modes
+	const plain = m.channels.filter((c) => !c.kind), ours = m.contacts.filter((c) => !c.mode || c.mode === "any" || c.mode === "dmr");
+	const hadAny = (list, left) => !list.length || left.length > 0;
+	if (plain.length < m.channels.length) note("channel_type", m.channels.length - plain.length);
+	if (ours.length < m.contacts.length) note("contact_type", m.contacts.length - ours.length);
 
 	// Radio IDs: the radio's own, then one per channel DMR ID
 	const radioIDs = [{ dmr: flow({ id: "id1", name: g.radioName || String(g.dmrId || "ID"), number: g.dmrId || 0 }) }];
 	const idRef = new Map();
-	for (const c of m.channels) {
+	for (const c of plain) {
 		if (!c.dmrId || c.dmrId === g.dmrId || idRef.has(c.dmrId)) continue;
 		const id = `id${radioIDs.length + 1}`;
 		idRef.set(c.dmrId, id);
 		radioIDs.push({ dmr: flow({ id, name: String(c.dmrId), number: c.dmrId }) });
 	}
 
-	const cn = num(m.contacts);
-	const contacts = m.contacts.map((c) => ({
+	const cn = num(ours);
+	const contacts = ours.map((c) => ({
 		dmr: flow({
 			id: `cont${cn.get(c)}`, name: c.name, ring: false,
 			type: { group: "GroupCall", private: "PrivateCall", all: "AllCall" }[c.type],
@@ -395,17 +401,18 @@ export function exportQdmr(m) {
 			openGD77: flow({ timeSlotOverride: c.timeslot ? `TS${c.timeslot}` : "None" }),
 		}),
 	}));
-	m.dtmfContacts.forEach((d, i) => contacts.push({ dtmf: flow({ id: `cont${m.contacts.length + i + 1}`, name: d.name, number: d.code }) }));
+	m.dtmfContacts.forEach((d, i) => contacts.push({ dtmf: flow({ id: `cont${ours.length + i + 1}`, name: d.name, number: d.code }) }));
 	const cref = (c) => (c && typeof c === "object" && cn.has(c) ? `cont${cn.get(c)}` : undefined);
 
-	const ln = num(m.rxLists);
-	const groupLists = m.rxLists.map((l) => flow({ id: `grp${ln.get(l)}`, name: l.name, contacts: flow(l.contacts.map(cref).filter(Boolean)) }));
+	const lists = m.rxLists.filter((l) => hadAny(l.contacts, l.contacts.map(cref).filter(Boolean)));	// not one emptied here
+	const ln = num(lists);
+	const groupLists = lists.map((l) => flow({ id: `grp${ln.get(l)}`, name: l.name, contacts: flow(l.contacts.map(cref).filter(Boolean)) }));
 
 	const an = num(m.aprs);
-	const chn = num(m.channels);
+	const chn = num(plain);
 	const chRef = (c) => `ch${chn.get(c)}`;
 
-	const channels = m.channels.map((c) => {
+	const channels = plain.map((c) => {
 		const og = {
 			scanZoneSkip: c.zoneSkip, scanAllSkip: c.allSkip, beep: !c.noBeep, powerSave: !c.noEco,
 			location: c.useLocation ? toLocator(c.lat, c.lon) : "",
@@ -442,7 +449,7 @@ export function exportQdmr(m) {
 		};
 	});
 
-	const zones = m.zones.map((z, i) => ({
+	const zones = m.zones.filter((z) => hadAny(z.channels, z.channels.filter((c) => chn.has(c)))).map((z, i) => ({
 		id: `zone${i + 1}`, name: z.name,
 		A: flow(z.channels.filter((c) => c && typeof c === "object" && chn.has(c)).map(chRef)), B: flow([]),
 	}));
@@ -450,7 +457,7 @@ export function exportQdmr(m) {
 	// APRS: the call comes from the radio name, the revert channel is an FM channel on the configuration's frequency
 	const call = (g.radioName || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) || "N0CALL";
 	const positioning = m.aprs.map((a) => {
-		const revert = a.txHz ? m.channels.find((c) => c.mode === "fm" && c.txHz === a.txHz) : null;
+		const revert = a.txHz ? plain.find((c) => c.mode === "fm" && c.txHz === a.txHz) : null;
 		if (a.txHz && !revert) note("aprs_no_channel");
 		const icon = a.symTable === "/" ? ICON_OF[a.symCode] : undefined;
 		if (!icon) note("icon_export");

@@ -5,65 +5,68 @@
 // written back to the radio. Everything runs in the page; the codeplug never leaves it unless the user puts it in a
 // bug report (report.js). The working codeplug is kept in this browser (IndexedDB) so a reload doesn't lose edits.
 
-import { firstTab, firstBanner, lostChannels } from "./firstpart.js?v=9d22c20d83";	// sm00Z: a new listener's first channels
-import { openRrImport } from "./rrpart.js?v=49f86f475e";
-import { w2RadioPart } from "./w2radio.js?v=3d9a70854b";
-import { personalityTab } from "./kpg.js?v=3b01d4e367";
-import { scanTab, scanShowRow, showScanList } from "./scan.js?v=dd9b20dc9d";
-import { talkgroupsTab, showTalkgroup } from "./talkgroups.js?v=a28f368bbf";
-import { listMax } from "../codeplug/longlists.js?v=a23a4892f2";	// scanner fork: how long an RX list may be
-import { radioSettingsPart } from "./radiosetpart.js?v=42e92942d6";	// scanner fork: the radio's own settings
+import { firstTab, firstBanner, lostChannels } from "./firstpart.js?v=712cf20446";	// sm00Z: a new listener's first channels
+import { openRrImport } from "./rrpart.js?v=d75189c082";
+import { w2RadioPart } from "./w2radio.js?v=10221e5e46";
+import { personalityTab } from "./kpg.js?v=cbbbe18213";
+import { scanTab, scanShowRow, showScanList } from "./scan.js?v=70bb9120e4";
+import { talkgroupsTab, showTalkgroup } from "./talkgroups.js?v=8e2d3c0fdd";
+import { listMax } from "../codeplug/longlists.js?v=08c3259911";	// scanner fork: how long an RX list may be
+import { radioSettingsPart } from "./radiosetpart.js?v=d8071bf7e9";	// scanner fork: the radio's own settings
 import { weatherPart } from "./weatherpart.js?v=a662e31deb";	// sm00Z
-import { tenCodesPart } from "./tencodespart.js?v=a54047c089";	// sm00Z
+import { tenCodesPart } from "./tencodespart.js?v=b9d1a73f9c";	// sm00Z
 import { learnedPart } from "./learnedpart.js?v=fb65236ae3";	// sm00Z
 import { pagersPart } from "./pagerspart.js?v=8367797682";	// sm00Z
 import { scanSetsPart } from "./scansetspart.js?v=5e34b7dff4";	// sm00Z
 import { alertSoundsPart } from "./alertsoundpart.js?v=0175e2c0f2";	// sm00Z
-import { prioritiesTab, followedTab, roomTab, vfoAutoRow, clockRow, sitesRows } from "./scannerpart.js?v=b00764a5d8";	// scanner fork
+import { prioritiesTab, followedTab, roomTab, vfoAutoRow, clockRow, sitesRows } from "./scannerpart.js?v=0edbeec564";	// scanner fork
 import { mhz } from "../codeplug/fields.js?v=33f6aa5be1";
-import { isTalkgroup } from "../codeplug/contactfolders.js?v=173ada235e";
+import { isTalkgroup } from "../codeplug/contactfolders.js?v=538c9c0172";
 import { supportAfterSuccess } from "../support.js?v=10ba9525e4";
-import { searchPart, rowsOf, point } from "./searchpart.js?v=3883d17696";	// sm00Z
-import { openWork } from "./workwindow.js?v=3b8e64e6c3";	// sm00Z
-import { h, t, ROOT, HOME, button, notice, download, progressBar, num as fmtNum, date as fmtDate } from "../flasher/dom.js?v=6342bea025";
+import { searchPart, rowsOf, point } from "./searchpart.js?v=b84ffbc92d";	// sm00Z
+import { openWork } from "./workwindow.js?v=1591d98ec5";	// sm00Z
+import { h, t, ROOT, HOME, button, notice, download, progressBar, num as fmtNum, date as fmtDate } from "../flasher/dom.js?v=cf4334354d";
 import { CABLES } from "../flasher/adapter.js?v=d8f3b5cc29";
 import { equal } from "../flasher/bytes.js?v=b13dcbcbc9";
 import { SM00Z_FEATURES, SM00Z_RX_BANDS } from "./firmwarefeatures.js?v=0e1d570886";
 import { afterPress } from "./press.js?v=a01ed26db0";
 import { SerialStream, serialSupported, serialApi, N2UGS_USB, browserErrorKey, knownRadioPort } from "../flasher/link.js?v=20c2d8d6ad";
 import { CodeplugImage, IDDB_HEADER, EDITOR_REGIONS } from "../codeplug/image.js?v=366cf1638f";
-import { decode, encode, empty, remove, validate, newChannel, newContact, numberAll, assignNumbers } from "../codeplug/model.js?v=3f12303f08";
-import { LIMITS, decodeGeneral } from "../codeplug/records.js?v=bd56aeb626";
+import { decode, encode, empty, remove, validate, newChannel, newContact, numberAll, assignNumbers } from "../codeplug/model.js?v=0f65274942";
+import { LIMITS, decodeGeneral } from "../codeplug/records.js?v=006aa153a2";
 import { BOOT_IMAGE_EDGE, packBootImage } from "../codeplug/bootimage.js?v=8bd06d98bd";
-import { CpsSerial, TransportError, estimate, keepIdentity, IDENTITY, iddbRanges, idDbEnd } from "../codeplug/transport.js?v=aea23ee6b5";
+import { CpsSerial, TransportError, estimate, keepIdentity, IDENTITY, iddbRanges, idDbEnd } from "../codeplug/transport.js?v=74b53b7d6a";
 import { FastError } from "../codeplug/fastlink.js?v=436ec02dd0";
 import { areaForWrite, familyKey, KEYS, RECORD_KEYS, SIG_STEPS, SIG_HZ_MAX, SIG_HZ_UNIT, SIG_MS_MAX, recordValid, sameRecord } from "../codeplug/kv.js?v=c63016a2a8";
 import { toSerial, CLICK_WAIT_MS } from "../flasher/netmode.js?v=54b8f23975";
 import { convert as convertDb, readHeader as dbHeader } from "../codeplug/iddb.js?v=05d11c802c";
-import { convertIddb, iddbEnd } from "../codeplug/sources/output.js?v=a4128980b5";
-import { FakeCpsRadio } from "../codeplug/fakecps.js?v=035d268180";
-import { Grid } from "./grid.js?v=f5f58f2bb0";
+import { convertIddb, iddbEnd } from "../codeplug/sources/output.js?v=2887b99dd3";
+import { FakeCpsRadio } from "../codeplug/fakecps.js?v=b33aa6e513";
+import { Grid } from "./grid.js?v=691a12e7e9";
 import { runs } from "../codeplug/radiofeatures.js?v=781ddbee54";	// sm00Z
-import { missingParts, withoutMissing, missingChoice, MISSING_CHOICES } from "../codeplug/missing.js?v=b71e246e09";	// sm00Z
-import { changedOnRadio, originOf, sameRadio } from "./origin.js?v=0431b9f54b";	// sm00Z
-import { History } from "./undo.js?v=e3fcc0be3b";
+import { missingParts, withoutMissing, missingChoice, MISSING_CHOICES } from "../codeplug/missing.js?v=4701d9c850";	// sm00Z
+import { changedOnRadio, originOf, sameRadio } from "./origin.js?v=8daaa0f4f6";	// sm00Z
+import { History } from "./undo.js?v=d7b99c8c6b";
 import { unitHex, mdcIddbChanged } from "../codeplug/mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "../codeplug/mdctx.js?v=06f026cccc";
 import { FIRE_MAX, QC2_GROUPS, newFireTone, playFire } from "../codeplug/firetones.js?v=b7bf0bf196";
 import { ID_RANGE_MAX, newIdRange } from "../codeplug/idranges.js?v=a17e2a06ea";
-import { bulkColumns, columns, channelForm, formDialog, kindShown, membersDialog, refLabel, parseAreaKey } from "./views.js?v=bbd43f65c0";
-import { systemsTab, systemsShown, modeSettingsPart, keyringPart } from "./modesview.js?v=aa1b0804fb";
+import { bulkColumns, columns, channelForm, formDialog, kindShown, membersDialog, refLabel, parseAreaKey } from "./views.js?v=6aaeac0ab3";
+import { systemsTab, systemsShown, modeSettingsPart, keyringPart } from "./modesview.js?v=f4c438d4d2";
 import { drawBootPreview, BOOT_PREVIEW_WIDTH, BOOT_PREVIEW_HEIGHT } from "./bootpreview.js?v=0bf865b3c9";
-import { syncModes, withoutSecrets } from "../codeplug/channelmodes.js?v=4ded2715ff";
-import { openFile, saveBytes, secretFreeBytes, stockAesAreaForWrite, datedName, FileError, imageFrom, saveDraft, loadDraft, clearDraft } from "./files.js?v=df35224d1e";
+import { syncModes, withoutSecrets } from "../codeplug/channelmodes.js?v=13b155988e";
+import { openFile, saveBytes, secretFreeBytes, stockAesAreaForWrite, datedName, FileError, imageFrom, saveDraft, loadDraft, clearDraft } from "./files.js?v=726c845596";
 import { extensions } from "./extensions.js?v=f1b127df20";
-import "./parts.js?v=3f92bf6909";
+import "./parts.js?v=fd13e6434d";
 import { aprsMapTab } from "./aprsmappart.js?v=6fa1033ca0";
-import { recordTab } from "./recordpart.js?v=0fe9fccade";	// sm00Z
-import { callsTab } from "./callspart.js?v=dd344ecdf6";	// sm00Z
-import { Calls, taken } from "../codeplug/calls.js?v=e342b20626";
+import { recordTab } from "./recordpart.js?v=e3217b2a01";	// sm00Z
+import { callsTab } from "./callspart.js?v=03384034c2";	// sm00Z
+import { Calls, taken } from "../codeplug/calls.js?v=ae74ebdaa4";
+import { satellitesTab } from "./satellitespart.js?v=0c29117395";	// sm00Z
+import { sstvTab } from "./sstvpart.js?v=def130f647";	// sm00Z
+import { Pics } from "../codeplug/sstvpics.js?v=0cc6ad2380";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { initReporting, reportedLine } from "../report.js?v=b6c9c1dc82";
+import { initReporting, reportedLine } from "../report.js?v=192a66285b";
 import { updateFor } from "../flasher/version.js?v=978f1ddd1a";
 
 // The rail's groups (sm00Z CPS); every tab in TABS sits in one
@@ -78,13 +81,15 @@ const TAB_GROUPS = [
 	["talk", ["talkgroups", "contacts", "rxLists", "idRanges", "mdcUnits", "iddb", "fireTones"]],
 	["trunking", ["systems", "followed", "priorities"]],
 	["aprsGroup", ["aprs", "aprsMap"]],
-	["calls", ["record", "calls"]],	// sm00Z: what the radio recorded and heard
+	["calls", ["record", "calls", "satellites", "sstv"]],	// sm00Z: what the radio recorded and heard
 	["check", ["problems", "room"]],
 ];
 // 20 px line icons, drawn for this editor
 const TAB_ICONS = {
 	record: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
 	calls: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6",
+	satellites: "M9.5 9.5l5 5M8 14l-4 4M12 8l4 4-4 4-4-4zM5 7l3-3 4 4M17 19l3-3-4-4M4 14a6 6 0 0 0 6 6",
+	sstv: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.5 9.5h.01",
 	radio: "M8 7h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM14 7V2M9.5 11h5M9.5 14.5h1M13.5 14.5h1M9.5 17.5h1M13.5 17.5h1",
 	rSound: "M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11",
 	rDisplay: "M3 5h18v12H3zM8 21h8M12 17v4",
@@ -144,13 +149,13 @@ function tabIcon(k) {
 const NOT_IN_APP = ["aprsMap", "iddb", "mdcUnits"];
 // sm00Z: the pages of parts a radio's owner can leave out of its firmware: gone with them, unless they hold something
 const TAB_NEEDS = { w2scan: "SCAN", talkgroups: "DMR", contacts: "DMR", idRanges: "DMR", rxLists: "DMR", iddb: "DMR", mdcUnits: "MDC1200", fireTones: "FIRE_TONES",
-	aprs: "APRS", aprsMap: "APRS_MAP", followed: "P25_TRUNK|DMR_TRUNK", priorities: "P25_TRUNK|DMR_TRUNK", record: "CALL_RECORD", calls: "CALL_RECORD" };
-const TABS = ["first", ...RADIO_SUBS, "channels", "zones", "w2scan", "w2pers", "talkgroups", "contacts", "idRanges", "rxLists", "mdcUnits", "iddb", "fireTones", "aprs", "aprsMap", "systems", "followed", "priorities", "record", "calls", "problems", "room"];
+	aprs: "APRS", aprsMap: "APRS_MAP", followed: "P25_TRUNK|DMR_TRUNK", priorities: "P25_TRUNK|DMR_TRUNK", record: "CALL_RECORD", calls: "CALL_RECORD", satellites: "SATELLITES", sstv: "SSTV" };
+const TABS = ["first", ...RADIO_SUBS, "channels", "zones", "w2scan", "w2pers", "talkgroups", "contacts", "idRanges", "rxLists", "mdcUnits", "iddb", "fireTones", "aprs", "aprsMap", "systems", "followed", "priorities", "record", "calls", "satellites", "sstv", "problems", "room"];
 const TABLE_MAX = { channels: LIMITS.channels, zones: LIMITS.zones, contacts: LIMITS.contacts, rxLists: LIMITS.rxLists, dtmfContacts: LIMITS.dtmfContacts, aprs: LIMITS.aprs, fireTones: FIRE_MAX, idRanges: ID_RANGE_MAX, mdcUnits: 65536 * 68 };	// MDC units: the ID database's, not contact slots
 
-import { setBar, sheet, wide, RowList, channelChips, searchBox, phoneMembers, pickMany } from "./phoneui.js?v=5b27f39624";	// sm00Z: the Android app
-import { phoneTalkgroups, leaveTalkgroups } from "./phonetg.js?v=8923881667";
-import { inApp, appInfo, mayWrite, appBusy, takeFile } from "../flasher/phoneapp.js?v=c8dfc01679";
+import { setBar, sheet, wide, RowList, channelChips, searchBox, phoneMembers, pickMany } from "./phoneui.js?v=960ac1ecc3";	// sm00Z: the Android app
+import { phoneTalkgroups, leaveTalkgroups } from "./phonetg.js?v=229215b4de";
+import { inApp, appInfo, appOrbits, mayWrite, appBusy, takeFile } from "../flasher/phoneapp.js?v=fe2058ac57";
 
 const S = {
 	model: null,
@@ -347,7 +352,7 @@ function redrawAll() {
 		idRanges: (S.model.idRanges ??= []).length,
 		mdcUnits: (S.model.mdcUnits ??= []).length,
 		systems: S.model.systems?.length || 0, w2scan: S.model.scanLists?.length || 0, w2pers: S.model.w2systems?.length || 0,
-		talkgroups: S.model.contacts.filter(isTalkgroup).length, iddb: S.model.iddb?.count || 0, problems: p.length + missing().length,
+		satellites: S.model.satellites?.length || 0, talkgroups: S.model.contacts.filter(isTalkgroup).length, iddb: S.model.iddb?.count || 0, problems: p.length + missing().length,
 	};
 	// the Systems tab only where a mode that has systems is offered, or the codeplug has systems
 	// The rail (sm00Z CPS): the tabs in groups, each with its icon and count
@@ -451,6 +456,8 @@ function drawView(p) {
 	if (tab === "followed") return view.replaceChildren(followedTab(kpgCtx()));	// sm00Z
 	if (tab === "record") return view.replaceChildren(recordTab(kpgCtx()));	// sm00Z
 	if (tab === "calls") return view.replaceChildren(callsTab(api()));	// sm00Z
+	if (tab === "satellites") return view.replaceChildren(satellitesTab({ S, ...api(), getOrbits: appOrbits }));	// sm00Z
+	if (tab === "sstv") return view.replaceChildren(sstvTab(api()));	// sm00Z
 	if (tab === "room") return view.replaceChildren(roomTab(kpgCtx()));	// sm00Z
 	if (tab === "priorities") return view.replaceChildren(prioritiesTab(kpgCtx()));	// scanner fork
 	if (tab === "problems") return view.replaceChildren(missingBox(), ...(p.length || !missing().length ? [problemsTab(p)] : []));
@@ -872,7 +879,6 @@ function radioTab() {
 			section(t("editor.general.section_times"),
 				field("groupHang", t("editor.general.group_hang"), 3, t("editor.general.hang_help"), num(0, 255)),
 				field("privateHang", t("editor.general.private_hang"), 3, t("editor.general.hang_help"), num(0, 255))),
-			h("p", { class: "small muted" }, t("editor.general.on_radio_display_help")),
 			section(t("editor.general.section_audio"),
 				onOff("callEndTone", t("editor.general.call_end_tone")),
 				onOff("totWarnTone", t("editor.general.tot_warn_tone")),
@@ -1300,7 +1306,7 @@ async function connect() {
 			// #sim-map (N2UGS): firmware with the APRS Map, and the flash up to the image's end where it lives
 			...(hash.startsWith("#sim-map") || hash.startsWith("#sim-calls") ? { base: 0x700000, end: 0xF00000 } : {}),
 			// #sim-modes: firmware that runs every channel mode the editor knows (modes.js)
-			features: hash.match(/&features=([A-Z0-9_,]+)/)?.[1] ?? (hash.startsWith("#sim-calls") ? "FM,DMR,P25,P25_TRUNK,SIG_TONES,APRS_MAP,CALL_RECORD" : hash.startsWith("#sim-compact") ? "FM,DMR,SPLASH_COLOR,IDDB_COMPACT,SIG_TONES" : hash.startsWith("#sim-map") ? "FM,DMR,SIG_TONES,APRS_MAP" : hash.startsWith("#sim-modes") ? "FM,DMR,SPLASH_COLOR,DMR_TRUNK,P25,P25_TRUNK,NXDN,SIG_TONES" : "FM,DMR,SPLASH_COLOR,SIG_TONES"), release: hash.match(/[#&]release=([\w.]+)/)?.[1],
+			features: hash.match(/&features=([A-Z0-9_,]+)/)?.[1] ?? (hash.startsWith("#sim-calls") ? "FM,DMR,P25,P25_TRUNK,SIG_TONES,APRS_MAP,CALL_RECORD,ALERTS,SATELLITES,SSTV" : hash.startsWith("#sim-compact") ? "FM,DMR,SPLASH_COLOR,IDDB_COMPACT,SIG_TONES" : hash.startsWith("#sim-map") ? "FM,DMR,SIG_TONES,APRS_MAP" : hash.startsWith("#sim-modes") ? "FM,DMR,SPLASH_COLOR,DMR_TRUNK,P25,P25_TRUNK,NXDN,SIG_TONES" : "FM,DMR,SPLASH_COLOR,SIG_TONES"), release: hash.match(/[#&]release=([\w.]+)/)?.[1],
 			gitTime: Number(hash.match(/[#&]git_time=(\d+)/)?.[1]) || 0 });
 		stream = S.fake.stream();
 	} else {
@@ -1324,14 +1330,6 @@ async function connect() {
 					return null;
 				}
 				say(t("editor.connect.none"), "warn");
-				// the message says a radio in network mode isn't listed: the radio's own page switches it where
-				// WebUSB couldn't (netmode.js). A tab, so from a click
-				const go = button(t("flash.net.switch"), async () => {
-					go.disabled = true;
-					const r = await toSerial();
-					say(t(r.back ? "flash.net.switched" : "flash.net.switch_unseen"), r.back ? "info" : "warn");
-				});
-				messages.firstChild?.append(h("p", {}, go), h("p", { class: "small" }, t("flash.net.not_secure")));
 				return null;
 			}
 		}
@@ -1972,16 +1970,16 @@ function writeChosen(c, { want, iddb }, prepared, left = null, whole = null) {
 	});
 }
 
-// sm00Z: the Recordings page's work with the radio: fn(calls, bar, signal) under a progress window
-async function withCalls(title, fn) {
+// sm00Z: the Recordings and SSTV pictures pages' work with the radio: fn(a Calls or Pics, bar, signal) under a progress window
+async function withCalls(title, fn, Kind = Calls) {
 	try {
 		const c = await connect();
 		if (!c) return undefined;
 		await c.transport.identify(S.radios);
 		if (!await authorize(c, 3)) return;
-		return await withProgress(title, (bar, signal) => fn(new Calls(c.transport), bar, signal));
+		return await withProgress(title, (bar, signal) => fn(new Kind(c.transport), bar, signal));
 	} catch (e) {
-		await fail("recordings", e);
+		await fail(Kind === Pics ? "pictures" : "recordings", e);
 		return undefined;
 	}
 }
@@ -2079,10 +2077,11 @@ document.addEventListener("keydown", (e) => {
 
 // --- Dialogs ---
 
-function dialog(title, body, okLabel, onOk, onClose = () => {}, { cancel = t("editor.cancel"), primary = true } = {}) {
+function dialog(title, body, okLabel, onOk, onClose = () => {}, { cancel = t("editor.cancel"), primary = true, other = null } = {}) {
 	const d = h("dialog", { class: "confirm editor-dialog" });
 	const close = () => d.close();
 	const acts = h("div", { class: "confirm-actions" }, button(cancel, close));
+	if (other) acts.append(button(other[0], () => other[1](close)));	// a second answer, beside Cancel and OK
 	if (okLabel) acts.append(button(okLabel, () => onOk(close), { primary }));
 	d.append(h("h2", {}, title), ...body, acts);
 	d.addEventListener("close", () => {
@@ -2286,6 +2285,7 @@ function api() {
 		get iddbSkipped() { return S.iddbSkipped; },
 		readSkippedIddb,
 		withCalls: (title, fn) => exclusive(() => withCalls(title, fn), title),	// sm00Z: the Recordings page
+		withPics: (title, fn) => exclusive(() => withCalls(title, fn, Pics), title),	// sm00Z: the SSTV pictures page
 		hasTrace: runs(features() || SM00Z_FEATURES, "TRACE_LOG"),	// (never the ready-made firmware: shown with a radio that has it)
 		firmware: () => S.conn?.probe?.git ?? "",
 		writeMap: (bytes) => exclusive(() => writeMapToRadio(bytes)),	// N2UGS: the APRS Map tab

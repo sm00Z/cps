@@ -3,7 +3,7 @@
 // sm00Z: the window of a radio action: there from the click until the action ends, it says the step, shows how far it is,
 // can be canceled at any step, and says what to check when the radio is quiet. A question to the person takes its place
 // for as long as it is open (app.js dialog)
-import { h, t, button, progressBar } from "../flasher/dom.js?v=6342bea025";
+import { h, t, button, progressBar } from "../flasher/dom.js?v=cf4334354d";
 
 const QUIET_S = 4, QUIET_BAR_S = 10;	// no step, or no progress, for so long: what to check
 

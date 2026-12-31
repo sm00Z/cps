@@ -5,20 +5,20 @@
 // nothing when the value was taken.
 
 import { runs } from "../codeplug/radiofeatures.js?v=781ddbee54";	// sm00Z
-import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { phoneForm, phoneMembers } from "./phoneui.js?v=5b27f39624";
+import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";
+import { phoneForm, phoneMembers } from "./phoneui.js?v=960ac1ecc3";
 import { unitHex } from "../codeplug/mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "../codeplug/mdctx.js?v=06f026cccc";
 import { FIRE_NAME, FIRE_HZ_MIN, FIRE_HZ_MAX, FIRE_S_MAX, FIRE_PER_CHANNEL, fireChannel, fireFeature, fireDigits, fireDigitsOk } from "../codeplug/firetones.js?v=b7bf0bf196";
 import { ID_RANGE_NAME, ID_MAX, idRangeSize } from "../codeplug/idranges.js?v=a17e2a06ea";
-import { h, button } from "../flasher/dom.js?v=6342bea025";
+import { h, button } from "../flasher/dom.js?v=cf4334354d";
 import { parseFreq, parseTone, mhz } from "../codeplug/fields.js?v=33f6aa5be1";
-import { LIMITS, POWER_NAMES, DMR_PRIV, FM_SQUELCH_OPEN, recordable } from "../codeplug/records.js?v=bd56aeb626";
-import { refNumber, listenBand, applyLowFm } from "../codeplug/model.js?v=3f12303f08";
+import { LIMITS, POWER_NAMES, DMR_PRIV, FM_SQUELCH_OPEN, recordable } from "../codeplug/records.js?v=006aa153a2";
+import { refNumber, listenBand, applyLowFm } from "../codeplug/model.js?v=0f65274942";
 import { keyValid } from "../codeplug/kv.js?v=c63016a2a8";
-import { channelNeeds } from "../codeplug/missing.js?v=b71e246e09";	// sm00Z
-import { kindRow, kindName, offeredKinds } from "../codeplug/modes.js?v=e6021df9a1";
-import { KEY_ALGS, validKeyHex, setKind } from "../codeplug/channelmodes.js?v=4ded2715ff";
+import { channelNeeds } from "../codeplug/missing.js?v=4701d9c850";	// sm00Z
+import { kindRow, kindName, offeredKinds } from "../codeplug/modes.js?v=cccba65caf";
+import { KEY_ALGS, validKeyHex, setKind } from "../codeplug/channelmodes.js?v=13b155988e";
 import { specField } from "./modefields.js?v=de323eb434";
 
 // --- Parsers shared by the columns and the forms ---

@@ -4,7 +4,7 @@
 // The choices themselves are choices.js, the building the program's (electron/builder); in a browser, GitHub does it.
 
 import { Choices, buildKey } from "./choices.js?v=a28eb30b3e";
-import { t, num, ROOT, h, button, notice, panel, download, progressBar, stopBars } from "./dom.js?v=6342bea025";
+import { t, num, ROOT, h, button, notice, panel, download, progressBar, stopBars } from "./dom.js?v=cf4334354d";
 import { inCps } from "../program.js?v=e6fda6b9c6";
 import { forDevBuild } from "./manifest.js?v=b77fcbe9b8";
 import * as diag from "../diag.js?v=6bc65dfa33";

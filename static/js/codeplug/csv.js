@@ -9,14 +9,14 @@
 import { unitHex } from "./mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "./mdctx.js?v=06f026cccc";
 import { parseFreq, parseTone, mhz } from "./fields.js?v=33f6aa5be1";
-import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN, recordable } from "./records.js?v=bd56aeb626";
-import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=3f12303f08";
-import { setKind } from "./channelmodes.js?v=4ded2715ff";
+import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN, recordable } from "./records.js?v=006aa153a2";
+import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=0f65274942";
+import { setKind } from "./channelmodes.js?v=13b155988e";
 import { dstarCallValid } from "./mode_dstar.js?v=be167b4ff5";
-import { kindName, kindRow, retiredKind, RETIRED_KINDS } from "./modes.js?v=e6021df9a1";
+import { kindName, kindRow, retiredKind, RETIRED_KINDS } from "./modes.js?v=cccba65caf";
 import { YSF_KIND, DGID_MAX } from "./mode_ysf.js?v=e6bdc6858d";
 import { callOk } from "./mode_m17.js?v=26a460e50d";
-import { SCRAMBLER_KIND } from "./mode_nxdn.js?v=7492ae3cf5";
+import { SCRAMBLER_KIND } from "./mode_nxdn.js?v=7d6683761f";
 
 // --- RFC 4180 ---
 
@@ -642,7 +642,8 @@ export function detect(text) {
 
 // Import one table's CSV into m (changed in place). Returns {table, added, updated, removed, problems, unknown}
 // or throws Bad("not_a_table") when no table's columns match.
-export function importTable(m, text, table = detect(text)) {
+// keep: what the table has and the file doesn't stays, after the file's rows
+export function importTable(m, text, table = detect(text), { keep = false } = {}) {
 	if (!table) throw new Bad("not_a_table");
 	const spec = TABLES[table];
 	const rows = parse(text);
@@ -711,19 +712,20 @@ export function importTable(m, text, table = detect(text)) {
 		rowOf.set(rec, i);
 	}
 	const gone = old.filter((x) => !taken.has(x));
-	remove(m, table, gone);
+	if (keep) out.push(...gone);
+	else remove(m, table, gone);
 	m[table] = out;
 	// rows the file numbered twice keep the first; the rest get free numbers
 	if (table !== "zones" && LIMITS[table]) assignNumbers(out, LIMITS[table]);
 	if (LIMITS[table] && out.length > LIMITS[table]) problems.push({ row: 0, column: "", code: "too_many", params: { max: LIMITS[table], count: out.length } });
-	return { table, added, updated, removed: gone.length, problems, unknown, rowOf };
+	return { table, added, updated, removed: keep ? 0 : gone.length, problems, unknown, rowOf };
 }
 
 // Several tables (the .zip export): [{name, text}] in dependency order. Files that match no table are listed.
-export function importAll(m, files) {
+export function importAll(m, files, opts = {}) {
 	const results = [], skipped = [];
 	const tagged = files.map((f) => ({ ...f, table: detect(f.text) }));
-	for (const table of ORDER) for (const f of tagged.filter((x) => x.table === table)) results.push({ name: f.name, ...importTable(m, f.text, table) });
+	for (const table of ORDER) for (const f of tagged.filter((x) => x.table === table)) results.push({ name: f.name, ...importTable(m, f.text, table, opts) });
 	for (const f of tagged) if (!f.table) skipped.push(f.name);
 	return { results, skipped };
 }

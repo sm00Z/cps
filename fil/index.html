@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sm00Z: Receive-Only Firmware at Libreng CPS para sa Baofeng DM-32UV</title>
-<meta name="description" content="Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17 at APRS map. Hindi ito nagta-transmit.">
+<meta name="description" content="Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17, System Fusion, mga pager, alert sa panahon at APRS map. Hindi ito nagta-transmit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sm00Z CPS">
 <meta property="og:title" content="sm00Z: Receive-Only Firmware at Libreng CPS para sa Baofeng DM-32UV">
-<meta property="og:description" content="Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17 at APRS map. Hindi ito nagta-transmit.">
+<meta property="og:description" content="Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17, System Fusion, mga pager, alert sa panahon at APRS map. Hindi ito nagta-transmit.">
 <meta property="og:locale" content="fil_PH">
 <!-- seo -->
 <link rel="alternate" hreflang="en" href="../index.html">
@@ -44,7 +44,7 @@
 <meta property="og:locale:alternate" content="ms_MY">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="The sm00Z Project">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.7.0","description":"Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17 at APRS map. Hindi ito nagta-transmit.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fil","license":"https://opensource.org/license/mit","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.30-cp29-sm00Z-v3.7.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"May libreng programming software ba para sa Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Oo. Libre ang sm00Z codeplug editor. Tumatakbo ito sa Chrome o Edge sa computer nang walang ini-install, at mayroon ding Windows program at Android app. Binabasa at sinusulatan nito ang radyo gamit ang programming cable, nagbubukas at nagse-save ng codeplug file, at gumagana offline."}},{"@type":"Question","name":"Nakakapag-transmit ba ang sm00Z?","acceptedAnswer":{"@type":"Answer","text":"Hindi. Para sa pakikinig ang sm00Z. Receive only ang bawat channel, at walang ginagawa ang PTT. Para makapagsalita sa radyo, gumamit ng ibang firmware, gaya ng N2UGS Firmware o RadioFoundry."}},{"@type":"Question","name":"Iisang radyo ba ang DM-32 at ang DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Oo. Ibinebenta ng Baofeng ang parehong radyo bilang DM-32 at DM-32UV, at pareho silang gumagana sa site na ito. Kamukha ang UV-32 pero ibang radyo ito na analog lang, at hindi para dito ang firmware na ito."}},{"@type":"Question","name":"Ano ang idinadagdag ng sm00Z Firmware sa DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 na may trunking, DMR Tier III at Connect Plus trunking, NXDN, D-STAR at M17 voice, pag-record ng call, priority ng talkgroup, mga zone na sumusunod sa site, pagtanggap ng APRS na may street map, AM airband, MDC-1200 caller ID, fire tone alert, scan list at roaming. Tumatanggap lang ito: hindi makakapag-transmit. Nananatili ang calibration ng radyo."}},{"@type":"Question","name":"Puwede ba akong bumalik sa orihinal na Baofeng firmware?","acceptedAnswer":{"@type":"Answer","text":"Oo. Bina-back up ng flasher ang radyo bago ang unang install, at ibinabalik ng I-restore ang orihinal na Baofeng firmware mula sa backup na iyon at sa Baofeng firmware file ninyo. Hindi kailanman ginagalaw ng installer ang bootloader ng radyo."}},{"@type":"Question","name":"Kailangan ko ba ng Windows o espesyal na driver?","acceptedAnswer":{"@type":"Answer","text":"Hindi. Gumagana ang Chrome o Edge sa macOS, Linux at ChromeOS gaya ng sa Windows. Hindi makakausap ng Firefox at Safari ang radyo dahil wala silang Web Serial. Maaaring kailanganin ng Windows ang driver ng programming cable ninyo. Hindi kailangan ng browser ang Windows program."}},{"@type":"Question","name":"Saan galing ang AMBE voice codec?","acceptedAnswer":{"@type":"Answer","text":"Mula sa sarili ninyong radyo. Hindi kailanman nagho-host o nag-a-upload ang site ng proprietary na AMBE codec: binabasa ito ng flasher mula sa backup ng radyo ninyo o sa Baofeng firmware file ninyo at isinasama ito sa browser ninyo."}},{"@type":"Question","name":"Open source ba ito?","acceptedAnswer":{"@type":"Answer","text":"Oo. GPL-3.0-or-later ang firmware at ang CPS. Kasama sa bawat release ang source code nito. Fork ang sm00Z ng N2UGS CPS at N2UGS Firmware, at nakabatay sa RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) at RadioWorks (W2WFP)."}},{"@type":"Question","name":"Saan ako makakahingi ng tulong sa DM-32UV firmware o CPS?","acceptedAnswer":{"@type":"Answer","text":"Magsimula sa gabay sa pag-troubleshoot sa site na ito. Kung hindi sapat, mag-save ng ulat gamit ang Mag-report ng Problema at ilakip ito sa bagong issue sa github.com/sm00z/cps/issues. Hindi sinusuportahan ng N2UGS, RadioFoundry at ng ibang proyekto ang sm00Z: huwag po sa kanila magtanong."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Libreng receive-only firmware at CPS para sa Baofeng DM-32UV (DM-32): P25 at DMR trunking, pag-record ng call, NXDN, D-STAR, M17, System Fusion, mga pager, alert sa panahon at APRS map. Hindi ito nagta-transmit.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fil","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"May libreng programming software ba para sa Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Oo. Libre ang sm00Z codeplug editor. Tumatakbo ito sa Chrome o Edge sa computer nang walang ini-install, at mayroon ding Windows program at Android app. Binabasa at sinusulatan nito ang radyo gamit ang programming cable, nagbubukas at nagse-save ng codeplug file, at gumagana offline."}},{"@type":"Question","name":"Nakakapag-transmit ba ang sm00Z?","acceptedAnswer":{"@type":"Answer","text":"Hindi. Para sa pakikinig ang sm00Z. Receive only ang bawat channel, at walang ipinapadala ang PTT. Para makapagsalita sa radyo, gumamit ng ibang firmware, gaya ng N2UGS Firmware o RadioFoundry."}},{"@type":"Question","name":"Iisang radyo ba ang DM-32 at ang DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Oo. Ibinebenta ng Baofeng ang parehong radyo bilang DM-32 at DM-32UV, at pareho silang gumagana sa site na ito. Kamukha ang UV-32 pero ibang radyo ito na analog lang, at hindi para dito ang firmware na ito."}},{"@type":"Question","name":"Ano ang idinadagdag ng sm00Z Firmware sa DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 na may trunking, DMR na may Tier III at Connect Plus trunking, NXDN voice, pag-record ng call, priority ng talkgroup, mga zone na sumusunod sa site, pagtanggap ng APRS na may street map, AM airband, MDC-1200 caller ID, fire tone alert, scan list, roaming, broadcast FM at listahan ng alert. Sinusubukan pa: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, mga pager, bangka, mensahe ng eroplano at alert sa panahon ng US. Tumatanggap lang ito: hindi makakapag-transmit. Nananatili ang calibration ng radyo."}},{"@type":"Question","name":"Puwede ba akong bumalik sa orihinal na Baofeng firmware?","acceptedAnswer":{"@type":"Answer","text":"Oo. Bina-back up ng flasher ang radyo bago ang unang install, at ibinabalik ng I-restore ang firmware ng Baofeng mula sa backup na iyon, o mula sa sariling firmware file ng Baofeng para sa radyo ninyo. Hindi kailanman ginagalaw ng installer ang bootloader ng radyo."}},{"@type":"Question","name":"Kailangan ko ba ng Windows o espesyal na driver?","acceptedAnswer":{"@type":"Answer","text":"Hindi para sa mga channel at sa flasher: gumagana ang Chrome o Edge sa macOS, Linux at ChromeOS gaya ng sa Windows. Kailangan ng Pag-recover, ang buong backup at restore, ang Windows program o ang Android app. Hindi makakausap ng Safari ang radyo dahil wala itong Web Serial. Hindi pa namin nasusubukan ang sm00Z sa Firefox. Maaaring kailanganin ng Windows ang driver ng programming cable ninyo. Hindi kailangan ng browser ang Windows program."}},{"@type":"Question","name":"Saan galing ang AMBE voice codec?","acceptedAnswer":{"@type":"Answer","text":"Mula sa sarili ninyong radyo. Hindi kailanman nagho-host o nag-a-upload ang site ng proprietary na AMBE codec: binabasa ito ng flasher mula sa backup ng radyo ninyo o sa Baofeng firmware file ninyo at isinasama ito sa browser ninyo."}},{"@type":"Question","name":"Open source ba ito?","acceptedAnswer":{"@type":"Answer","text":"Oo. GPL-3.0-or-later ang firmware at ang CPS. Kasama sa bawat release ang source code nito. Fork ang sm00Z ng N2UGS CPS at N2UGS Firmware, at nakabatay sa RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) at RadioWorks (W2WFP)."}},{"@type":"Question","name":"Saan ako makakahingi ng tulong sa DM-32UV firmware o CPS?","acceptedAnswer":{"@type":"Answer","text":"Magsimula sa gabay sa pag-troubleshoot sa site na ito. Kung hindi sapat, mag-save ng ulat gamit ang Mag-report ng Problema at ilakip ito sa bagong issue sa github.com/sm00z/cps/issues. Hindi sinusuportahan ng N2UGS, RadioFoundry at ng ibang proyekto ang sm00Z: huwag po sa kanila magtanong."}}]}]}</script>
 <!-- /seo -->
 <meta name="generator" content="sm00Z CPS">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -55,7 +55,7 @@
 <link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
 <link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
 <link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
-<link rel="stylesheet" href="../static/css/station.css?v=6324dbe36e">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
 <link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
 <script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -103,17 +103,17 @@
 	<div class="release-card">
 		<div>
 			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmware na ibinibigay ng flasher na ito</h2>
-			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.30-cp29-sm00Z-v3.7.0</code></p>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
 		</div>
 		<dl class="release-meta">
-			<div><dt>Laki ng image</dt><dd id="fw-size">862052 B</dd></div>
-			<div><dt>SHA-256</dt><dd><code id="fw-sha256">36fc9fd4a4593d39740d6bf12f36d3ea8495e90e5916182fd32bb6e3643d4c19</code></dd></div>
+			<div><dt>Laki ng image</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
 		</dl>
 		<div class="release-links">
-			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.bin" download>I-download ang .bin <span aria-hidden="true">↓</span></a>
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>I-download ang .bin <span aria-hidden="true">↓</span></a>
 			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Ano ang bago</button>
 			<div>
-				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.30-cp29-sm00Z-v3.7.0.json">Manifest</a>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
 			</div>
 		</div>
 	</div>
@@ -139,13 +139,13 @@
 	<h2 id="fw-title">Ano ang ginagawa ng firmware</h2>
 	<p class="section-lead">Pinapalitan ng sm00Z Firmware ang stock firmware ng DM-32UV ng isang open firmware. Pinapanatili nito ang calibration at voice codec ng radyo, at nagdadagdag ng:</p>
 	<div class="fw-grid">
-		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking na sumusunod sa control channel</h3><p>P25 Phase 1 at 2, DMR Tier III, Connect Plus at Capacity Plus, pakikinig lang. Nananatili ang radyo sa pinakamalakas na site, at ipinapakita ng Home ang talkgroup ng bawat call.</p></article>
+		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking na sumusunod sa control channel</h3><p>P25 Phase 1, DMR Tier III at Connect Plus, pakikinig lang. Sinusubukan pa ang P25 Phase 2 at Capacity Plus. Nananatili ang radyo sa pinakamalakas na site, at ipinapakita ng Home ang talkgroup ng bawat call.</p></article>
 		<article class="fw-card"><p class="fw-tag">PRIORITY</p><h3>Una ang mahalagang call</h3><p>Bigyan ng priority 1, 2 o 3 ang talkgroup, at puputulin ng mga call nito ang mga mas mababa. I-lock out ang mga talkgroup na ayaw ninyong marinig.</p></article>
 		<article class="fw-card"><p class="fw-tag">RECORD</p><h3>Pag-record ng call</h3><p>Iniingatan ng radyo ang mga pinakabagong P25 at DMR call, mga 3½ oras ng P25. Patugtugin ang mga ito sa radyo, o i-save bilang WAV file gamit ang editor.</p></article>
 		<article class="fw-card"><p class="fw-tag">MGA ZONE</p><h3>Sinusundan kayo ng zone</h3><p>Sa malawak na P25 system, lumilipat ang radyo sa zone ng site na naririnig nito: minsan pagkabukas, o tuloy-tuloy habang nagmamaneho kayo. Kayo ang pipili, o i-off ito.</p></article>
 		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS at ang APRS Map</h3><p>Makinig ng APRS sa FM at DMR: listahan ng station, at street map na may bawat station na naririnig ninyo, may APRS symbol.</p></article>
 		<article class="fw-card"><p class="fw-tag">SCAN</p><h3>Scan, dual watch at roaming</h3><p>Mga scan list, dual watch at zone scan, roaming sa pinakamalakas na DMR repeater, at VFO na kusang nahahanap ang mode.</p></article>
-		<article class="fw-card"><p class="fw-tag">PAGING</p><h3>MDC-1200 at fire tones</h3><p>Caller ID at Last ID mula sa MDC-1200, at Quick Call II paging alert sa mga FM channel na pipiliin ninyo.</p></article>
+		<article class="fw-card"><p class="fw-tag">PAGING</p><h3>MDC-1200 at fire tones</h3><p>Caller ID at Last ID mula sa MDC-1200, at mga alert para sa mga two-tone (Quick Call II) at touch-tone page sa mga channel na pipiliin ninyo.</p></article>
 		<article class="fw-card"><p class="fw-tag">DISPLAY</p><h3>Ang screen ninyo, sa paraang gusto ninyo</h3><p>Standard, Tactical, Modern at WaveX na display style, mga programmable key, night mode, at bright o dark na tema.</p></article>
 	</div>
 	<p class="fw-foot"><strong>Laging maaayos.</strong> Hindi kailanman ginagalaw ng installer ang bootloader ng radyo, at ibinabalik ng backup na ginagawa nito ang orihinal na Baofeng firmware kahit kailan ninyo gusto.</p>
@@ -196,12 +196,14 @@
 	<h2 id="modes-title">Mga radio mode</h2>
 	<ul class="mode-list">
 		<li><b>P25</b><span>Conventional voice at trunking</span></li>
-		<li><b>DMR</b><span>Digital voice, Tier III at Connect Plus trunking</span></li>
+		<li><b>DMR</b><span>Digital voice, Tier III at Connect Plus trunking, Capacity Plus (sinusubukan pa)</span></li>
 		<li><b>NXDN</b><span>Conventional na digital voice</span></li>
-		<li><b>M17</b><span>Codec2 digital voice</span></li>
-		<li><b>D-STAR</b><span>DV digital voice</span></li>
+		<li><b>M17</b><span>Codec2 digital voice (sinusubukan pa)</span></li>
+		<li><b>D-STAR</b><span>DV digital voice (sinusubukan pa)</span></li>
+		<li><b>System Fusion</b><span>DN at VW digital voice (sinusubukan pa)</span></li>
 		<li><b>FM</b><span>Analog voice</span></li>
 		<li><b>AM</b><span>Airband reception</span></li>
+		<li><b>FM radio</b><span>Mga broadcast station, na may mga preset at pangalan ng istasyon</span></li>
 	</ul>
 </section>
 
@@ -224,11 +226,11 @@
 	<h2 id="faq-title">Mga Tanong</h2>
 	<div class="faq-list">
 		<details class="faq-item" open><summary>May libreng programming software ba para sa Baofeng DM-32UV?</summary><p>Oo. Libre ang sm00Z codeplug editor. Tumatakbo ito sa Chrome o Edge sa computer nang walang ini-install, at mayroon ding Windows program at Android app. Binabasa at sinusulatan nito ang radyo gamit ang programming cable, nagbubukas at nagse-save ng codeplug file, at gumagana offline.</p></details>
-		<details class="faq-item"><summary>Nakakapag-transmit ba ang sm00Z?</summary><p>Hindi. Para sa pakikinig ang sm00Z. Receive only ang bawat channel, at walang ginagawa ang PTT. Para makapagsalita sa radyo, gumamit ng ibang firmware, gaya ng N2UGS Firmware o RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Nakakapag-transmit ba ang sm00Z?</summary><p>Hindi. Para sa pakikinig ang sm00Z. Receive only ang bawat channel, at walang ipinapadala ang PTT. Para makapagsalita sa radyo, gumamit ng ibang firmware, gaya ng N2UGS Firmware o RadioFoundry.</p></details>
 		<details class="faq-item"><summary>Iisang radyo ba ang DM-32 at ang DM-32UV?</summary><p>Oo. Ibinebenta ng Baofeng ang parehong radyo bilang DM-32 at DM-32UV, at pareho silang gumagana sa site na ito. Kamukha ang UV-32 pero ibang radyo ito na analog lang, at hindi para dito ang firmware na ito.</p></details>
-		<details class="faq-item"><summary>Ano ang idinadagdag ng sm00Z Firmware sa DM-32UV?</summary><p>P25 na may trunking, DMR Tier III at Connect Plus trunking, NXDN, D-STAR at M17 voice, pag-record ng call, priority ng talkgroup, mga zone na sumusunod sa site, pagtanggap ng APRS na may street map, AM airband, MDC-1200 caller ID, fire tone alert, scan list at roaming. Tumatanggap lang ito: hindi makakapag-transmit. Nananatili ang calibration ng radyo.</p></details>
-		<details class="faq-item"><summary>Puwede ba akong bumalik sa orihinal na Baofeng firmware?</summary><p>Oo. Bina-back up ng flasher ang radyo bago ang unang install, at ibinabalik ng I-restore ang orihinal na Baofeng firmware mula sa backup na iyon at sa Baofeng firmware file ninyo. Hindi kailanman ginagalaw ng installer ang bootloader ng radyo.</p></details>
-		<details class="faq-item"><summary>Kailangan ko ba ng Windows o espesyal na driver?</summary><p>Hindi. Gumagana ang Chrome o Edge sa macOS, Linux at ChromeOS gaya ng sa Windows. Hindi makakausap ng Firefox at Safari ang radyo dahil wala silang Web Serial. Maaaring kailanganin ng Windows ang driver ng programming cable ninyo. Hindi kailangan ng browser ang Windows program.</p></details>
+		<details class="faq-item"><summary>Ano ang idinadagdag ng sm00Z Firmware sa DM-32UV?</summary><p>P25 na may trunking, DMR na may Tier III at Connect Plus trunking, NXDN voice, pag-record ng call, priority ng talkgroup, mga zone na sumusunod sa site, pagtanggap ng APRS na may street map, AM airband, MDC-1200 caller ID, fire tone alert, scan list, roaming, broadcast FM at listahan ng alert. Sinusubukan pa: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, mga pager, bangka, mensahe ng eroplano at alert sa panahon ng US. Tumatanggap lang ito: hindi makakapag-transmit. Nananatili ang calibration ng radyo.</p></details>
+		<details class="faq-item"><summary>Puwede ba akong bumalik sa orihinal na Baofeng firmware?</summary><p>Oo. Bina-back up ng flasher ang radyo bago ang unang install, at ibinabalik ng I-restore ang firmware ng Baofeng mula sa backup na iyon, o mula sa sariling firmware file ng Baofeng para sa radyo ninyo. Hindi kailanman ginagalaw ng installer ang bootloader ng radyo.</p></details>
+		<details class="faq-item"><summary>Kailangan ko ba ng Windows o espesyal na driver?</summary><p>Hindi para sa mga channel at sa flasher: gumagana ang Chrome o Edge sa macOS, Linux at ChromeOS gaya ng sa Windows. Kailangan ng Pag-recover, ang buong backup at restore, ang Windows program o ang Android app. Hindi makakausap ng Safari ang radyo dahil wala itong Web Serial. Hindi pa namin nasusubukan ang sm00Z sa Firefox. Maaaring kailanganin ng Windows ang driver ng programming cable ninyo. Hindi kailangan ng browser ang Windows program.</p></details>
 		<details class="faq-item"><summary>Saan galing ang AMBE voice codec?</summary><p>Mula sa sarili ninyong radyo. Hindi kailanman nagho-host o nag-a-upload ang site ng proprietary na AMBE codec: binabasa ito ng flasher mula sa backup ng radyo ninyo o sa Baofeng firmware file ninyo at isinasama ito sa browser ninyo.</p></details>
 		<details class="faq-item"><summary>Open source ba ito?</summary><p>Oo. GPL-3.0-or-later ang firmware at ang CPS. Kasama sa bawat release ang source code nito. Fork ang sm00Z ng N2UGS CPS at N2UGS Firmware, at nakabatay sa RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) at RadioWorks (W2WFP).</p></details>
 		<details class="faq-item"><summary>Saan ako makakahingi ng tulong sa DM-32UV firmware o CPS?</summary><p>Magsimula sa gabay sa pag-troubleshoot sa site na ito. Kung hindi sapat, mag-save ng ulat gamit ang <b>Mag-report ng Problema</b> at ilakip ito sa bagong issue sa github.com/sm00z/cps/issues. Hindi sinusuportahan ng N2UGS, RadioFoundry at ng ibang proyekto ang sm00Z: huwag po sa kanila magtanong.</p></details>
@@ -251,9 +253,9 @@
 		<ul>
 			<li><b>sm00Z</b>, ng sm00Z Project: ang receive-only firmware, priority ng talkgroup, pag-record ng call at call log, mga zone na sumusunod sa site, ang mas malaking codeplug, Recovery at ang Android app.</li>
 			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: ang firmware at editor na pinag-fork-an ng sm00Z: Connect Plus, MDC-1200, ang APRS Map, mga kulay ng zone at ang disenyo ng CPS na ito.</li>
-			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: ang orihinal na web flasher at codeplug editor (MIT).</li>
-			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: ang base ng firmware (GPL-3.0).</li>
-			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25, NXDN at ang site na pinagmulan nito.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: ang base ng firmware, at ang orihinal na web flasher at codeplug editor (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 sa DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25 at NXDN trunking, D-STAR, ang mga receiver ng bangka at eroplano, at ang site na pinagmulan nito.</li>
 			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: mga scan list, personality, display style, audio at ang RadioReference importer.</li>
 		</ul>
 		<p><a href="../credits/" hreflang="en">Lahat ng credit at lisensya →</a></p>
@@ -267,12 +269,12 @@
 		<p class="footer-brand">sm00Z · gawa ng sm00Z Project para sa DM-32UV</p>
 		<p>Fork ng N2UGS CPS at N2UGS Firmware, nakabatay sa RadioFoundry, Open25, NXDN-P25-DM32 at RadioWorks. GPL-3.0-or-later. Walang kaugnayan sa Baofeng.</p>
 		<p class="unchecked">Hindi pa nasusuri ng katutubong tagapagsalita ang saling ito. Kung may alinlangan, ang tekstong Ingles ang susundin: <a href="../index.html" hreflang="en">Ingles</a></p>
-		<p class="build-stamp">sm00Z CPS v3.7.0 · sm00Z Firmware 2026.12.30-cp29-sm00Z-v3.7.0 · <time datetime="2026-12-30T05:23Z">2026-12-30 05:23 UTC</time></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
 	</div>
 </footer>
 <script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
 <script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
 
-<script type="module" src="../static/js/pwa.js?v=64da562662"></script>
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import { chromium } from "playwright";
 import { existsSync, readFileSync } from "node:fs";
 const root = new URL("../../", import.meta.url).pathname, base = process.env.QA_BASE || "http://127.0.0.1:47325";
 const fw = process.argv[3] ?? ["firmware", "sm00Z-firmware"].map((d) => `${root}../${d}`).find((d) => existsSync(`${d}/core/hostlink/build_info.c`));
-const mine = readFileSync(`${root}static/js/editor/firmwarefeatures.js`, "utf8").includes("TRACE_LOG") ? ["TRACE_LOG"] : [];	// (a test build of our own)
+const mine = ["TRACE_LOG", "SATELLITES", "SSTV"].filter((f) => readFileSync(`${root}static/js/editor/firmwarefeatures.js`, "utf8").includes(f));	// (a test build of our own)
 const built = new Set(readFileSync(`${fw}/sm00z/features.txt`, "utf8").trim().split(",").concat(mine));
 const told = [...new Set([...readFileSync(`${fw}/core/hostlink/build_info.c`, "utf8").matchAll(/"([A-Z0-9_,]+)"/g)].flatMap((m) => m[1].split(",")))].filter((f) => built.has(f));
 const browser = await chromium.launch(), page = await (await browser.newContext({ viewport: { width: 1300, height: 1000 } })).newPage();
@@ -75,6 +75,12 @@ for (const p of Object.keys(before)) {
 	failed += gone.length ? 1 : 0;
 }
 for (const id of ["section g-weatherPlaces", "select rs-16"]) if (!after.rAlerts.includes(id)) { failed++; console.log(`FAIL no ${id}`); }
+// The bar with the file and the radio's name fits a narrow window too
+for (const width of [320, 400, 480, 640]) {
+	await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(150);
+	const over = await page.evaluate(() => { const e = document.querySelector(".ed-conn"); return e ? Math.max(document.documentElement.scrollWidth - innerWidth, Math.ceil(e.getBoundingClientRect().right) - innerWidth) : 999; });
+	if (over > 0) { failed++; console.log(`FAIL a window of ${width}: the bar is ${over} px too wide`); }
+}
 if (errors.length) { failed++; console.log("FAIL page errors:", errors[0]); }
 console.log(failed ? `${failed} failed` : "all passed");
 await browser.close();

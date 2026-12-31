@@ -7,7 +7,7 @@
 //   N2UGS: no zone names a list. A zone scan uses the first list (by number) that holds the channel the radio is on;
 //   a channel in no list scans its zone.
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=bd56aeb626";
+import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
 import { LISTS_MAX, CHANNELS_MAX, newScanList } from "../codeplug/scanlists.js?v=d7fbc3d13d";
 
 const sel = { list: 0 };
@@ -153,8 +153,7 @@ export function scanTab(ctx) {
 				// Look-back has no radio setting: empty is 2000 ms with a priority channel, and never while holding a call
 				numIn("lookback", l.lookback, 0, 60000, t("editor.w2s.lookback"), "2000"),
 				numIn("lookbackB", l.lookbackB, 0, 60000, t("editor.w2s.lookbackB"), t("editor.w2s.never"))),
-			h("p", { class: "small muted" }, t("editor.w2s.timing_help"))),
-		h("p", { class: "small muted" }, t("editor.w2s.zone_help")));
+			h("p", { class: "small muted" }, t("editor.w2s.timing_help"))));
 	return h("div", { class: "w2-kpg" }, left, middle, right);
 }
 

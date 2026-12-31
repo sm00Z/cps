@@ -8,7 +8,7 @@
 
 import { sha256 } from "./bytes.js?v=b13dcbcbc9";
 import { zip, unzip } from "./zip.js?v=1a8b14e683";
-import { h, t, button, download, filePicker } from "./dom.js?v=6342bea025";
+import { h, t, button, download, filePicker } from "./dom.js?v=cf4334354d";
 
 export class KitError extends Error {}
 

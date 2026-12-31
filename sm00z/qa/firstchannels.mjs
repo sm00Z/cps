@@ -42,7 +42,7 @@ if (want("rules")) {
 	console.log("ok   rules");
 }
 
-const base = "http://127.0.0.1:47325";
+const base = (process.env.QA_BASE || "http://127.0.0.1:47325");
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 let failed = 0;
 async function run(name, url, steps, { phone = false } = {}) {

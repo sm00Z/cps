@@ -12,7 +12,7 @@ page.on("pageerror", (e) => issues.push(e.message));
 page.on("console", (m) => { if (m.type() === "error") issues.push(m.text().slice(0, 200)); });
 page.on("request", (r) => { if (!/^(http:\/\/127\.0\.0\.1:47325|data:|blob:)/.test(r.url())) outside.push(r.url()); });
 const open = async (file) => {
-	await page.goto("http://127.0.0.1:47325/codeplug/", { waitUntil: "networkidle" });
+	await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/`, { waitUntil: "networkidle" });
 	await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 	await page.locator("input[type=file]").first().setInputFiles(file);
 	await page.waitForTimeout(1500);

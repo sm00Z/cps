@@ -57,7 +57,7 @@ if (want("clean")) {
 	console.log("ok   clean");
 }
 
-const base = "http://127.0.0.1:47325", UID = "00112233445566778899aabbccddeeff";
+const base = (process.env.QA_BASE || "http://127.0.0.1:47325"), UID = "00112233445566778899aabbccddeeff";
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 let failed = 0;
 async function run(name, hash, steps, { cps = false } = {}) {
@@ -66,7 +66,7 @@ async function run(name, hash, steps, { cps = false } = {}) {
 	const page = await ctx.newPage(), issues = [];
 	page.setDefaultTimeout(20000);
 	page.on("pageerror", (e) => issues.push(e.message));
-	page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|did not take the loader|did not respond|did not answer|no clean re/.test(m.text())) issues.push(m.text()); });
+	page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|did not take the loader|boot ROM stopped waiting|did not respond|did not answer|no clean re/.test(m.text())) issues.push(m.text()); });
 	if (cps) await page.addInitScript(() => { window.sm00zProgram = "cps"; });
 	await page.route("**/flasher/fakec7000.js*", async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text())
 		.replace('q128: { jedec: "c84018", uid: null }', `q128: { jedec: "852018", uid: "${UID}" }`).replace("this.open = false;", "this.open = false; globalThis.__radio = this;") }); });

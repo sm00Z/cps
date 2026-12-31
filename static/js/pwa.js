@@ -4,7 +4,7 @@
 // working with no connection once the site has been visited), offers the browser's own Install action, and reloads
 // once when a new version of the worker takes over.
 
-import { t } from "./flasher/dom.js?v=6342bea025";
+import { t } from "./flasher/dom.js?v=cf4334354d";
 
 const root = document.body.dataset.root || "./";
 // scanner fork: not in the desktop program (served from 127.0.0.1, its files its own): it has no worker to register

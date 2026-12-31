@@ -5,7 +5,7 @@
 // own codec, which sends the sound as fast as it was spoken.
 import { FastLink, FastError } from "./fastlink.js?v=436ec02dd0";
 import { mhz } from "./fields.js?v=33f6aa5be1";
-import { recordable } from "./records.js?v=bd56aeb626";
+import { recordable } from "./records.js?v=006aa153a2";
 import { ImbeDecoder, IMBE_BYTES } from "./imbe.js?v=188dad1079";
 import { u16le, u32le, sleep } from "../flasher/bytes.js?v=b13dcbcbc9";
 

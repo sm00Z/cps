@@ -32,8 +32,8 @@ async function run(name, die, steps) {
 		if (left-- <= 0) throw new Error("cable out");
 		sim.stdin.write(Buffer.from(b, "base64"));
 	});
-	await page.goto("http://127.0.0.1:47325/flash/", { waitUntil: "networkidle" });
-	const html = await (await fetch("http://127.0.0.1:47325/static/js/flasher/c7000ui.js")).text();
+	await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/flash/`, { waitUntil: "networkidle" });
+	const html = await (await fetch(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/static/js/flasher/c7000ui.js`)).text();
 	const url = (n) => html.match(new RegExp(`import\\("([^"]*${n}\\.js[^"]*)"\\)`))[1].replace("../", "/static/js/").replace("./", "/static/js/flasher/");
 	await page.evaluate(async ([tp, mv]) => {
 		document.querySelectorAll("dialog[open]").forEach((d) => d.close());

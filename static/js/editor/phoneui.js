@@ -3,10 +3,10 @@
 // The codeplug editor inside the sm00Z Android app: a list instead of the wide table, sheets and pickers from the bottom
 // of the screen, a record's form over the whole screen (beside the list on a tablet), the title bar's buttons, and the
 // phone's Back. The pages' data and actions are the same as on a computer, where nothing here runs.
-import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { h, t, button } from "../flasher/dom.js?v=6342bea025";
-import { Grid, modeFamily } from "./grid.js?v=f5f58f2bb0";
-import { icon } from "../phone/shell.js?v=710f9ebe9c";
+import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";
+import { h, t, button } from "../flasher/dom.js?v=cf4334354d";
+import { Grid, modeFamily } from "./grid.js?v=691a12e7e9";
+import { icon } from "../phone/shell.js?v=93d54ecfee";
 
 const ICONS = { add: "M12 5v14M5 12h14", more: "M5 12h.01M12 12h.01M19 12h.01", back: "back", on: "M5 12l5 5 9-10", go: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6 6 18" };
 export const wide = () => matchMedia("(min-width: 960px)").matches;

@@ -5,7 +5,7 @@
 // (electron/main.js). The Android app keeps its own (phoneapp.js). In a browser there is no such list, and nothing is
 // asked of it.
 
-import { inApp, rescueHost } from "./phoneapp.js?v=c8dfc01679";
+import { inApp, rescueHost } from "./phoneapp.js?v=fe2058ac57";
 
 const URL_ = "/sm00z-radios.json";
 export const RECENT_DAYS = 30;

@@ -172,6 +172,7 @@ dialog.confirm { background: var(--surface); color: var(--text); border: 1px sol
 .ed-state.is-dirty::before { background: var(--accent); box-shadow: 0 0 0 3px var(--wb-mark-soft); }
 .ed-conn { display: inline-flex; align-items: center; gap: .4rem; padding: 2px 8px; border-radius: 999px; background: var(--wb-sel); color: var(--text); white-space: nowrap; }
 .ed-conn::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--wb-sel-edge); }
+@media (max-width: 640px) { .ed-doc { flex: 1 1 auto; } .ed-status { flex: 1 1 0; flex-wrap: wrap; gap: .3rem .6rem; } }	/* a narrow window: the radio's name goes under the file's */
 
 .ed-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; }
 .ed-group { display: flex; align-items: center; gap: 4px; }
@@ -627,3 +628,18 @@ select[multiple], select[size]:not([size="1"]) { background-image: none; }
 dialog.report-dialog { max-width: 46rem; }
 p.report-label { margin-bottom: var(--space-1); }
 #flasher { scroll-margin-top: 5rem; }	/* the site's top stays on the screen */
+
+/* sm00Z: the Satellites and SSTV pictures pages */
+.sat-name { white-space: nowrap; }
+.sat-field { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.sat-field span { min-width: 5rem; }
+.sat-freqs { border: 0; padding: 0; margin: .5rem 0; }
+.sat-freqs legend { padding: 0; margin-bottom: .3rem; }
+.sat-freq { display: flex; gap: 8px; margin-bottom: 6px; }
+.sat-freq input { width: 9rem; }
+.sat-freq select { width: auto; }
+.form-error { color: var(--bad, #c62828); min-height: 1.4em; margin: .4rem 0 0; }
+.pics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.pic { margin: 0; }
+.pic canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #141414; }
+.pic figcaption { display: flex; flex-direction: column; margin-top: .4rem; }

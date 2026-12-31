@@ -15,32 +15,32 @@
 // it is written, and a second pass checks them all; a failed or interrupted install is resumed by running it again
 // (only what still differs is written).
 
-import { lastBackup, noteBackup } from "./lastbackup.js?v=91cb78935d";
-import { h, t, notice, button, panel, progressBar, logBox, download, filePicker, localTime, partNames, date as dateOf } from "./dom.js?v=6342bea025";
+import { lastBackup, noteBackup } from "./lastbackup.js?v=be20ee6774";
+import { h, t, notice, button, panel, progressBar, logBox, download, filePicker, localTime, partNames, date as dateOf } from "./dom.js?v=cf4334354d";
 import { hex, sha256, sleep } from "./bytes.js?v=b13dcbcbc9";
 import { SerialStream, Link, CableError, probe, serialSupported, serialApi, knownRadioPort, grantedPorts } from "./link.js?v=20c2d8d6ad";
-import { Stub, keepWriting, stubImages, univForBoard, StubError, DONE_LED, MEM, ROM_REPEAT, hasRomFlag } from "./stub.js?v=283276bb1b";
-import * as c7 from "./c7000.js?v=a7b2a3c1be";
-import { openVendorFile, describe as describeVendorFile, analysisCandidate, whyNot } from "./vendorfile.js?v=0dad750364";
+import { Stub, keepWriting, stubImages, univForBoard, StubError, DONE_LED, MEM, ROM_REPEAT, hasRomFlag } from "./stub.js?v=0905a57d60";
+import * as c7 from "./c7000.js?v=e91626b0d7";
+import { openVendorFile, describe as describeVendorFile, analysisCandidate, whyNot } from "./vendorfile.js?v=2e9bf01e51";
 import { pickProblem } from "./explain.js?v=0c86cd940a";
-import { upgradeSlot } from "./c7000v1.js?v=6f3d5ef498";
-import { radioTop, hasNoScreen } from "./radiotop.js?v=271655485f";
+import { upgradeSlot } from "./c7000v1.js?v=99884f1142";
+import { radioTop, hasNoScreen } from "./radiotop.js?v=863533fe81";
 import { putBlob, getBlob } from "./codecsave.js?v=fd733d551d";
-import { makeBundle, describeFirmware, bundleName } from "./backup.js?v=b01059bad8";
+import { makeBundle, describeFirmware, bundleName } from "./backup.js?v=ba30e07bca";
 import { register } from "./backends.js?v=baeaadb17d";
-import { makeStockRoutes, variantVerdict, noCodecNotice } from "./iapui.js?v=75c50253b7";
-import { confirmNoCodec } from "./nocodec.js?v=f701e033a5";
+import { makeStockRoutes, variantVerdict, noCodecNotice } from "./iapui.js?v=0029159fe9";
+import { confirmNoCodec } from "./nocodec.js?v=047f671943";
 import { versionText, writable } from "./variant.js?v=aaf5930a92";
-import { Usmart, stockVersion, stockName } from "./usmart.js?v=c68a512e91";
+import { Usmart, stockVersion, stockName } from "./usmart.js?v=1e455a2ee4";
 import { Iap, checkInstallImage } from "./iap.js?v=d9431d6372";
-import { inApp, appInfo, appBusy } from "./phoneapp.js?v=c8dfc01679";
+import { inApp, appInfo, appBusy } from "./phoneapp.js?v=fe2058ac57";
 import { BfLoader } from "./bfloader.js?v=2350f57ae1";
-import { errorNotice, reportLine, reportButton } from "../report.js?v=b6c9c1dc82";
+import { errorNotice, reportLine, reportButton } from "../report.js?v=192a66285b";
 import * as diag from "../diag.js?v=6bc65dfa33";
 import { fromSerialInfo, isCh340, CABLES } from "./adapter.js?v=d8f3b5cc29";
 import * as first from "./firstinstall.js?v=910be86e72";
 import { inCps } from "../program.js?v=e6fda6b9c6";
-import * as crumbs from "./trail.js?v=2e5d116e3a";
+import * as crumbs from "./trail.js?v=b9955749a0";
 
 // USB-serial chips found in programming cables (tools/serial_loader.py USB_SERIAL), for the port chooser
 export { CABLES };
@@ -1653,8 +1653,8 @@ async function bringChannels(c, status, left) {
 	let m, tr, conv;
 	const from = c.calArea ? "backup" : "radio";
 	try {
-		m = await import("./migrate.js?v=066b7564ef");
-		const { CpsSerial } = await import("../codeplug/transport.js?v=aea23ee6b5");
+		m = await import("./migrate.js?v=621a11d0a9");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=74b53b7d6a");
 		tr = new CpsSerial(c.stream, { cable: true });
 		let stock = c.calArea;
 		if (!stock) {
@@ -1730,8 +1730,8 @@ async function moveToStore(c, status, left) {
 	if (S().task !== "update" || !S().radio.codeplug || !c.stream || S().fakeC7) return;
 	const box = h("div");
 	try {
-		const { CpsSerial } = await import("../codeplug/transport.js?v=aea23ee6b5");
-		const { offerMove } = await import("./storemove.js?v=e331a2ffbf");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=74b53b7d6a");
+		const { offerMove } = await import("./storemove.js?v=f1cb555889");
 		const tr = new CpsSerial(c.stream, { cable: true });
 		tr.knownRadios = Object.values(S().data.radios);
 		await tr.identify(tr.knownRadios);

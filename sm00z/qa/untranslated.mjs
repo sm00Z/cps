@@ -13,7 +13,7 @@ await page.route((u) => u.pathname === "/codeplug/index.html", (r) => r.fulfill(
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.setDefaultTimeout(8000);
-await page.goto("http://127.0.0.1:47325/codeplug/index.html#sim-calls", { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/codeplug/index.html#sim-calls`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 await page.locator(".ed-toolbar input[type=file]").setInputFiles(file);
 await page.waitForSelector('[data-tab="channels"]');

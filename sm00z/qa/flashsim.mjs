@@ -10,7 +10,7 @@ const page = await (await browser.newContext({ viewport: { width: 1200, height: 
 const issues = [];
 page.on("pageerror", (e) => issues.push(`PAGEERROR ${e.message}`));
 page.on("console", (m) => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) issues.push(`CONSOLE ${m.text().slice(0, 200)}`); });
-await page.goto(`http://127.0.0.1:47325/flash/${hash}`, { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/flash/${hash}`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 await page.waitForTimeout(800);
 for (const c of clicks) {

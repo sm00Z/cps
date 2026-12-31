@@ -19,7 +19,7 @@
 
 import { equal, hex, sha256 } from "./bytes.js?v=b13dcbcbc9";
 import { zip, unzip } from "./zip.js?v=1a8b14e683";
-import { debugLinkReader } from "./readers.js?v=301f33e566";
+import { debugLinkReader } from "./readers.js?v=65c2870323";
 import { parseRadioInfo, flashBytes } from "./link.js?v=20c2d8d6ad";
 
 export const FORMAT = "rfoundry-backup/1";

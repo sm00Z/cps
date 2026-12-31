@@ -2,13 +2,13 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The Recordings page: the calls the radio recorded, played here, saved as WAV files, locked and deleted; the radio's call
 // log; and how the radio's storage is shared out. Nothing here is part of the codeplug
-import { Calls, CallsError, DMR, fileName, kind, length, namer, wav, when } from "../codeplug/calls.js?v=e342b20626";
+import { Calls, CallsError, DMR, fileName, kind, length, namer, wav, when } from "../codeplug/calls.js?v=ae74ebdaa4";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
 import { traceText } from "../codeplug/tracelog.js?v=2cde8afc17";
-import { stringify } from "../codeplug/csv.js?v=fc31b44370";
+import { stringify } from "../codeplug/csv.js?v=04d767acd6";
 
-import { inApp } from "../flasher/phoneapp.js?v=c8dfc01679";
-import { phoneCalls } from "./phonecalls.js?v=4987972af2";
+import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";
+import { phoneCalls } from "./phonecalls.js?v=9e058270ee";
 
 const PAGE = 200;
 // What was listed, kept while the editor is open: a list of one radio at one moment

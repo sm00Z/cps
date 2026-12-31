@@ -14,7 +14,7 @@ import { appSide } from "./appside.mjs";
 import { FakeC7000, c7000Simulation } from "../../static/js/flasher/fakec7000.js";
 import { slotBytes, locateCodec } from "../../static/js/flasher/c7000.js";
 
-const base = "http://127.0.0.1:47325", ROOT = new URL("../../", import.meta.url).pathname;
+const base = (process.env.QA_BASE || "http://127.0.0.1:47325"), ROOT = new URL("../../", import.meta.url).pathname;
 const json = (f) => JSON.parse(readFileSync(ROOT + f, "utf8"));
 const only = process.argv.slice(2), frames = new Set();
 const own = json("data/releases.json").releases.find((r) => r.variant === "scanner");

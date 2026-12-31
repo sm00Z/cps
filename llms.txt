@@ -1,6 +1,6 @@
 # sm00Z CPS: listen-only firmware and free CPS for the Baofeng DM-32UV
 
-> sm00Z is a receive-only firmware for the Baofeng DM-32UV / DM-32 handheld, with its programming software (CPS) and flasher. It never transmits. It follows P25 Phase I, DMR Tier III and Connect Plus trunked systems, records P25 and DMR calls, and hears NXDN, D-STAR, M17, FM, AM airband and APRS. The pages run in Chrome or Edge; the CPS also comes as a Windows program and an Android app. Made by The sm00Z Project: a fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25-DM32, NXDN-P25-DM32 and RadioWorks. Not affiliated with Baofeng.
+> sm00Z is a receive-only firmware for the Baofeng DM-32UV / DM-32 handheld, with its programming software (CPS) and flasher. It never transmits. It follows P25, DMR Tier III and Connect Plus trunked systems, records P25 and DMR calls, and hears NXDN, FM, AM airband, broadcast FM and APRS. Experimental: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pagers, boats, aircraft messages and US weather alerts. The pages run in Chrome or Edge; the CPS also comes as a Windows program and an Android app. Made by The sm00Z Project: a fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25-DM32, NXDN-P25-DM32 and RadioWorks. Not affiliated with Baofeng.
 
 ## Tools
 - [Flasher](flash/index.html): back up, install, update and restore firmware
@@ -8,6 +8,9 @@
 
 ## Guides
 - [sm00Z Manual](guides/sm00z-manual/index.html)
+- [sm00Z guide](guides/sm00z-guide/index.html)
+- [Every feature](guides/sm00z-features/index.html)
+- [Install and update guide](guides/sm00z-upgrade/index.html)
 - [How to flash the DM-32UV](guides/how-to-flash-dm-32uv/index.html)
 - [Program the DM-32UV with the free CPS](guides/program-dm-32uv-cps/index.html)
 - [P25 and DMR trunking](guides/dm-32uv-p25-dmr-trunking/index.html)

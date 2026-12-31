@@ -6,7 +6,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { appSide } from "./appside.mjs";
-const base = "http://127.0.0.1:47325/", file = process.argv[2], browser = await chromium.launch({ args: ["--no-sandbox"] }), bad = [];
+const base = `${process.env.QA_BASE || "http://127.0.0.1:47325"}/`, file = process.argv[2], browser = await chromium.launch({ args: ["--no-sandbox"] }), bad = [];
 const theme = (p) => p.evaluate(() => document.documentElement.dataset.theme);
 const page = async (colorScheme, app) => {
 	const ctx = await browser.newContext({ colorScheme, viewport: app ? { width: 390, height: 800 } : { width: 1280, height: 900 } }), p = await ctx.newPage();

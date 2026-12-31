@@ -8,15 +8,15 @@
 // sm00Z Firmware's codeplug (codeplug/stock_baofeng.js): the install converts the read its check step took and writes it
 // through the codeplug interface (writeConverted).
 
-import { CODEPLUG_SPAN } from "./backup.js?v=b01059bad8";
-import { codeplugSectors } from "./restore.js?v=411b879342";
-import { classify } from "../codeplug/detect.js?v=cd76741552";
-import { STOCK, detectStock, importStock } from "../codeplug/stock_tyt.js?v=9974c7f8ab";
-import { empty, encodeOld as encode, encode as encodeLarge, decode } from "../codeplug/model.js?v=3f12303f08";
+import { CODEPLUG_SPAN } from "./backup.js?v=ba30e07bca";
+import { codeplugSectors } from "./restore.js?v=2592d1e8ef";
+import { classify } from "../codeplug/detect.js?v=40357bfc47";
+import { STOCK, detectStock, importStock } from "../codeplug/stock_tyt.js?v=d6d276803b";
+import { empty, encodeOld as encode, encode as encodeLarge, decode } from "../codeplug/model.js?v=0f65274942";
 import { CodeplugImage, isWide } from "../codeplug/image.js?v=366cf1638f";
-import { writeRanges, VFOS } from "../codeplug/transport.js?v=aea23ee6b5";
-import { LIMITS, OLD_LIMITS } from "../codeplug/records.js?v=bd56aeb626";
-import { DM32_STOCK, detectStock as detectPaged, importStock as importPaged } from "../codeplug/stock_baofeng.js?v=036995edb8";
+import { writeRanges, VFOS } from "../codeplug/transport.js?v=74b53b7d6a";
+import { LIMITS, OLD_LIMITS } from "../codeplug/records.js?v=006aa153a2";
+import { DM32_STOCK, detectStock as detectPaged, importStock as importPaged } from "../codeplug/stock_baofeng.js?v=b22b92d4c5";
 
 // The stock family a memory chip read holds, or null (a sm00Z Firmware codeplug, a blank one, or one not read here)
 export function stockLayoutOf(bytes) {

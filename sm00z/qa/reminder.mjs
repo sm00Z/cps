@@ -15,7 +15,7 @@ await page.route("**/flasher/fakec7000.js*", async (r) => { const a = await r.fe
 const days = { old: 90, recent: 2 }[kind];
 if (kind !== "web") await page.route("**/sm00z-radios.json", (r) => r.fulfill({ contentType: "application/json",
 	body: JSON.stringify(days ? { [UID]: { backups: [{ date: new Date(Date.now() - days * 86400000).toISOString(), file: "x.zip" }] } } : {}) }));
-await page.goto("http://127.0.0.1:47325/flash/#sim=dm32", { waitUntil: "networkidle" });
+await page.goto(`${process.env.QA_BASE || "http://127.0.0.1:47325"}/flash/#sim=dm32`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 const click = (t) => page.locator("button:visible", { hasText: t }).first().click({ timeout: 15000 });
 await click("Update"); await page.waitForTimeout(1500); await click("Connect");

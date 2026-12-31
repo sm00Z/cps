@@ -5,7 +5,7 @@
 // In the Android app it is the app's.
 import { catalog } from "../../static/js/i18n.js?v=c0ea2b4cfd";
 import { LANGS } from "../../static/js/langs.js?v=55311868cd";
-import { inApp, appLanguage } from "../../static/js/flasher/phoneapp.js?v=c8dfc01679";
+import { inApp, appLanguage } from "../../static/js/flasher/phoneapp.js?v=fe2058ac57";
 import { inCps } from "../../static/js/program.js?v=e6fda6b9c6";
 
 export { LANGS };

@@ -8,7 +8,7 @@ export function appSide() {
 	const keep = () => sessionStorage.setItem("qa", JSON.stringify({ cable: state.cable, radios: state.radios }));
 	// What's new was read, unless the test wants to see it
 	if (!sessionStorage.getItem("qaNews")) { const x = new XMLHttpRequest(); x.open("GET", "/data/changes.json", false); x.send(); localStorage.setItem("sm00z-whatsnew", JSON.parse(x.responseText).releases[0].id); }
-	window.__qa = { toasts: [], plug: (name) => { state.cable = name; keep(); dispatchEvent(new Event("cable")); }, radio: null };
+	window.__qa = { toasts: [], orbitsAsked: [], plug: (name) => { state.cable = name; keep(); dispatchEvent(new Event("cable")); }, radio: null };
 	window.AndroidApp = {
 		info: () => JSON.stringify({ version: "0.5.1", writes: ["codeplug", "firmware", "recordings", "restore"], battery: state.battery ?? 81, charging: false, cable: state.cable, backups: state.radios.includes('"file"') }),
 		// the language chosen on the More page ("" for the phone's), and the phone's: sessionStorage "qaPhone"
@@ -17,6 +17,8 @@ export function appSide() {
 		busy: (w) => window.qaBusy(w), toast: (x) => window.__qa.toasts.push(x), share: (name) => { window.__qa.shared = name; }, openDownloads() {},
 		// Android's dialog: the test answers it (window.__qa.answer), and sees whether the lock is open
 		allowRestore: (repair) => { window.__qa.asked = repair ? "repair" : "restore"; window.__qa.answer = (yes) => { window.__qa.open = yes && window.__qa.asked; window.__qa.asked = null; window.__restoreAnswer(yes); }; },
+		// the satellites' orbit data: the test answers, [status, text] (window.__qa.orbits), and sees what was asked
+		orbits: (what) => { window.__qa.orbitsAsked.push(what); setTimeout(() => window.__orbitsAnswer(...(window.__qa.orbits ?? [0, ""])), 20); },
 		endRestore: () => { window.__qa.open = false; },
 		radios: () => state.radios, saveRadios: (j) => { state.radios = j; keep(); },
 		saveStart: (name) => { const id = String(++state.n); files[id] = { name, b: "" }; return JSON.stringify({ id }); },

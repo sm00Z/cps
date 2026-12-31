@@ -3,7 +3,7 @@
 // The app's What's new page. It opens once by itself after an installation (on everything sm00Z
 // can do) or an update (on what changed) (home.js), and from More. A button leads to the other list.
 import { el, words, view, sections } from "../news.js?v=9e9f4c8833";
-import { shell, inLanguage } from "./shell.js?v=710f9ebe9c";
+import { shell, inLanguage } from "./shell.js?v=93d54ecfee";
 import { releases, seen, newcomer } from "./news.js?v=98138ef44e";
 
 const first = location.hash === "#first", home = "phone/index.html";

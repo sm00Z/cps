@@ -10,7 +10,7 @@
 
 import { t3Kind, t3System } from "./mode_t3.js?v=b276d17d0d";
 import { p25Kind, p25TrunkKind, p25System } from "./mode_p25.js?v=5e84355141";
-import { nxdnKind, nxdnScramblerKind } from "./mode_nxdn.js?v=7492ae3cf5";
+import { nxdnKind, nxdnScramblerKind } from "./mode_nxdn.js?v=7d6683761f";
 import { amKind } from "./mode_am.js?v=ae5812568d";
 
 import { m17Kind } from "./mode_m17.js?v=26a460e50d";

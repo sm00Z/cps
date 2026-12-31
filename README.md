@@ -1,10 +1,10 @@
 # sm00Z CPS — codeplug editor for the sm00Z scanner (Baofeng DM-32UV)
 
 sm00Z CPS is the Windows program that **flashes the sm00Z firmware** and **edits the codeplug** of a Baofeng DM-32UV
-running it. sm00Z is a general **listen-only scanner**, at its best on **P25 trunked systems on VHF and UHF, Phase 1 and Phase 2**,
+running it. sm00Z is a general **listen-only scanner**, at its best on **P25 Phase 1 trunked systems on VHF and UHF** (Phase 2 is experimental),
 so the editor has no transmit settings anywhere.
 
-- **Download:** the Windows installer and the portable version are on the Releases page of the repository sm00z/firmware
+- **Download:** the Windows installer is on the Releases page of the repository sm00z/firmware
 - **The firmware and the manual:** the repository sm00z/firmware. Its `docs/sm00z/features.md` lists every feature, its `CHANGELOG.md` what changed
 
 ## What's in it
@@ -30,7 +30,10 @@ so the editor has no transmit settings anywhere.
 node tools/check_scanner.mjs
 node tools/check_radio_settings.mjs    # the settings and buttons offered are the firmware's, read from ../firmware
 node tools/check_store_move.mjs codeplug.bin    # the codeplug's move after an update from v1.2
+node tools/check_files.mjs    # what a CSV table and a qdmr file keep, replace and leave out
 node tools/check_calls.mjs    # recordings, against ../firmware (make -C ../firmware/tests/host cpsSimCalls cpsSimStore imbeDump)
+node tools/check_satellites.mjs codeplug.bin    # satellites and their orbit data (make … satelliteTest)
+node tools/check_pics.mjs    # SSTV pictures (make … cpsSimStore)
 python3 tools/stamp.py && python3 tools/offline_zip.py
 cd electron && sh build-windows.sh          # Windows program and installer in electron/dist/
 ```

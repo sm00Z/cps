@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { out } from "./out.mjs";
 import { fileKind } from "../../static/js/flasher/ownfile.js";
 
-const ROOT = new URL("../../", import.meta.url).pathname, base = "http://127.0.0.1:47325";
+const ROOT = new URL("../../", import.meta.url).pathname, base = (process.env.QA_BASE || "http://127.0.0.1:47325");
 const releases = JSON.parse(readFileSync(`${ROOT}data/releases.json`, "utf8")).releases;
 assert.deepEqual(releases.map((r) => r.variant), ["scanner"], "the catalog holds sm00Z only");
 assert.deepEqual(readdirSync(`${ROOT}firmware/dm32`).filter((f) => !/^(SHA256SUMS|sm00z-dm32-scanner-.*\.(bin|json))$/.test(f)), [], "only sm00Z's files are packed");

@@ -9,7 +9,7 @@ let fails = 0;
 const check = (what, ok) => { console.log(ok ? "ok  " : "FAIL", what); if (!ok) fails++; };
 const { releases } = JSON.parse((await import("node:fs")).readFileSync(new URL("../../data/changes.json", import.meta.url)));
 const newest = releases[0].en.groups.length, tour = releases.find((r) => r.tour).en.groups.length;
-const at = "http://127.0.0.1:47325/";
+const at = `${process.env.QA_BASE || "http://127.0.0.1:47325"}/`;
 for (const start of ["index.html", "codeplug/index.html", "es/index.html"]) {
 	for (const [name, sel, goes] of [["Update the Radio", ".wn-foot a.btn", "flash/"], ["How to update", ".wn-foot a:not(.btn)", "index.html"],
 		["Got It", ".wn-foot button", null], ["×", ".wn-x", null], ["Escape", null, null]]) {

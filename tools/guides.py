@@ -21,7 +21,7 @@ import seo  # noqa: E402
 from seo import e  # noqa: E402
 
 ROOT = seo.ROOT
-MODIFIED, MODIFIED_TEXT = "2026-12-24", "December 24, 2026"
+MODIFIED, MODIFIED_TEXT = "2026-12-31", "December 31, 2026"
 PROJECT = {"@type": "Organization", "name": "The sm00Z Project"}
 BYLINE = {"sm00z": "By the sm00Z Project", "n2ugs": f'From <a href="{seo.N2UGS}">N2UGS\'s guide</a>, changed for sm00Z by the sm00Z Project'}
 
@@ -36,7 +36,7 @@ def shell():
 	head = re.sub(r'<details class="lang-switch">.*?</details>\s*', "", head, flags=re.S)
 	head = head.replace('class="page-404"', 'class="page-guide"')
 	if "station.css" not in head:  # the home page's look (the 404 page is plainer)
-		head = re.sub(r'(<link rel="stylesheet" href="static/css/site.css[^"]*">)', r'\1\n<link rel="stylesheet" href="static/css/station.css?v=0000000000">', head, count=1)
+		head = re.sub(r'(<link rel="stylesheet" href="static/css/site.css[^"]*">)', r'\1\n<link rel="stylesheet" href="static/css/station.css?v=0">', head, count=1)
 	return head, foot
 
 

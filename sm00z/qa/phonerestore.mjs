@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { out } from "./out.mjs";
 import { appSide } from "./appside.mjs";
 import { FakeC7000, c7000Simulation } from "../../static/js/flasher/fakec7000.js";
-const base = "http://127.0.0.1:47325", only = process.argv[2];
+const base = (process.env.QA_BASE || "http://127.0.0.1:47325"), only = process.argv[2];
 const sim = await c7000Simulation(JSON.parse(readFileSync(new URL("../../data/flash-boards.json", import.meta.url))).c7000, "dm32", 7000);
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 

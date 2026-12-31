@@ -1,7 +1,7 @@
 {
   "name": "sm00z-rescue",
   "productName": "sm00Z Rescue",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "description": "sm00Z Rescue: full backup and restore for the Baofeng DM-32UV over its programming cable.",
   "main": "main.js",
   "author": "sm00Z",

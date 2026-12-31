@@ -15,17 +15,17 @@
 //
 // Neither ever writes the vendor loader, so update mode always remains.
 
-import { h, t, notice, button, panel, progressBar } from "./dom.js?v=6342bea025";
+import { h, t, notice, button, panel, progressBar } from "./dom.js?v=cf4334354d";
 import { sleep } from "./bytes.js?v=b13dcbcbc9";
-import * as c7 from "./c7000.js?v=a7b2a3c1be";
-import { Usmart, stockName, BUILDS, UNKNOWN_BUILD } from "./usmart.js?v=c68a512e91";
+import * as c7 from "./c7000.js?v=e91626b0d7";
+import { Usmart, stockName, BUILDS, UNKNOWN_BUILD } from "./usmart.js?v=1e455a2ee4";
 import { trimTail } from "./iap.js?v=d9431d6372";
 import { variantCode, verdict, writable, groups } from "./variant.js?v=aaf5930a92";
 import * as diag from "../diag.js?v=6bc65dfa33";
-import { CodecError } from "./c7000.js?v=a7b2a3c1be";
-import { errorNotice, reportLine } from "../report.js?v=b6c9c1dc82";
-import { radioPicture, holdKeys } from "./radiotop.js?v=271655485f";
-import { confirmNoCodec } from "./nocodec.js?v=f701e033a5";
+import { CodecError } from "./c7000.js?v=e91626b0d7";
+import { errorNotice, reportLine } from "../report.js?v=192a66285b";
+import { radioPicture, holdKeys } from "./radiotop.js?v=863533fe81";
+import { confirmNoCodec } from "./nocodec.js?v=047f671943";
 
 const LISTEN_MS = 180000;	// how long the page waits for update mode
 
